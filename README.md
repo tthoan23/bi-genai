@@ -13,7 +13,8 @@
 | SSIS (Visual Studio 2022 + extension Integration Services) | Toàn bộ ETL: nạp CSV, làm sạch, tính nghiệp vụ, nạp dimension và fact, kiểm thử |
 | SSMS | Tạo database, chạy truy vấn kiểm tra |
 | Power BI Desktop | Dashboard |
-| Python 3.10+ | Tạo dữ liệu batch mô phỏng (chỉ dùng thư viện chuẩn) |
+| Python 3.10+ | Tạo dữ liệu batch mô phỏng; chạy phần AI |
+| Claude (Anthropic API) | Tóm tắt KPI, giải thích biến động, hỏi đáp bằng ngôn ngữ tự nhiên (`ai/`) |
 
 Mọi thứ chạy trên **Windows x64**. Hướng dẫn chi tiết từng bước: [docs/huong_dan_SSIS.md](docs/huong_dan_SSIS.md). Thiết kế các package: [docs/Mo_ta_SSIS.md](docs/Mo_ta_SSIS.md).
 
@@ -26,9 +27,10 @@ Mọi thứ chạy trên **Windows x64**. Hướng dẫn chi tiết từng bư�
 5. [Chạy ETL bằng SSIS](#5-chạy-etl-bằng-ssis)
 6. [Kho dữ liệu và kết quả đối chiếu](#6-kho-dữ-liệu-và-kết-quả-đối-chiếu)
 7. [Dashboard Power BI](#7-dashboard-power-bi)
-8. [Tiến độ](#8-tiến-độ)
-9. [Xử lý sự cố](#9-xử-lý-sự-cố)
-10. [Nguồn dữ liệu](#10-nguồn-dữ-liệu)
+8. [AI tóm tắt, giải thích và hỏi đáp](#8-ai-tóm-tắt-giải-thích-và-hỏi-đáp)
+9. [Tiến độ](#9-tiến-độ)
+10. [Xử lý sự cố](#10-xử-lý-sự-cố)
+11. [Nguồn dữ liệu](#11-nguồn-dữ-liệu)
 
 ## 1. Cấu trúc thư mục
 
@@ -49,6 +51,7 @@ bi-genai/
 │   │                                   Load_Dimensions, Load_Facts, Test_DW
 │   ├── OlistETL/queries/               câu SQL nguồn của các OLE DB Source
 │   └── tools/                          sinh package bằng C# (build.ps1), đăng ký package vào project
+├── ai/                                 Generative AI: tóm tắt, giải thích KPI, hỏi đáp (xem ai/README.md)
 ├── docs/                               hướng dẫn chạy, mô tả thiết kế, cài đặt Windows
 └── Dashboard_OlistDW.pbix              dashboard Power BI kết nối OlistDW
 ```
@@ -87,13 +90,13 @@ Dữ liệu Olist là dữ liệu tĩnh, nên các batch mô phỏng nguồn tha
 Trong SSMS chạy lần lượt các file trong `sql_server\`, hoặc chạy bằng `sqlcmd` tại thư mục repo (thay tên máy chủ nếu khác):
 
 ```powershell
-$files = '00_database','01_audit','02_staging','04_ingest_helpers','05_transform_tables','06_dwh_tables','07_etl_procs','08_ingest_ssis'
+$files = '00_database','01_audit','02_staging','04_ingest_helpers','05_transform_tables','06_dwh_tables','07_etl_procs','08_ingest_ssis','09_ai_insight'
 foreach ($f in $files) { sqlcmd -S "localhost\SQLEXPRESS" -E -C -b -I -f 65001 -i "sql_server\$f.sql" }
 ```
 
 **Kiểm tra:** database `OlistDW` có 4 schema `staging`, `intermediate`, `dwh`, `audit`; bảng `dwh.dim_customer` có 1 dòng (Unknown).
 
-`06_dwh_reset.sql` xoá toàn bộ kho; chỉ chạy khi muốn làm lại từ đầu.
+`09_ai_insight.sql` tạo bảng lưu kết quả AI (mục 8). `06_dwh_reset.sql` xoá toàn bộ kho; chỉ chạy khi muốn làm lại từ đầu.
 
 ## 5. Chạy ETL bằng SSIS
 
@@ -147,7 +150,20 @@ FROM dwh.fact_order_experience;
 
 Dashboard chỉ đọc schema `dwh` (2 fact, 7 dimension), chế độ Import. Gợi ý semantic model và các measure DAX: [docs/Mo_ta_SSIS.md](docs/Mo_ta_SSIS.md) mục 3.2.
 
-## 8. Tiến độ
+## 8. AI tóm tắt, giải thích và hỏi đáp
+
+Thư mục `ai/` dùng Claude để tóm tắt KPI, giải thích xu hướng và biến động, và trả lời câu hỏi bằng tiếng Việt trên kho `dwh`. AI chỉ được dùng số trong 8 bảng KPI tính sẵn từ kho và phải ghi mã bảng nguồn. Mọi con số AI viết ra được tự động đối chiếu với bảng nguồn; số không khớp bị đánh dấu `⚠`.
+
+```powershell
+pip install -r ai\requirements.txt
+ant auth login                                 # hoặc đặt ANTHROPIC_API_KEY
+python -m ai.insight --save --out bao_cao_ai.md
+python -m ai.ask --show-sql "Bang nào có tỷ lệ giao trễ cao nhất?"
+```
+
+`--save` ghi kết quả vào `dwh.ai_insight`; Power BI đọc view `dwh.v_ai_insight_latest` để hiện trên dashboard. Cài đặt, cơ chế kiểm chứng và cách đưa lên Power BI: [ai/README.md](ai/README.md).
+
+## 9. Tiến độ
 
 - [x] Khung repo, dữ liệu, database `OlistDW` và các bảng audit
 - [x] Mô phỏng batch Full / Incremental (`make_batches.py`, `make_test_batch.py`)
@@ -156,9 +172,10 @@ Dashboard chỉ đọc schema `dwh` (2 fact, 7 dimension), chế độ Import. G
 - [x] SSIS: Load Dimensions, Load Facts, kiểm thử (`Test_DW`), điều phối (`Master`)
 - [x] Full Load lần đầu, Incremental Load các lần sau; chạy lại không trùng; xử lý dòng lỗi
 - [ ] Dashboard Power BI hoàn chỉnh (đã có file kết nối `OlistDW`)
-- [ ] AI tóm tắt và giải thích
+- [x] Khung AI: tóm tắt, giải thích, hỏi đáp, kiểm chứng số liệu (`ai/`)
+- [ ] Chạy AI trên kho thật và đưa kết quả lên dashboard
 
-## 9. Xử lý sự cố
+## 10. Xử lý sự cố
 
 | Hiện tượng | Cách xử lý |
 |---|---|
@@ -170,9 +187,11 @@ Dashboard chỉ đọc schema `dwh` (2 fact, 7 dimension), chế độ Import. G
 | Package đứng lâu ở `DFT cln_geolocation` | Bình thường (hơn 1 triệu dòng, có Sort), chờ vài phút |
 | Sau khi pull bản mới | Chạy lại `07_etl_procs.sql`, `08_ingest_ssis.sql` (và `05`, `06` nếu có đổi); đóng mở lại solution |
 | Power BI không kết nối được | Sửa server ở **Data source settings** (mục 7); kiểm tra đã chạy ETL |
+| `python -m ai...` báo lỗi ODBC driver | Cài **ODBC Driver 18 for SQL Server** ([ai/README.md](ai/README.md)) |
+| AI báo chưa đăng nhập Anthropic | Chạy `ant auth login` hoặc đặt `ANTHROPIC_API_KEY` |
 
 Các file `.dtsx` được sinh bằng chương trình từ `ssis\tools\BuildOlistEtl.cs`; **sửa tay trong Visual Studio sẽ bị mất** ở lần build sau. Cách build lại: [docs/huong_dan_SSIS.md](docs/huong_dan_SSIS.md) mục 8.
 
-## 10. Nguồn dữ liệu
+## 11. Nguồn dữ liệu
 
 [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), giấy phép CC BY-NC-SA 4.0. Repo giữ nguyên file gốc trong `data/` để mọi người chạy lại được, chỉ dùng cho mục đích học tập. Xem thêm `data/README.md`.

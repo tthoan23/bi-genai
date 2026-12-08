@@ -26,16 +26,21 @@ Project kết nối database bằng **Microsoft OLE DB Driver for SQL Server** (
 khi cài SQL Server hoặc SSMS. Nếu **Test Connection** báo thiếu provider, tải và cài driver này từ trang Microsoft.
 
 ## 4. Python
-Chỉ dùng để tạo dữ liệu batch mô phỏng (`scripts/make_batches.py`, `scripts/make_test_batch.py`)
-và đăng ký package (`ssis/tools/register_packages.py`). Các script chỉ dùng thư viện chuẩn, không cần `pip install`.
+Dùng để tạo dữ liệu batch mô phỏng (`scripts/make_batches.py`, `scripts/make_test_batch.py`),
+đăng ký package (`ssis/tools/register_packages.py`) và chạy phần AI (`ai/`).
+Các script ETL chỉ dùng thư viện chuẩn; phần AI cần `pip install -r ai\requirements.txt`.
 1. Cài Python 3.10 trở lên từ python.org, tick **Add python.exe to PATH**.
 2. Kiểm tra (PowerShell): `python --version`.
 
-## 5. Power BI Desktop
+## 5. ODBC Driver 18 (cho phần AI)
+Tải "Microsoft ODBC Driver 18 for SQL Server" (msodbcsql.msi) từ trang Microsoft và cài.
+Kiểm tra (PowerShell): `Get-OdbcDriver -Name "ODBC Driver 18*"`
+
+## 6. Power BI Desktop
 Cài từ Microsoft Store (tìm "Power BI Desktop") hoặc trang powerbi.microsoft.com/desktop.
 Dùng để mở `Dashboard_OlistDW.pbix` ở thư mục gốc repo.
 
-## 6. Giới hạn bộ nhớ SQL Server (khuyến nghị cho máy ~8 GB)
+## 7. Giới hạn bộ nhớ SQL Server (khuyến nghị cho máy ~8 GB)
 Chạy cùng lúc SQL Server, Visual Studio và Power BI sẽ chậm. Trong SSMS, New Query, chạy:
 
     EXEC sp_configure 'show advanced options', 1; RECONFIGURE;

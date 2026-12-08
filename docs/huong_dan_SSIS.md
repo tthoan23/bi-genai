@@ -54,13 +54,15 @@ trong `sql_server\`:
 
 ```
 00_database.sql → 01_audit.sql → 02_staging.sql → 04_ingest_helpers.sql → 05_transform_tables.sql
-→ 06_dwh_tables.sql → 07_etl_procs.sql → 08_ingest_ssis.sql
+→ 06_dwh_tables.sql → 07_etl_procs.sql → 08_ingest_ssis.sql → 09_ai_insight.sql
 ```
+
+(`09` chỉ cần cho phần AI, xem `ai/README.md`.)
 
 Hoặc bằng dòng lệnh, chạy tại thư mục repo (thay tên máy chủ nếu khác):
 
 ```powershell
-$files = '00_database','01_audit','02_staging','04_ingest_helpers','05_transform_tables','06_dwh_tables','07_etl_procs','08_ingest_ssis'
+$files = '00_database','01_audit','02_staging','04_ingest_helpers','05_transform_tables','06_dwh_tables','07_etl_procs','08_ingest_ssis','09_ai_insight'
 foreach ($f in $files) { sqlcmd -S "localhost\SQLEXPRESS" -E -C -b -I -f 65001 -i "sql_server\$f.sql" }
 ```
 
