@@ -1,0 +1,45 @@
+relationship db7b84a7-772b-528c-bcf7-2485ad16792b
+	fromColumn: fact_order_experience.purchase_date_key
+	toColumn: dim_date.date_key
+
+relationship 4f9868df-45e1-52f9-895d-90d9b69b9548
+	isActive: false
+	fromColumn: fact_order_experience.delivered_date_key
+	toColumn: dim_date.date_key
+
+relationship 1a119e93-0915-5341-ac88-8bf5827a3f54
+	isActive: false
+	fromColumn: fact_order_experience.estimated_date_key
+	toColumn: dim_date.date_key
+
+relationship 6664301b-3f55-573c-8d51-08f61a7eb632
+	fromColumn: fact_order_experience.customer_geography_key
+	toColumn: dim_geography.geography_key
+
+relationship ac5c69d9-d047-5b42-bac9-c41af949bb0c
+	fromColumn: fact_order_experience.status_key
+	toColumn: dim_order_status.status_key
+
+relationship 138290a9-aafb-5332-ae57-d556508bd9d7
+	fromColumn: fact_order_experience.outcome_key
+	toColumn: dim_delivery_outcome.outcome_key
+
+relationship a09c0962-87d1-53e1-810d-de90669863b2
+	fromColumn: fact_order_item.purchase_date_key
+	toColumn: dim_date.date_key
+
+relationship 83439da5-3263-50fa-a4f1-d384dce98335
+	fromColumn: fact_order_item.customer_geography_key
+	toColumn: dim_geography.geography_key
+
+relationship b1ff375b-ab27-5e7f-b7c5-431a46026227
+	fromColumn: fact_order_item.product_key
+	toColumn: dim_product.product_key
+
+relationship c860c3e3-2954-5b48-9c32-6de3bd4e04f4
+	fromColumn: fact_order_item.seller_key
+	toColumn: dim_seller.seller_key
+
+relationship 3b37173f-e2fa-5864-b6a5-d638d5e832dc
+	fromColumn: fact_order_item.seller_geography_key
+	toColumn: dim_geography_seller.seller_geography_key

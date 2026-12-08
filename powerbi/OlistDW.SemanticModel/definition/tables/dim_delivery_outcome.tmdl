@@ -1,0 +1,39 @@
+table dim_delivery_outcome
+	lineageTag: 011582b4-9e8b-5a46-8087-bc764d9562ee
+
+	column outcome_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 971db47c-c871-5079-aa0f-3e2ac3f90117
+		summarizeBy: none
+		sourceColumn: outcome_key
+
+	column outcome_code
+		dataType: string
+		lineageTag: c67a24f7-848f-541c-a184-0cae2e9d4aea
+		summarizeBy: none
+		sourceColumn: outcome_code
+
+	column outcome_label
+		dataType: string
+		lineageTag: 565569b8-a5e9-523c-8309-fb721a56eee2
+		summarizeBy: none
+		sourceColumn: outcome_label
+		sortByColumn: sort_order
+
+	column sort_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 5945a258-9fe6-52a8-aa06-d77e90d80334
+		summarizeBy: none
+		sourceColumn: sort_order
+
+	partition dim_delivery_outcome = m
+		mode: import
+		source =
+			let
+			    Source = Sql.Database(SqlServer, SqlDatabase),
+			    Data = Source{[Schema="dwh", Item="dim_delivery_outcome"]}[Data],
+			    Selected = Table.SelectColumns(Data, {"outcome_key", "outcome_code", "outcome_label", "sort_order"})
+			in
+			    Selected

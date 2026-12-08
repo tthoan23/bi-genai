@@ -61,7 +61,7 @@ Project có **7 package**.
 | Extract | `Ingest_Staging` | Flat File Connection Manager, Flat File Source |
 | Validate | `Ingest_Staging`, `Transform_Clean` | Execute SQL Task (tiêu đề, SHA-256), Row Count, Error Output; Data Conversion và cờ lỗi |
 | Load Staging | `Ingest_Staging` | OLE DB Destination vào bảng `_load`, Execute SQL Task (chọn dòng, chuyển trong một transaction) |
-| Transform | `Transform_Clean`, `Transform_Business` | OLE DB Source, Derived Column, Data Conversion, Sort, Lookup, Aggregate |
+| Transform | `Transform_Clean`, `Transform_Business` | OLE DB Source, Derived Column, Data Conversion, Lookup, Aggregate |
 | Load Dimensions | `Load_Dimensions` | Lookup (No Match Output), Conditional Split, OLE DB Command, OLE DB Destination |
 | Load Facts | `Load_Facts` | Chuỗi Lookup, Derived Column, OLE DB Destination (stage), Execute SQL Task (MERGE) |
 | Test | `Test_DW` | Execute SQL Task |
@@ -78,7 +78,7 @@ Project có **7 package**.
 
 Quy ước đặt tên: `SQL …` Execute SQL Task, `SEQ …` Sequence Container, `DFT …` Data Flow Task,
 `EPT …` Execute Package Task, `SRC`/`DST` nguồn/đích, `DER` Derived Column, `CNV` Data Conversion,
-`LKP` Lookup, `AGG` Aggregate, `SRT` Sort, `CSPL` Conditional Split, `CMD` OLE DB Command.
+`LKP` Lookup, `AGG` Aggregate, `CSPL` Conditional Split, `CMD` OLE DB Command.
 
 ### 2.0. `Master`: điều phối
 
@@ -186,10 +186,10 @@ SRC orders ─► DER Chuan hoa ─► CNV Doi kieu ngay gio ─► DER Co loi �
 | Thành phần | Dùng ở | Mục đích |
 |---|---|---|
 | **OLE DB Source** (SQL command) | 9 bảng | Giữ **bản mới nhất của mỗi khoá** qua các batch (`ROW_NUMBER` theo `batch_seq`); đánh giá: bỏ dòng trùng hoàn toàn. SSIS không có thành phần tương đương `ROW_NUMBER` nên phần này viết bằng SQL |
-| **Derived Column** | 9 bảng | `TRIM`, chữ thường/hoa, ô trống thành NULL; mã bưu chính đủ 5 chữ số; tên thành phố bỏ dấu tiếng Bồ Đào Nha và gộp khoảng trắng; điểm đánh giá chỉ nhận 1–5; giữ bình luận chỉ có emoji |
-| **Data Conversion** | orders, items, reviews, payments, products, geolocation | Chuỗi → ngày giờ, số. *Ignore failure*: giá trị sai thành NULL, dòng vẫn giữ |
+| **Derived Column** | 8 bảng (trừ geolocation) | `TRIM`, chữ thường/hoa, ô trống thành NULL; mã bưu chính đủ 5 chữ số; tên thành phố bỏ dấu tiếng Bồ Đào Nha và gộp khoảng trắng; điểm đánh giá chỉ nhận 1–5; giữ bình luận chỉ có emoji |
+| **Data Conversion** | orders, items, reviews, payments, products | Chuỗi → ngày giờ, số. *Ignore failure*: giá trị sai thành NULL, dòng vẫn giữ |
 | **Derived Column** (cờ lỗi) | orders, items | `*_parse_error = 1` khi có giá trị nhưng đọc không được (phục vụ câu hỏi BQ10 về chất lượng dữ liệu) |
-| **Sort** (*Remove duplicates*) | geolocation | Bỏ dòng trùng **sau** khi chuẩn hoá: 1.000.163 → 720.460 dòng |
+| **OLE DB Source** (chuẩn hoá + `SELECT DISTINCT`) | geolocation | Hơn 1 triệu dòng nên chuẩn hoá (cùng quy tắc với Derived Column ở các bảng khác) và bỏ dòng trùng **sau** khi chuẩn hoá ngay trong SQL: 1.000.163 → 720.460 dòng. Trước đây dùng Derived Column + Sort (*Remove duplicates*), chạy vài phút vì Sort giữ và sắp xếp cả triệu dòng trong bộ nhớ |
 | **OLE DB Destination** | 9 bảng | Ghi `intermediate.cln_*` |
 
 Nhiều Derived Column nối tiếp nhau vì SSIS không cho dùng cột vừa tạo trong cùng một Derived Column.
@@ -345,7 +345,6 @@ Mọi kết quả đều ghi vào `audit.etl_step_log` (`step = 'test'`).
 **Hạn chế (ghi vào báo cáo):**
 - Không có SCD Type 2.
 - Tầng Transform tính lại toàn bộ mỗi lần; chỉ fact và dimension nạp tăng dần.
-- `DFT cln_geolocation` chậm vì Sort hơn 1 triệu dòng.
 - Package chỉ chạy được trong Visual Studio, vì máy chưa cài dịch vụ Integration Services.
 - Median và P90 tính ở Power BI.
 - Dữ liệu tăng thêm là mô phỏng; giả định ghi ở đầu `scripts/make_batches.py`.
@@ -353,13 +352,13 @@ Mọi kết quả đều ghi vào `audit.etl_step_log` (`step = 'test'`).
 ### 3.2. Sang Dashboard (Power BI)
 
 **1. Kết nối:**
-- Power BI Desktop → SQL Server `localhost\SQLEXPRESS`, database `OlistDW`, chế độ **Import**.
-- Chỉ lấy schema `dwh`: 2 fact và 7 dimension (không lấy staging, intermediate).
+- File `powerbi/OlistDW.pbip`; tham số `SqlServer` (mặc định `localhost\SQLEXPRESS`) và `SqlDatabase` (`OlistDW`), chế độ **Import**.
+- Chỉ lấy schema `dwh`: 2 fact, 6 dimension và view `v_ai_insight_latest` (không lấy staging, intermediate; bỏ `dim_customer` vì chỉ có mã khách).
 
 **2. Semantic model:**
 - Quan hệ 1–nhiều từ dimension đến fact theo khoá thay thế.
 - `dim_date` đóng **nhiều vai trò**: quan hệ chính theo `purchase_date_key` (mọi KPI tính theo tháng mua); các vai trò khác để quan hệ không hoạt động và dùng `USERELATIONSHIP` khi cần.
-- `dim_geography` dùng cho cả địa chỉ khách và địa chỉ người bán.
+- `dim_geography` nạp hai lần: `dim_geography` (địa chỉ khách) và `dim_geography_seller` (địa chỉ người bán, cột có tiền tố `seller_`), tránh hai đường lọc mơ hồ.
 - Hierarchy: **Năm → Quý → Tháng → Ngày**; **Bang → Thành phố → Mã bưu chính**; **Danh mục → Sản phẩm**.
 
 **3. Measure DAX: tính từ tử số và mẫu số, không lấy trung bình của tỷ lệ**
@@ -373,9 +372,11 @@ Mọi kết quả đều ghi vào `audit.etl_step_log` (`step = 'test'`).
 | Số ngày chờ: trung bình, median, P90 | `delivery_seconds / 86400` với `AVERAGEX`, `MEDIANX`, `PERCENTILEX.INC` |
 | Phân tích theo người bán hoặc danh mục | Lấy danh sách đơn từ `fact_order_item` rồi áp lên `fact_order_experience` bằng `TREATAS` |
 
-**4. Hai trang dashboard:**
-- **Overview:** thẻ KPI; xu hướng theo tháng mua; tỷ lệ trễ theo bang (bản đồ dùng toạ độ trong `dim_geography`); bộ lọc thời gian, trạng thái, bang.
-- **Diagnostic:** drill-down Bang → Thành phố; thời gian từng bước (duyệt, chuẩn bị, vận chuyển); so điểm đánh giá giữa nhóm đúng hạn và các nhóm trễ (`dim_delivery_outcome`); drill-through đến danh sách đơn; danh mục và người bán.
+**4. Bốn trang dashboard (`OlistDW.Report`):**
+- **1. Tổng quan:** thẻ KPI; số đơn theo tháng mua; theo trạng thái; theo bang; lọc năm.
+- **2. Giao hàng & Đánh giá:** tỷ lệ trễ theo tháng và theo bang; số ngày chờ trung vị, P90; thời gian từng bước (duyệt, chuẩn bị, vận chuyển); điểm đánh giá giữa nhóm đúng hạn và trễ (`dim_delivery_outcome`).
+- **3. Danh mục & Người bán:** tiền hàng theo danh mục; tỷ lệ trễ và điểm theo danh mục (qua `TREATAS`).
+- **4. AI tóm tắt:** bảng nhận định từ `dwh.v_ai_insight_latest`.
 
 **5. AI tóm tắt:**
 - Lấy các KPI đã tính (từ semantic model hoặc truy vấn `dwh`) làm đầu vào cho mô hình ngôn ngữ.

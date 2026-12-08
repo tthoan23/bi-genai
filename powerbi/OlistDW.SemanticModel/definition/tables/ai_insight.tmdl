@@ -1,0 +1,87 @@
+table ai_insight
+	lineageTag: 0a46a81d-9449-5247-a400-672dfa019b68
+
+	column insight_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 96f9fd96-c39e-5fdf-8874-40147c92c05d
+		summarizeBy: none
+		sourceColumn: insight_id
+
+	column created_at
+		dataType: dateTime
+		formatString: dd/mm/yyyy hh:nn
+		lineageTag: 3fb4c2a7-7c69-52aa-a398-385b2d7385c5
+		summarizeBy: none
+		sourceColumn: created_at
+
+	column batch_id
+		dataType: string
+		lineageTag: 7b18c7cb-5a17-5f9b-8963-f173d0bc03eb
+		summarizeBy: none
+		sourceColumn: batch_id
+
+	column 'model'
+		dataType: string
+		lineageTag: c88878b0-674e-52d8-8428-d0841f20f82b
+		summarizeBy: none
+		sourceColumn: model
+
+	column 'section'
+		dataType: string
+		lineageTag: bc6fc1c6-d165-5548-94f4-ed2c4bb00931
+		summarizeBy: none
+		sourceColumn: section
+
+	column sort_order
+		dataType: int64
+		formatString: 0
+		lineageTag: c6386603-60c3-571f-9254-eb3847eacae1
+		summarizeBy: none
+		sourceColumn: sort_order
+
+	column title
+		dataType: string
+		lineageTag: 45282b18-a301-5a7f-af27-f5b3c733352b
+		summarizeBy: none
+		sourceColumn: title
+
+	column 'content'
+		dataType: string
+		lineageTag: 580f45fa-f233-55fa-b0d1-943135b53c0b
+		summarizeBy: none
+		sourceColumn: content
+
+	column evidence
+		dataType: string
+		lineageTag: 44003f70-981a-5634-9a59-4f2a2dcbcd88
+		summarizeBy: none
+		sourceColumn: evidence
+
+	column confidence
+		dataType: string
+		lineageTag: 03c63a9d-4bc5-52b0-b8c7-f13c00a00859
+		summarizeBy: none
+		sourceColumn: confidence
+
+	column source_ids
+		dataType: string
+		lineageTag: 3e4d3124-363d-5a84-9104-ea3ab6075658
+		summarizeBy: none
+		sourceColumn: source_ids
+
+	column unverified_numbers
+		dataType: string
+		lineageTag: c2df0b7e-9ef6-52f9-9012-7d9da572ce68
+		summarizeBy: none
+		sourceColumn: unverified_numbers
+
+	partition ai_insight = m
+		mode: import
+		source =
+			let
+			    Source = Sql.Database(SqlServer, SqlDatabase),
+			    Data = Source{[Schema="dwh", Item="v_ai_insight_latest"]}[Data],
+			    Selected = Table.SelectColumns(Data, {"insight_id", "created_at", "batch_id", "model", "section", "sort_order", "title", "content", "evidence", "confidence", "source_ids", "unverified_numbers"})
+			in
+			    Selected

@@ -12,8 +12,10 @@ ssis/**/obj/
 *.suo
 .vs/
 
-# Power BI: file tạm khi đang mở .pbix
+# Power BI: file tạm, cache và cài đặt riêng của PBIP
 ~$*.pbix
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
 
 # Python, hệ điều hành, editor
 .venv/

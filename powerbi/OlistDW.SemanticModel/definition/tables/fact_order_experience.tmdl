@@ -1,0 +1,322 @@
+table fact_order_experience
+	lineageTag: ed986d6d-1840-5a16-8d1d-124ce2c41c9c
+
+	measure 'Số đơn' = SUM(fact_order_experience[order_count])
+		formatString: #,0
+		lineageTag: 501a3321-2570-5822-aa04-6e30fc322262
+
+	measure 'Số khách hàng' = DISTINCTCOUNT(fact_order_experience[customer_key])
+		formatString: #,0
+		lineageTag: 7de2b44f-88b1-5faa-92f9-e49d76fe1072
+
+	measure 'Số đơn đã giao' = SUM(fact_order_experience[delivered_count])
+		formatString: #,0
+		lineageTag: de6690d9-24ff-5eeb-95ae-98169e2b48f1
+
+	measure 'Đơn đủ điều kiện xét giao' = SUM(fact_order_experience[delivery_eligible_count])
+		formatString: #,0
+		lineageTag: 319fbaf7-c387-53b8-a0be-c8338210cf55
+
+	measure 'Số đơn trễ' = SUM(fact_order_experience[late_count])
+		formatString: #,0
+		lineageTag: c81fdd77-66fa-577e-beaa-ac2ff3720002
+
+	measure 'Tỷ lệ giao trễ' = DIVIDE([Số đơn trễ], [Đơn đủ điều kiện xét giao])
+		formatString: 0.00%
+		lineageTag: c540f5d1-e507-567a-9cce-a25680f30d93
+
+	measure 'Tỷ lệ đúng hạn' = DIVIDE(SUM(fact_order_experience[on_time_count]), [Đơn đủ điều kiện xét giao])
+		formatString: 0.00%
+		lineageTag: a90b34a4-3d89-5443-984f-69b7addd52c1
+
+	measure 'Điểm đánh giá TB' = AVERAGE(fact_order_experience[representative_review_score])
+		formatString: 0.00
+		lineageTag: fc8b7457-ba9b-509c-a047-504a8d4ddf55
+
+	measure 'Tỷ lệ đánh giá thấp' = DIVIDE(SUM(fact_order_experience[low_review_order_count]), SUM(fact_order_experience[reviewed_order_count]))
+		formatString: 0.00%
+		lineageTag: fd82c5e4-c5df-5981-9a3e-d045e883e6b5
+
+	measure 'Điểm TB - giao đúng hạn' = CALCULATE([Điểm đánh giá TB], fact_order_experience[on_time_count] = 1)
+		formatString: 0.00
+		lineageTag: 1b096b9a-9719-55a4-ad19-5e95bf5590eb
+
+	measure 'Điểm TB - giao trễ' = CALCULATE([Điểm đánh giá TB], fact_order_experience[late_count] = 1)
+		formatString: 0.00
+		lineageTag: ec7ba3a9-717f-5191-bf25-61713be7d2c2
+
+	measure 'Số ngày giao TB' = AVERAGEX(FILTER(fact_order_experience, fact_order_experience[delivery_eligible_count] = 1), fact_order_experience[delivery_seconds] / 86400)
+		formatString: 0.00
+		lineageTag: 6a88ae96-4260-5c85-9204-d61ec1e89dc8
+
+	measure 'Số ngày giao trung vị' = MEDIANX(FILTER(fact_order_experience, fact_order_experience[delivery_eligible_count] = 1), fact_order_experience[delivery_seconds] / 86400)
+		formatString: 0.00
+		lineageTag: c2c5e40e-2898-55f7-80a0-e1d52b9a4a2f
+
+	measure 'Số ngày giao P90' = PERCENTILEX.INC(FILTER(fact_order_experience, fact_order_experience[delivery_eligible_count] = 1), fact_order_experience[delivery_seconds] / 86400, 0.9)
+		formatString: 0.00
+		lineageTag: f88a7117-d4d9-5e46-999a-9b4de9f24b7c
+
+	measure 'Ngày duyệt TB' = AVERAGEX(FILTER(fact_order_experience, fact_order_experience[invalid_approval_sequence] = 0), fact_order_experience[approval_seconds] / 86400)
+		formatString: 0.00
+		lineageTag: c803f647-cdd3-5134-8c0a-408a426f3d09
+
+	measure 'Ngày chuẩn bị TB' = AVERAGEX(FILTER(fact_order_experience, fact_order_experience[invalid_handling_sequence] = 0), fact_order_experience[handling_seconds] / 86400)
+		formatString: 0.00
+		lineageTag: 58018979-9ba8-59d2-a94a-0063cd153a26
+
+	measure 'Ngày vận chuyển TB' = AVERAGEX(FILTER(fact_order_experience, fact_order_experience[invalid_transit_sequence] = 0), fact_order_experience[transit_seconds] / 86400)
+		formatString: 0.00
+		lineageTag: 265560af-7eb1-5d5f-bb99-643a0a630c91
+
+	measure 'Số ngày trễ TB' = AVERAGEX(FILTER(fact_order_experience, fact_order_experience[late_count] = 1), fact_order_experience[late_days])
+		formatString: 0.00
+		lineageTag: 09126d10-69e6-5ada-a5c8-f5789e06cd42
+
+	measure 'Số đơn giao theo ngày giao' = CALCULATE([Số đơn đã giao], USERELATIONSHIP(fact_order_experience[delivered_date_key], dim_date[date_key]))
+		formatString: #,0
+		lineageTag: 590530d3-19c5-5482-a56a-3fb3404f2d7e
+
+	measure 'Tỷ lệ giao trễ (theo SP/NB)' = CALCULATE([Tỷ lệ giao trễ], TREATAS(VALUES(fact_order_item[order_id]), fact_order_experience[order_id]))
+		formatString: 0.00%
+		lineageTag: 7b92c48b-1cee-5846-a32c-99e6c228731f
+
+	measure 'Điểm đánh giá TB (theo SP/NB)' = CALCULATE([Điểm đánh giá TB], TREATAS(VALUES(fact_order_item[order_id]), fact_order_experience[order_id]))
+		formatString: 0.00
+		lineageTag: 452f09cc-111a-5cf7-98cc-397633de7d30
+
+	column order_id
+		dataType: string
+		lineageTag: 9da74231-ee45-5aff-a8bb-c9b96920823a
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column customer_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b1a3dc3d-b976-5ec3-9286-37a6ddf62889
+		summarizeBy: none
+		sourceColumn: customer_key
+
+	column customer_geography_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c62887c9-0750-5dfd-a76e-3bad74b69473
+		summarizeBy: none
+		sourceColumn: customer_geography_key
+
+	column status_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f8d4c946-0e15-58e0-a604-e77d1a293184
+		summarizeBy: none
+		sourceColumn: status_key
+
+	column outcome_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 853781e3-838d-5513-9a3b-4dbd489db5f5
+		summarizeBy: none
+		sourceColumn: outcome_key
+
+	column purchase_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c80fc069-046c-54fb-aa0c-2488dee0c567
+		summarizeBy: none
+		sourceColumn: purchase_date_key
+
+	column delivered_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b2d4f00f-241b-5c7a-b46c-57c800b31a31
+		summarizeBy: none
+		sourceColumn: delivered_date_key
+
+	column estimated_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1d90453e-1af9-580f-81bc-93825fd18825
+		summarizeBy: none
+		sourceColumn: estimated_date_key
+
+	column purchase_ts
+		dataType: dateTime
+		lineageTag: cb855850-af65-5fcf-a75d-76025f04534d
+		summarizeBy: none
+		sourceColumn: purchase_ts
+
+	column delivered_ts
+		dataType: dateTime
+		lineageTag: 8eb71f5a-99a2-54a6-8ae9-462b74188305
+		summarizeBy: none
+		sourceColumn: delivered_ts
+
+	column estimated_ts
+		dataType: dateTime
+		lineageTag: 1394c45a-4158-5988-b924-6d68772cff23
+		summarizeBy: none
+		sourceColumn: estimated_ts
+
+	column order_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 62ff6244-75fc-5b81-b970-087e3f5d237f
+		summarizeBy: sum
+		sourceColumn: order_count
+
+	column delivered_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 79b8c15c-c1f9-5870-8f0f-c7debf302688
+		summarizeBy: sum
+		sourceColumn: delivered_count
+
+	column delivery_eligible_count
+		dataType: int64
+		formatString: 0
+		lineageTag: ae5eb4fe-d395-5276-a8b7-21c0a6862044
+		summarizeBy: sum
+		sourceColumn: delivery_eligible_count
+
+	column late_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 5df828e9-e539-5548-a214-94402c4495fb
+		summarizeBy: sum
+		sourceColumn: late_count
+
+	column on_time_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 0f0763ff-78a0-593c-92be-df6c11b50691
+		summarizeBy: sum
+		sourceColumn: on_time_count
+
+	column approval_seconds
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d06e3888-818b-57eb-af50-253dec3b91bd
+		summarizeBy: none
+		sourceColumn: approval_seconds
+
+	column handling_seconds
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 37a476f9-1d00-5b9e-b9d0-4d6f94f9620f
+		summarizeBy: none
+		sourceColumn: handling_seconds
+
+	column transit_seconds
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 126b5f7c-80ad-57fc-803a-d2a00ca84bf7
+		summarizeBy: none
+		sourceColumn: transit_seconds
+
+	column delivery_seconds
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f06e6f37-4287-54ea-82e3-41d8bc1464d9
+		summarizeBy: none
+		sourceColumn: delivery_seconds
+
+	column late_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 027c65fd-e8a9-5ee4-af57-6dd402940845
+		summarizeBy: none
+		sourceColumn: late_days
+
+	column representative_review_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c97b3e3-d127-50fe-ac83-ecd2c18c986f
+		summarizeBy: none
+		sourceColumn: representative_review_score
+
+	column reviewed_order_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 2348c80b-8b3b-592c-84c9-84394c00ed36
+		summarizeBy: sum
+		sourceColumn: reviewed_order_count
+
+	column low_review_order_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 08bb22ee-df80-5cfc-b113-4607b4973f0e
+		summarizeBy: sum
+		sourceColumn: low_review_order_count
+
+	column item_line_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 67668c4a-fb17-5f7b-ab09-ac46e582a83c
+		summarizeBy: sum
+		sourceColumn: item_line_count
+
+	column seller_count
+		dataType: int64
+		formatString: 0
+		lineageTag: f0ef277a-a8db-50f3-b103-6080c8f2cf9c
+		summarizeBy: none
+		sourceColumn: seller_count
+
+	column invalid_approval_sequence
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1090e4e2-2cd3-5dc3-a856-1587b1ca55ba
+		summarizeBy: none
+		sourceColumn: invalid_approval_sequence
+
+	column invalid_handling_sequence
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9439f51d-829f-5919-866b-311aa574ce86
+		summarizeBy: none
+		sourceColumn: invalid_handling_sequence
+
+	column invalid_transit_sequence
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ccb3e505-5fca-5027-8eb9-3803a41d173f
+		summarizeBy: none
+		sourceColumn: invalid_transit_sequence
+
+	column quality_issue_count
+		dataType: int64
+		formatString: 0
+		lineageTag: a934ca19-00cd-5240-a08e-1313eb2f58a0
+		summarizeBy: sum
+		sourceColumn: quality_issue_count
+
+	column source_batch_id
+		dataType: string
+		lineageTag: 3b520e90-f870-5990-9915-5bf393d377bb
+		summarizeBy: none
+		sourceColumn: source_batch_id
+
+	partition fact_order_experience = m
+		mode: import
+		source =
+			let
+			    Source = Sql.Database(SqlServer, SqlDatabase),
+			    Data = Source{[Schema="dwh", Item="fact_order_experience"]}[Data],
+			    Selected = Table.SelectColumns(Data, {"order_id", "customer_key", "customer_geography_key", "status_key", "outcome_key", "purchase_date_key", "delivered_date_key", "estimated_date_key", "purchase_ts", "delivered_ts", "estimated_ts", "order_count", "delivered_count", "delivery_eligible_count", "late_count", "on_time_count", "approval_seconds", "handling_seconds", "transit_seconds", "delivery_seconds", "late_days", "representative_review_score", "reviewed_order_count", "low_review_order_count", "item_line_count", "seller_count", "invalid_approval_sequence", "invalid_handling_sequence", "invalid_transit_sequence", "quality_issue_count", "source_batch_id"})
+			in
+			    Selected

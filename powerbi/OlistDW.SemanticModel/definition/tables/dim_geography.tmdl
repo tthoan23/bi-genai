@@ -1,0 +1,91 @@
+table dim_geography
+	lineageTag: cbf5da5e-6fb0-554b-b95d-af72d299bb98
+
+	column geography_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 480bb158-be84-5b8b-b635-6bbfd28643b6
+		summarizeBy: none
+		sourceColumn: geography_key
+
+	column zip_prefix
+		dataType: string
+		lineageTag: 96c90913-2888-5c8f-b7d9-651b23758af8
+		dataCategory: PostalCode
+		summarizeBy: none
+		sourceColumn: zip_prefix
+
+	column country_code
+		dataType: string
+		lineageTag: e2a21187-d372-5e83-b8c3-dc8432a780fb
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: country_code
+
+	column state_code
+		dataType: string
+		lineageTag: e490634e-1a38-59f7-8c8c-f3b3fcfdfb2a
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: state_code
+
+	column city_normalized
+		dataType: string
+		lineageTag: 59aa5596-da8d-5b90-9481-f882c9ed5d8d
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: city_normalized
+
+	column city_state_label
+		dataType: string
+		lineageTag: 537335df-de34-5b35-88f2-3ee141aee9c8
+		dataCategory: Place
+		summarizeBy: none
+		sourceColumn: city_state_label
+
+	column latitude
+		dataType: double
+		formatString: 0.0000000
+		lineageTag: 8c45744f-5058-5436-8375-65e6a9f3133a
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: latitude
+
+	column longitude
+		dataType: double
+		formatString: 0.0000000
+		lineageTag: 16cc14c8-876a-56a2-bd01-b7be71abcfd2
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: longitude
+
+	column coordinate_quality_code
+		dataType: string
+		lineageTag: 39152c35-993b-5b29-99ae-ce9f7dff2b9b
+		summarizeBy: none
+		sourceColumn: coordinate_quality_code
+
+	hierarchy 'Bang - Thành phố - Zip'
+		lineageTag: 7f7193c9-0f78-51a3-8b54-b41959762187
+
+		level state_code
+			lineageTag: 52c79d99-50c8-5225-a0d9-b8792119378d
+			column: state_code
+
+		level city_normalized
+			lineageTag: 1eeff21e-4c92-58d3-91bd-78389cee3a2f
+			column: city_normalized
+
+		level zip_prefix
+			lineageTag: 2a3ddf59-64f3-51a7-8ca8-23f4af31d302
+			column: zip_prefix
+
+	partition dim_geography = m
+		mode: import
+		source =
+			let
+			    Source = Sql.Database(SqlServer, SqlDatabase),
+			    Data = Source{[Schema="dwh", Item="dim_geography"]}[Data],
+			    Selected = Table.SelectColumns(Data, {"geography_key", "zip_prefix", "country_code", "state_code", "city_normalized", "city_state_label", "latitude", "longitude", "coordinate_quality_code"})
+			in
+			    Selected

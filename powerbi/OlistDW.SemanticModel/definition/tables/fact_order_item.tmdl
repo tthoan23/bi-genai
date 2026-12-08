@@ -1,0 +1,127 @@
+table fact_order_item
+	lineageTag: 17a59fe8-fa03-51fc-aaae-d88776e7e4b5
+
+	measure 'Tiền hàng (BRL)' = SUM(fact_order_item[price_amount])
+		formatString: #,0.00
+		lineageTag: 03ba7dc1-77af-5a1c-8c08-eb00adbce231
+
+	measure 'Phí vận chuyển (BRL)' = SUM(fact_order_item[freight_amount])
+		formatString: #,0.00
+		lineageTag: b5962426-43ab-5931-80ff-4045b95a9e94
+
+	measure 'Tổng tiền (BRL)' = SUM(fact_order_item[item_total_amount])
+		formatString: #,0.00
+		lineageTag: b5a12b2d-721a-5fbe-9d29-b53ec2899ac4
+
+	measure 'Số dòng hàng' = SUM(fact_order_item[item_line_count])
+		formatString: #,0
+		lineageTag: cf877dd8-cba3-5b5f-8841-399890951c85
+
+	measure 'Số người bán' = DISTINCTCOUNT(fact_order_item[seller_key])
+		formatString: #,0
+		lineageTag: c7aba06b-74bb-5372-833e-6e9e8f2f65a8
+
+	measure 'Tỷ lệ phí vận chuyển' = DIVIDE([Phí vận chuyển (BRL)], [Tiền hàng (BRL)])
+		formatString: 0.00%
+		lineageTag: 434b4e49-8ba6-5c07-9bab-6d0d37e745c2
+
+	measure 'Giá trị đơn TB (BRL)' = DIVIDE([Tổng tiền (BRL)], DISTINCTCOUNT(fact_order_item[order_id]))
+		formatString: #,0.00
+		lineageTag: fa023322-e7f5-5464-975c-cfc4e4a46f92
+
+	column order_id
+		dataType: string
+		lineageTag: 39cfb010-30a8-5b53-b7ee-09a6221cb116
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column order_item_id
+		dataType: int64
+		formatString: 0
+		lineageTag: fbcbbb44-47ca-5b94-bd0d-47f2eb05441c
+		summarizeBy: none
+		sourceColumn: order_item_id
+
+	column purchase_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0ecfd323-c43e-5263-bd7b-c4dd3911117f
+		summarizeBy: none
+		sourceColumn: purchase_date_key
+
+	column customer_geography_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2e6264a3-0938-5ab7-8cdc-551f13abe61b
+		summarizeBy: none
+		sourceColumn: customer_geography_key
+
+	column product_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 24dfa947-4eb5-5cfb-8484-1cbad853038b
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column seller_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9950f4f5-8618-57c5-9c0f-9019a150e255
+		summarizeBy: none
+		sourceColumn: seller_key
+
+	column seller_geography_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9fbbb526-565b-5ffc-a2b3-928ffe2a3016
+		summarizeBy: none
+		sourceColumn: seller_geography_key
+
+	column item_line_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 0be53f6b-2d9f-5e20-9979-7a6d492405ca
+		summarizeBy: sum
+		sourceColumn: item_line_count
+
+	column price_amount
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: ca382247-2ba8-5eb5-b63f-03f0c88c7399
+		summarizeBy: sum
+		sourceColumn: price_amount
+
+	column freight_amount
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: c30d82c6-727b-53fb-8031-1fff38ae23a7
+		summarizeBy: sum
+		sourceColumn: freight_amount
+
+	column item_total_amount
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 93a58e5e-1083-541f-9424-2e93583941a3
+		summarizeBy: sum
+		sourceColumn: item_total_amount
+
+	column source_batch_id
+		dataType: string
+		lineageTag: f82b2e7a-9b84-5ce5-be99-8942f28f9d70
+		summarizeBy: none
+		sourceColumn: source_batch_id
+
+	partition fact_order_item = m
+		mode: import
+		source =
+			let
+			    Source = Sql.Database(SqlServer, SqlDatabase),
+			    Data = Source{[Schema="dwh", Item="fact_order_item"]}[Data],
+			    Selected = Table.SelectColumns(Data, {"order_id", "order_item_id", "purchase_date_key", "customer_geography_key", "product_key", "seller_key", "seller_geography_key", "item_line_count", "price_amount", "freight_amount", "item_total_amount", "source_batch_id"})
+			in
+			    Selected

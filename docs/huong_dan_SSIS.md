@@ -96,8 +96,7 @@ Mỗi lần chạy: nhấp phải **`Master.dtsx`** trong Solution Explorer → 
 - Dòng cuối tab **Output** (chọn *Show output from: Debug*) phải là `... finished: Success`.
 - Nhấn **Shift+F5** để dừng gỡ lỗi trước khi chạy lần sau.
 
-`DFT cln_geolocation` (trong `Transform_Clean`) mất vài phút vì xử lý hơn 1 triệu dòng và sắp xếp để bỏ trùng.
-Đây không phải bị treo.
+`DFT cln_geolocation` (trong `Transform_Clean`) đọc hơn 1 triệu dòng nên chậm hơn các bước khác; chờ đến khi có dấu tick xanh.
 
 ### 5.1. Full Load lần đầu: `BatchId = FULL_001`
 
@@ -192,7 +191,7 @@ Thứ tự: `Ingest_Staging` → `Transform_Clean` → `Transform_Business` → 
 | `Cannot bulk load … does not exist or you don't have file access rights` | Sai `RawDir` hoặc chưa tạo batch (mục 2), hoặc dịch vụ SQL Server không có quyền đọc thư mục (mục 0) |
 | `Sai tiêu đề file …` | File CSV không đúng cấu trúc; tạo lại bằng `make_batches.py` |
 | Một package báo đỏ | Tab **Output** (Debug), tìm dòng `Error:` đầu tiên; xem thêm `audit.etl_run.error_message` |
-| Package đứng lâu ở `DFT cln_geolocation` | Bình thường, chờ vài phút |
+| Package đứng lâu ở `DFT cln_geolocation` | Bình thường (hơn 1 triệu dòng), chờ thêm |
 | VS báo file đã đổi bên ngoài | Đóng solution **không lưu**, mở lại |
 | Sau khi pull bản mới | Chạy lại `07_etl_procs.sql`, `08_ingest_ssis.sql` (và `05`, `06` nếu có đổi); đóng mở lại solution |
 

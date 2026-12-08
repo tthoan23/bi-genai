@@ -4,7 +4,7 @@
 
 ```
 9 file CSV ──► SSIS (Extract → Validate → Load Staging → Transform → Load Dim/Fact → Test) ──► SQL Server OlistDW ──► Power BI ──► AI tóm tắt, giải thích
- data/batches/                     ssis/OlistETL/                                          sql_server/            Dashboard_OlistDW.pbix
+ data/batches/                     ssis/OlistETL/                                          sql_server/            powerbi/OlistDW.pbip
 ```
 
 | Công cụ | Dùng để |
@@ -52,8 +52,8 @@ bi-genai/
 │   ├── OlistETL/queries/               câu SQL nguồn của các OLE DB Source
 │   └── tools/                          sinh package bằng C# (build.ps1), đăng ký package vào project
 ├── ai/                                 Generative AI: tóm tắt, giải thích KPI, hỏi đáp (xem ai/README.md)
-├── docs/                               hướng dẫn chạy, mô tả thiết kế, cài đặt Windows
-└── Dashboard_OlistDW.pbix              dashboard Power BI kết nối OlistDW
+├── powerbi/                            dashboard dạng PBIP: OlistDW.pbip, .Report (4 trang), .SemanticModel (TMDL)
+└── docs/                               hướng dẫn chạy, mô tả thiết kế, cài đặt Windows, chia việc
 ```
 
 ## 2. Cài công cụ (làm một lần)
@@ -144,11 +144,21 @@ FROM dwh.fact_order_experience;
 ## 7. Dashboard Power BI
 
 1. Chạy ETL đến ít nhất `INC_002` (mục 5).
-2. Mở `Dashboard_OlistDW.pbix` bằng Power BI Desktop.
-3. Nếu tên máy chủ SQL khác máy đã tạo file: **Transform data → Data source settings → Change Source**, sửa server (ví dụ `localhost\SQLEXPRESS`), database `OlistDW`.
-4. Bấm **Refresh**. Sau mỗi batch chạy SUCCESS, refresh lại để cập nhật.
+2. Chạy `sql_server/09_ai_insight.sql` (bảng `ai_insight` của trang AI; chưa chạy AI thì trang này trống).
+3. Mở `powerbi/OlistDW.pbip` bằng Power BI Desktop (bản từ 2024 trở lên; nếu hỏi thì bật **File → Options → Preview features → Power BI Project (.pbip)**).
+4. Tên máy chủ khác `localhost\SQLEXPRESS`: **Transform data → Edit parameters**, sửa `SqlServer` (và `SqlDatabase` nếu cần).
+5. Bấm **Refresh**. Sau mỗi batch chạy SUCCESS, refresh lại để cập nhật.
 
-Dashboard chỉ đọc schema `dwh` (2 fact, 7 dimension), chế độ Import. Gợi ý semantic model và các measure DAX: [docs/Mo_ta_SSIS.md](docs/Mo_ta_SSIS.md) mục 3.2.
+Lưu bằng **File → Save** (giữ dạng .pbip) để git thấy thay đổi theo từng file. Cấu trúc:
+
+| Phần | Nội dung |
+|---|---|
+| `OlistDW.SemanticModel/definition/tables/` | 2 fact, `dim_date` (chỉ ngày thật), `dim_geography` (khách), `dim_geography_seller` (người bán), `dim_order_status`, `dim_delivery_outcome`, `dim_product`, `dim_seller`, `ai_insight` |
+| `relationships.tmdl` | Quan hệ theo khoá thay thế; `dim_date` nối theo ngày mua, ngày giao và ngày dự kiến để không hoạt động (dùng `USERELATIONSHIP`) |
+| Measure | Trong `fact_order_experience.tmdl` (đơn, trễ, đánh giá, số ngày chờ TB/trung vị/P90) và `fact_order_item.tmdl` (tiền hàng, phí vận chuyển) |
+| `OlistDW.Report/report.json` | 4 trang: Tổng quan; Giao hàng & Đánh giá; Danh mục & Người bán; AI tóm tắt |
+
+Chi tiết semantic model và measure: [docs/Mo_ta_SSIS.md](docs/Mo_ta_SSIS.md) mục 3.2.
 
 ## 8. AI tóm tắt, giải thích và hỏi đáp
 
@@ -171,7 +181,8 @@ python -m ai.ask --show-sql "Bang nào có tỷ lệ giao trễ cao nhất?"
 - [x] SSIS: Transform (`Transform_Clean`, `Transform_Business`)
 - [x] SSIS: Load Dimensions, Load Facts, kiểm thử (`Test_DW`), điều phối (`Master`)
 - [x] Full Load lần đầu, Incremental Load các lần sau; chạy lại không trùng; xử lý dòng lỗi
-- [ ] Dashboard Power BI hoàn chỉnh (đã có file kết nối `OlistDW`)
+- [x] Dashboard Power BI dạng PBIP: semantic model, measure, 4 trang (`powerbi/`)
+- [ ] Mở trên Windows, refresh với kho thật và chỉnh bố cục
 - [x] Khung AI: tóm tắt, giải thích, hỏi đáp, kiểm chứng số liệu (`ai/`)
 - [ ] Chạy AI trên kho thật và đưa kết quả lên dashboard
 
@@ -184,9 +195,10 @@ python -m ai.ask --show-sql "Bang nào có tỷ lệ giao trễ cao nhất?"
 | `Cannot bulk load … does not exist or you don't have file access rights` | Sai `RawDir`, chưa tạo batch (mục 3), hoặc dịch vụ SQL Server không có quyền đọc thư mục repo (mục 2) |
 | `Sai tiêu đề file …` | File CSV không đúng cấu trúc; tạo lại bằng `make_batches.py` |
 | Một package báo đỏ | Tab **Output** (Debug), tìm dòng `Error:` đầu tiên; xem thêm `audit.etl_run.error_message` |
-| Package đứng lâu ở `DFT cln_geolocation` | Bình thường (hơn 1 triệu dòng, có Sort), chờ vài phút |
+| Package đứng lâu ở `DFT cln_geolocation` | Bình thường (hơn 1 triệu dòng), chờ thêm |
 | Sau khi pull bản mới | Chạy lại `07_etl_procs.sql`, `08_ingest_ssis.sql` (và `05`, `06` nếu có đổi); đóng mở lại solution |
-| Power BI không kết nối được | Sửa server ở **Data source settings** (mục 7); kiểm tra đã chạy ETL |
+| Power BI không kết nối được | Sửa tham số `SqlServer` (mục 7); kiểm tra đã chạy ETL |
+| Refresh báo thiếu `v_ai_insight_latest` | Chạy `sql_server/09_ai_insight.sql` |
 | `python -m ai...` báo lỗi ODBC driver | Cài **ODBC Driver 18 for SQL Server** ([ai/README.md](ai/README.md)) |
 | AI báo chưa đăng nhập Anthropic | Chạy `ant auth login` hoặc đặt `ANTHROPIC_API_KEY` |
 

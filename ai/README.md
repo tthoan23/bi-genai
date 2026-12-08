@@ -79,11 +79,9 @@ Không có SQL Server (ví dụ khi demo trên máy khác): lưu bảng số li�
 
 ## Hiển thị trên Power BI
 
-1. Power BI Desktop → **Get data → SQL Server** → `OlistDW`, chọn view `dwh.v_ai_insight_latest` (chỉ lấy lần chạy mới nhất).
-2. Trang Overview: thêm visual **Table** hoặc **Multi-row card** lọc `section = "tom_tat"`, cột `content`, sắp theo `sort_order`.
-3. Trang Diagnostic: lọc `section = "giai_thich"`, hiện `title`, `evidence`, `content`, `confidence`.
-4. Nên hiện cả `source_ids` và `unverified_numbers` để người xem biết ý nào đã được đối chiếu với số liệu.
-5. Sau mỗi batch ETL: chạy `python -m ai.insight --save` rồi **Refresh** Power BI.
+Bảng `ai_insight` trong `powerbi/OlistDW.pbip` đã đọc sẵn view `dwh.v_ai_insight_latest` (chỉ lần chạy mới nhất). Trang **4. AI tóm tắt** hiện `section`, `title`, `content`, `evidence`, `confidence` và `unverified_numbers`, để người xem biết ý nào đã được đối chiếu với số liệu.
+
+Sau mỗi batch ETL: chạy `python -m ai.insight --save` rồi **Refresh** Power BI.
 
 ## Kiểm thử
 

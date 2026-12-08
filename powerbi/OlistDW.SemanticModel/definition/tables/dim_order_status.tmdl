@@ -1,0 +1,37 @@
+table dim_order_status
+	lineageTag: 48644d59-719c-54a1-8d9e-542e42aa369f
+
+	column status_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 1703dcd1-ba82-5274-9c33-fb1aad61cbef
+		summarizeBy: none
+		sourceColumn: status_key
+
+	column order_status
+		dataType: string
+		lineageTag: 00fd61cb-6380-542b-8955-d46f79c5ab12
+		summarizeBy: none
+		sourceColumn: order_status
+
+	column status_label
+		dataType: string
+		lineageTag: d67ef30e-4ca9-55b7-827b-c4602eeeccea
+		summarizeBy: none
+		sourceColumn: status_label
+
+	column status_group
+		dataType: string
+		lineageTag: fbe4c52d-8ba9-53de-a25f-d20bc1c75f44
+		summarizeBy: none
+		sourceColumn: status_group
+
+	partition dim_order_status = m
+		mode: import
+		source =
+			let
+			    Source = Sql.Database(SqlServer, SqlDatabase),
+			    Data = Source{[Schema="dwh", Item="dim_order_status"]}[Data],
+			    Selected = Table.SelectColumns(Data, {"status_key", "order_status", "status_label", "status_group"})
+			in
+			    Selected

@@ -1,0 +1,69 @@
+table dim_product
+	lineageTag: c852408a-8d04-54a1-9c23-e390260a16ee
+
+	column product_key
+		dataType: int64
+		formatString: 0
+		lineageTag: f774e690-7d43-516f-af50-6fae87320648
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column product_id
+		dataType: string
+		lineageTag: 1828e341-94c0-5b02-872d-1a6dd134b3ed
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column category_name_original
+		dataType: string
+		lineageTag: 6c8aacf3-aabf-519a-95ad-266371daa952
+		summarizeBy: none
+		sourceColumn: category_name_original
+
+	column category_name_english
+		dataType: string
+		lineageTag: 3232e4df-15aa-5a4a-b88e-8f10e419cce6
+		summarizeBy: none
+		sourceColumn: category_name_english
+
+	column product_weight_g
+		dataType: double
+		formatString: #,0
+		lineageTag: 642a40da-93dd-5995-84a5-7ce5d3cd10e5
+		summarizeBy: none
+		sourceColumn: product_weight_g
+
+	column missing_category_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: 2732710f-99c1-5a46-8988-a4da3862f269
+		summarizeBy: none
+		sourceColumn: missing_category_flag
+
+	column missing_translation_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d7acb95-65af-5a85-8d7e-59b64d6036c6
+		summarizeBy: none
+		sourceColumn: missing_translation_flag
+
+	hierarchy 'Danh mục - Sản phẩm'
+		lineageTag: c9b8bbe7-c161-5b2f-a9a7-810a1893a382
+
+		level category_name_english
+			lineageTag: b6fd2168-56ca-54b7-baa9-bbbd4489ca63
+			column: category_name_english
+
+		level product_id
+			lineageTag: cc081176-81a9-5c25-b245-44f81555f7ef
+			column: product_id
+
+	partition dim_product = m
+		mode: import
+		source =
+			let
+			    Source = Sql.Database(SqlServer, SqlDatabase),
+			    Data = Source{[Schema="dwh", Item="dim_product"]}[Data],
+			    Selected = Table.SelectColumns(Data, {"product_key", "product_id", "category_name_original", "category_name_english", "product_weight_g", "missing_category_flag", "missing_translation_flag"})
+			in
+			    Selected

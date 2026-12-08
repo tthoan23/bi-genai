@@ -1,0 +1,72 @@
+table dim_geography_seller
+	lineageTag: 1248ae3e-90ca-5055-9aa6-8cd089a7c3a4
+
+	column seller_geography_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 4f92e408-4bf1-5c59-b20e-2105b929cafc
+		summarizeBy: none
+		sourceColumn: seller_geography_key
+
+	column seller_zip_prefix
+		dataType: string
+		lineageTag: d83848f8-2338-550a-a975-0f5f4e7f4661
+		dataCategory: PostalCode
+		summarizeBy: none
+		sourceColumn: seller_zip_prefix
+
+	column seller_state_code
+		dataType: string
+		lineageTag: 4732ca04-026c-5805-876e-be17e9103309
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: seller_state_code
+
+	column seller_city_normalized
+		dataType: string
+		lineageTag: 4bae7342-a0e7-526b-a90f-fc277dfd9fe0
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: seller_city_normalized
+
+	column seller_latitude
+		dataType: double
+		formatString: 0.0000000
+		lineageTag: caf63d3c-ed0c-5b49-a05a-d6d1a440652b
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: seller_latitude
+
+	column seller_longitude
+		dataType: double
+		formatString: 0.0000000
+		lineageTag: b1bd24ed-936e-5340-b57d-5baa200ffb87
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: seller_longitude
+
+	hierarchy 'Bang NB - Thành phố NB'
+		lineageTag: 565dd777-e946-55ce-baa1-d01b260836d3
+
+		level seller_state_code
+			lineageTag: 9db13a7e-a5f1-5be2-8b4f-683eacccb8ec
+			column: seller_state_code
+
+		level seller_city_normalized
+			lineageTag: ba247efc-fbfc-5517-a315-296c85030c3d
+			column: seller_city_normalized
+
+		level seller_zip_prefix
+			lineageTag: 01017dce-d974-5882-811d-726ca3f5224a
+			column: seller_zip_prefix
+
+	partition dim_geography_seller = m
+		mode: import
+		source =
+			let
+			    Source = Sql.Database(SqlServer, SqlDatabase),
+			    Data = Source{[Schema="dwh", Item="dim_geography"]}[Data],
+			    Selected = Table.SelectColumns(Data, {"geography_key", "zip_prefix", "state_code", "city_normalized", "latitude", "longitude"}),
+			    Renamed = Table.RenameColumns(Selected, {{"geography_key", "seller_geography_key"}, {"zip_prefix", "seller_zip_prefix"}, {"state_code", "seller_state_code"}, {"city_normalized", "seller_city_normalized"}, {"latitude", "seller_latitude"}, {"longitude", "seller_longitude"}})
+			in
+			    Renamed

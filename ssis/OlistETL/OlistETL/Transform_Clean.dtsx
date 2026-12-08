@@ -1231,511 +1231,6 @@ WHERE rn = 1
           version="1">
           <components>
             <component
-              refId="Package\DFT cln_geolocation\CNV Toa do chinh xac"
-              componentClassID="Microsoft.DataConvert"
-              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
-              description="Data Conversion"
-              localeId="1033"
-              name="CNV Toa do chinh xac"
-              usesDispositions="true">
-              <inputs>
-                <input
-                  refId="Package\DFT cln_geolocation\CNV Toa do chinh xac.Inputs[Data Conversion Input]"
-                  name="Data Conversion Input">
-                  <inputColumns>
-                    <inputColumn
-                      refId="Package\DFT cln_geolocation\CNV Toa do chinh xac.Inputs[Data Conversion Input].Columns[lat_raw]"
-                      cachedDataType="wstr"
-                      cachedLength="255"
-                      cachedName="lat_raw"
-                      lineageId="Package\DFT cln_geolocation\DER Chuan hoa.Outputs[Derived Column Output].Columns[lat_raw]" />
-                    <inputColumn
-                      refId="Package\DFT cln_geolocation\CNV Toa do chinh xac.Inputs[Data Conversion Input].Columns[lng_raw]"
-                      cachedDataType="wstr"
-                      cachedLength="255"
-                      cachedName="lng_raw"
-                      lineageId="Package\DFT cln_geolocation\DER Chuan hoa.Outputs[Derived Column Output].Columns[lng_raw]" />
-                  </inputColumns>
-                  <externalMetadataColumns />
-                </input>
-              </inputs>
-              <outputs>
-                <output
-                  refId="Package\DFT cln_geolocation\CNV Toa do chinh xac.Outputs[Data Conversion Output]"
-                  exclusionGroup="1"
-                  name="Data Conversion Output"
-                  synchronousInputId="Package\DFT cln_geolocation\CNV Toa do chinh xac.Inputs[Data Conversion Input]">
-                  <outputColumns>
-                    <outputColumn
-                      refId="Package\DFT cln_geolocation\CNV Toa do chinh xac.Outputs[Data Conversion Output].Columns[lat_full]"
-                      dataType="numeric"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="IgnoreFailure"
-                      lineageId="Package\DFT cln_geolocation\CNV Toa do chinh xac.Outputs[Data Conversion Output].Columns[lat_full]"
-                      name="lat_full"
-                      precision="38"
-                      scale="24"
-                      truncationRowDisposition="IgnoreFailure">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Specifies the input column used as the source of data for the conversion."
-                          name="SourceInputColumnLineageID">#{Package\DFT cln_geolocation\DER Chuan hoa.Outputs[Derived Column Output].Columns[lat_raw]}</property>
-                        <property
-                          dataType="System.Boolean"
-                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
-                          name="FastParse">false</property>
-                      </properties>
-                    </outputColumn>
-                    <outputColumn
-                      refId="Package\DFT cln_geolocation\CNV Toa do chinh xac.Outputs[Data Conversion Output].Columns[lng_full]"
-                      dataType="numeric"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="IgnoreFailure"
-                      lineageId="Package\DFT cln_geolocation\CNV Toa do chinh xac.Outputs[Data Conversion Output].Columns[lng_full]"
-                      name="lng_full"
-                      precision="38"
-                      scale="24"
-                      truncationRowDisposition="IgnoreFailure">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Specifies the input column used as the source of data for the conversion."
-                          name="SourceInputColumnLineageID">#{Package\DFT cln_geolocation\DER Chuan hoa.Outputs[Derived Column Output].Columns[lng_raw]}</property>
-                        <property
-                          dataType="System.Boolean"
-                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
-                          name="FastParse">false</property>
-                      </properties>
-                    </outputColumn>
-                  </outputColumns>
-                  <externalMetadataColumns />
-                </output>
-                <output
-                  refId="Package\DFT cln_geolocation\CNV Toa do chinh xac.Outputs[Data Conversion Error Output]"
-                  exclusionGroup="1"
-                  isErrorOut="true"
-                  name="Data Conversion Error Output"
-                  synchronousInputId="Package\DFT cln_geolocation\CNV Toa do chinh xac.Inputs[Data Conversion Input]">
-                  <outputColumns>
-                    <outputColumn
-                      refId="Package\DFT cln_geolocation\CNV Toa do chinh xac.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
-                      dataType="i4"
-                      lineageId="Package\DFT cln_geolocation\CNV Toa do chinh xac.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
-                      name="ErrorCode"
-                      specialFlags="1" />
-                    <outputColumn
-                      refId="Package\DFT cln_geolocation\CNV Toa do chinh xac.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
-                      dataType="i4"
-                      lineageId="Package\DFT cln_geolocation\CNV Toa do chinh xac.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
-                      name="ErrorColumn"
-                      specialFlags="2" />
-                  </outputColumns>
-                  <externalMetadataColumns />
-                </output>
-              </outputs>
-            </component>
-            <component
-              refId="Package\DFT cln_geolocation\DER Chuan hoa"
-              componentClassID="Microsoft.DerivedColumn"
-              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
-              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
-              localeId="1033"
-              name="DER Chuan hoa"
-              usesDispositions="true">
-              <inputs>
-                <input
-                  refId="Package\DFT cln_geolocation\DER Chuan hoa.Inputs[Derived Column Input]"
-                  description="Input to the Derived Column Transformation"
-                  name="Derived Column Input">
-                  <inputColumns>
-                    <inputColumn
-                      refId="Package\DFT cln_geolocation\DER Chuan hoa.Inputs[Derived Column Input].Columns[geolocation_zip_code_prefix]"
-                      cachedDataType="wstr"
-                      cachedLength="255"
-                      cachedName="geolocation_zip_code_prefix"
-                      lineageId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[geolocation_zip_code_prefix]" />
-                    <inputColumn
-                      refId="Package\DFT cln_geolocation\DER Chuan hoa.Inputs[Derived Column Input].Columns[geolocation_city]"
-                      cachedDataType="wstr"
-                      cachedLength="255"
-                      cachedName="geolocation_city"
-                      lineageId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[geolocation_city]" />
-                    <inputColumn
-                      refId="Package\DFT cln_geolocation\DER Chuan hoa.Inputs[Derived Column Input].Columns[geolocation_state]"
-                      cachedDataType="wstr"
-                      cachedLength="255"
-                      cachedName="geolocation_state"
-                      lineageId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[geolocation_state]" />
-                    <inputColumn
-                      refId="Package\DFT cln_geolocation\DER Chuan hoa.Inputs[Derived Column Input].Columns[geolocation_lat]"
-                      cachedDataType="wstr"
-                      cachedLength="255"
-                      cachedName="geolocation_lat"
-                      lineageId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[geolocation_lat]" />
-                    <inputColumn
-                      refId="Package\DFT cln_geolocation\DER Chuan hoa.Inputs[Derived Column Input].Columns[geolocation_lng]"
-                      cachedDataType="wstr"
-                      cachedLength="255"
-                      cachedName="geolocation_lng"
-                      lineageId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[geolocation_lng]" />
-                  </inputColumns>
-                  <externalMetadataColumns />
-                </input>
-              </inputs>
-              <outputs>
-                <output
-                  refId="Package\DFT cln_geolocation\DER Chuan hoa.Outputs[Derived Column Output]"
-                  description="Default Output of the Derived Column Transformation"
-                  exclusionGroup="1"
-                  name="Derived Column Output"
-                  synchronousInputId="Package\DFT cln_geolocation\DER Chuan hoa.Inputs[Derived Column Input]">
-                  <outputColumns>
-                    <outputColumn
-                      refId="Package\DFT cln_geolocation\DER Chuan hoa.Outputs[Derived Column Output].Columns[zip_prefix]"
-                      dataType="wstr"
-                      errorOrTruncationOperation="Computation"
-                      errorRowDisposition="FailComponent"
-                      length="5"
-                      lineageId="Package\DFT cln_geolocation\DER Chuan hoa.Outputs[Derived Column Output].Columns[zip_prefix]"
-                      name="zip_prefix"
-                      truncationRowDisposition="FailComponent">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.String"
-                          description="Derived Column Expression"
-                          name="Expression">(DT_WSTR,5)(ISNULL(#{Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[geolocation_zip_code_prefix]}) ? NULL(DT_WSTR,5) : (LEN(TRIM(#{Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[geolocation_zip_code_prefix]})) &gt;= 1 &amp;&amp; LEN(TRIM(#{Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[geolocation_zip_code_prefix]})) &lt;= 5 &amp;&amp; LEN(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(TRIM(#{Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[geolocation_zip_code_prefix]}),"0",""),"1",""),"2",""),"3",""),"4",""),"5",""),"6",""),"7",""),"8",""),"9","")) == 0 ? (DT_WSTR,5)RIGHT("00000" + TRIM(#{Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[geolocation_zip_code_prefix]}),5) : NULL(DT_WSTR,5)))</property>
-                        <property
-                          containsID="true"
-                          dataType="System.String"
-                          description="Derived Column Friendly Expression"
-                          expressionType="Notify"
-                          name="FriendlyExpression">(DT_WSTR,5)(ISNULL(geolocation_zip_code_prefix) ? NULL(DT_WSTR,5) : (LEN(TRIM(geolocation_zip_code_prefix)) &gt;= 1 &amp;&amp; LEN(TRIM(geolocation_zip_code_prefix)) &lt;= 5 &amp;&amp; LEN(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(TRIM(geolocation_zip_code_prefix),"0",""),"1",""),"2",""),"3",""),"4",""),"5",""),"6",""),"7",""),"8",""),"9","")) == 0 ? (DT_WSTR,5)RIGHT("00000" + TRIM(geolocation_zip_code_prefix),5) : NULL(DT_WSTR,5)))</property>
-                      </properties>
-                    </outputColumn>
-                    <outputColumn
-                      refId="Package\DFT cln_geolocation\DER Chuan hoa.Outputs[Derived Column Output].Columns[city_step1]"
-                      dataType="wstr"
-                      errorOrTruncationOperation="Computation"
-                      errorRowDisposition="FailComponent"
-                      length="255"
-                      lineageId="Package\DFT cln_geolocation\DER Chuan hoa.Outputs[Derived Column Output].Columns[city_step1]"
-                      name="city_step1"
-                      truncationRowDisposition="FailComponent">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.String"
-                          description="Derived Column Expression"
-                          name="Expression">(DT_WSTR,255)(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(LOWER(TRIM(#{Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[geolocation_city]})),"á","a"),"à","a"),"â","a"),"ã","a"),"ä","a"),"é","e"),"è","e"),"ê","e"),"ë","e"),"í","i"),"ì","i"),"î","i"),"ï","i"),"ó","o"),"ò","o"),"ô","o"),"õ","o"),"ö","o"),"ú","u"),"ù","u"),"û","u"),"ü","u"),"ç","c"),"\t"," "),"\n"," "),"\r"," "))</property>
-                        <property
-                          containsID="true"
-                          dataType="System.String"
-                          description="Derived Column Friendly Expression"
-                          expressionType="Notify"
-                          name="FriendlyExpression">(DT_WSTR,255)(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(LOWER(TRIM(geolocation_city)),"á","a"),"à","a"),"â","a"),"ã","a"),"ä","a"),"é","e"),"è","e"),"ê","e"),"ë","e"),"í","i"),"ì","i"),"î","i"),"ï","i"),"ó","o"),"ò","o"),"ô","o"),"õ","o"),"ö","o"),"ú","u"),"ù","u"),"û","u"),"ü","u"),"ç","c"),"\t"," "),"\n"," "),"\r"," "))</property>
-                      </properties>
-                    </outputColumn>
-                    <outputColumn
-                      refId="Package\DFT cln_geolocation\DER Chuan hoa.Outputs[Derived Column Output].Columns[state_c]"
-                      dataType="wstr"
-                      errorOrTruncationOperation="Computation"
-                      errorRowDisposition="FailComponent"
-                      length="255"
-                      lineageId="Package\DFT cln_geolocation\DER Chuan hoa.Outputs[Derived Column Output].Columns[state_c]"
-                      name="state_c"
-                      truncationRowDisposition="FailComponent">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.String"
-                          description="Derived Column Expression"
-                          name="Expression">(DT_WSTR,255)(REPLACENULL(TRIM(#{Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[geolocation_state]}),"") == "" ? NULL(DT_WSTR,255) : (DT_WSTR,255)UPPER(TRIM(#{Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[geolocation_state]})))</property>
-                        <property
-                          containsID="true"
-                          dataType="System.String"
-                          description="Derived Column Friendly Expression"
-                          expressionType="Notify"
-                          name="FriendlyExpression">(DT_WSTR,255)(REPLACENULL(TRIM(geolocation_state),"") == "" ? NULL(DT_WSTR,255) : (DT_WSTR,255)UPPER(TRIM(geolocation_state)))</property>
-                      </properties>
-                    </outputColumn>
-                    <outputColumn
-                      refId="Package\DFT cln_geolocation\DER Chuan hoa.Outputs[Derived Column Output].Columns[lat_raw]"
-                      dataType="wstr"
-                      errorOrTruncationOperation="Computation"
-                      errorRowDisposition="FailComponent"
-                      length="255"
-                      lineageId="Package\DFT cln_geolocation\DER Chuan hoa.Outputs[Derived Column Output].Columns[lat_raw]"
-                      name="lat_raw"
-                      truncationRowDisposition="FailComponent">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.String"
-                          description="Derived Column Expression"
-                          name="Expression">(DT_WSTR,255)(REPLACENULL(TRIM(#{Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[geolocation_lat]}),"") == "" ? NULL(DT_WSTR,255) : (DT_WSTR,255)TRIM(#{Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[geolocation_lat]}))</property>
-                        <property
-                          containsID="true"
-                          dataType="System.String"
-                          description="Derived Column Friendly Expression"
-                          expressionType="Notify"
-                          name="FriendlyExpression">(DT_WSTR,255)(REPLACENULL(TRIM(geolocation_lat),"") == "" ? NULL(DT_WSTR,255) : (DT_WSTR,255)TRIM(geolocation_lat))</property>
-                      </properties>
-                    </outputColumn>
-                    <outputColumn
-                      refId="Package\DFT cln_geolocation\DER Chuan hoa.Outputs[Derived Column Output].Columns[lng_raw]"
-                      dataType="wstr"
-                      errorOrTruncationOperation="Computation"
-                      errorRowDisposition="FailComponent"
-                      length="255"
-                      lineageId="Package\DFT cln_geolocation\DER Chuan hoa.Outputs[Derived Column Output].Columns[lng_raw]"
-                      name="lng_raw"
-                      truncationRowDisposition="FailComponent">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.String"
-                          description="Derived Column Expression"
-                          name="Expression">(DT_WSTR,255)(REPLACENULL(TRIM(#{Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[geolocation_lng]}),"") == "" ? NULL(DT_WSTR,255) : (DT_WSTR,255)TRIM(#{Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[geolocation_lng]}))</property>
-                        <property
-                          containsID="true"
-                          dataType="System.String"
-                          description="Derived Column Friendly Expression"
-                          expressionType="Notify"
-                          name="FriendlyExpression">(DT_WSTR,255)(REPLACENULL(TRIM(geolocation_lng),"") == "" ? NULL(DT_WSTR,255) : (DT_WSTR,255)TRIM(geolocation_lng))</property>
-                      </properties>
-                    </outputColumn>
-                  </outputColumns>
-                  <externalMetadataColumns />
-                </output>
-                <output
-                  refId="Package\DFT cln_geolocation\DER Chuan hoa.Outputs[Derived Column Error Output]"
-                  description="Error Output of the Derived Column Transformation"
-                  exclusionGroup="1"
-                  isErrorOut="true"
-                  name="Derived Column Error Output"
-                  synchronousInputId="Package\DFT cln_geolocation\DER Chuan hoa.Inputs[Derived Column Input]">
-                  <outputColumns>
-                    <outputColumn
-                      refId="Package\DFT cln_geolocation\DER Chuan hoa.Outputs[Derived Column Error Output].Columns[ErrorCode]"
-                      dataType="i4"
-                      lineageId="Package\DFT cln_geolocation\DER Chuan hoa.Outputs[Derived Column Error Output].Columns[ErrorCode]"
-                      name="ErrorCode"
-                      specialFlags="1" />
-                    <outputColumn
-                      refId="Package\DFT cln_geolocation\DER Chuan hoa.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
-                      dataType="i4"
-                      lineageId="Package\DFT cln_geolocation\DER Chuan hoa.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
-                      name="ErrorColumn"
-                      specialFlags="2" />
-                  </outputColumns>
-                  <externalMetadataColumns />
-                </output>
-              </outputs>
-            </component>
-            <component
-              refId="Package\DFT cln_geolocation\DER Lam tron 7 so"
-              componentClassID="Microsoft.DerivedColumn"
-              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
-              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
-              localeId="1033"
-              name="DER Lam tron 7 so"
-              usesDispositions="true">
-              <inputs>
-                <input
-                  refId="Package\DFT cln_geolocation\DER Lam tron 7 so.Inputs[Derived Column Input]"
-                  description="Input to the Derived Column Transformation"
-                  name="Derived Column Input">
-                  <inputColumns>
-                    <inputColumn
-                      refId="Package\DFT cln_geolocation\DER Lam tron 7 so.Inputs[Derived Column Input].Columns[lat_full]"
-                      cachedDataType="numeric"
-                      cachedName="lat_full"
-                      cachedPrecision="38"
-                      cachedScale="24"
-                      lineageId="Package\DFT cln_geolocation\CNV Toa do chinh xac.Outputs[Data Conversion Output].Columns[lat_full]" />
-                    <inputColumn
-                      refId="Package\DFT cln_geolocation\DER Lam tron 7 so.Inputs[Derived Column Input].Columns[lng_full]"
-                      cachedDataType="numeric"
-                      cachedName="lng_full"
-                      cachedPrecision="38"
-                      cachedScale="24"
-                      lineageId="Package\DFT cln_geolocation\CNV Toa do chinh xac.Outputs[Data Conversion Output].Columns[lng_full]" />
-                  </inputColumns>
-                  <externalMetadataColumns />
-                </input>
-              </inputs>
-              <outputs>
-                <output
-                  refId="Package\DFT cln_geolocation\DER Lam tron 7 so.Outputs[Derived Column Output]"
-                  description="Default Output of the Derived Column Transformation"
-                  exclusionGroup="1"
-                  name="Derived Column Output"
-                  synchronousInputId="Package\DFT cln_geolocation\DER Lam tron 7 so.Inputs[Derived Column Input]">
-                  <outputColumns>
-                    <outputColumn
-                      refId="Package\DFT cln_geolocation\DER Lam tron 7 so.Outputs[Derived Column Output].Columns[lat]"
-                      dataType="numeric"
-                      errorOrTruncationOperation="Computation"
-                      errorRowDisposition="FailComponent"
-                      lineageId="Package\DFT cln_geolocation\DER Lam tron 7 so.Outputs[Derived Column Output].Columns[lat]"
-                      name="lat"
-                      precision="18"
-                      scale="7"
-                      truncationRowDisposition="IgnoreFailure">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.String"
-                          description="Derived Column Expression"
-                          name="Expression">(DT_NUMERIC,18,7)(ROUND(#{Package\DFT cln_geolocation\CNV Toa do chinh xac.Outputs[Data Conversion Output].Columns[lat_full]},7))</property>
-                        <property
-                          containsID="true"
-                          dataType="System.String"
-                          description="Derived Column Friendly Expression"
-                          expressionType="Notify"
-                          name="FriendlyExpression">(DT_NUMERIC,18,7)(ROUND(lat_full,7))</property>
-                      </properties>
-                    </outputColumn>
-                    <outputColumn
-                      refId="Package\DFT cln_geolocation\DER Lam tron 7 so.Outputs[Derived Column Output].Columns[lng]"
-                      dataType="numeric"
-                      errorOrTruncationOperation="Computation"
-                      errorRowDisposition="FailComponent"
-                      lineageId="Package\DFT cln_geolocation\DER Lam tron 7 so.Outputs[Derived Column Output].Columns[lng]"
-                      name="lng"
-                      precision="18"
-                      scale="7"
-                      truncationRowDisposition="IgnoreFailure">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.String"
-                          description="Derived Column Expression"
-                          name="Expression">(DT_NUMERIC,18,7)(ROUND(#{Package\DFT cln_geolocation\CNV Toa do chinh xac.Outputs[Data Conversion Output].Columns[lng_full]},7))</property>
-                        <property
-                          containsID="true"
-                          dataType="System.String"
-                          description="Derived Column Friendly Expression"
-                          expressionType="Notify"
-                          name="FriendlyExpression">(DT_NUMERIC,18,7)(ROUND(lng_full,7))</property>
-                      </properties>
-                    </outputColumn>
-                  </outputColumns>
-                  <externalMetadataColumns />
-                </output>
-                <output
-                  refId="Package\DFT cln_geolocation\DER Lam tron 7 so.Outputs[Derived Column Error Output]"
-                  description="Error Output of the Derived Column Transformation"
-                  exclusionGroup="1"
-                  isErrorOut="true"
-                  name="Derived Column Error Output"
-                  synchronousInputId="Package\DFT cln_geolocation\DER Lam tron 7 so.Inputs[Derived Column Input]">
-                  <outputColumns>
-                    <outputColumn
-                      refId="Package\DFT cln_geolocation\DER Lam tron 7 so.Outputs[Derived Column Error Output].Columns[ErrorCode]"
-                      dataType="i4"
-                      lineageId="Package\DFT cln_geolocation\DER Lam tron 7 so.Outputs[Derived Column Error Output].Columns[ErrorCode]"
-                      name="ErrorCode"
-                      specialFlags="1" />
-                    <outputColumn
-                      refId="Package\DFT cln_geolocation\DER Lam tron 7 so.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
-                      dataType="i4"
-                      lineageId="Package\DFT cln_geolocation\DER Lam tron 7 so.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
-                      name="ErrorColumn"
-                      specialFlags="2" />
-                  </outputColumns>
-                  <externalMetadataColumns />
-                </output>
-              </outputs>
-            </component>
-            <component
-              refId="Package\DFT cln_geolocation\DER Ten thanh pho"
-              componentClassID="Microsoft.DerivedColumn"
-              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
-              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
-              localeId="1033"
-              name="DER Ten thanh pho"
-              usesDispositions="true">
-              <inputs>
-                <input
-                  refId="Package\DFT cln_geolocation\DER Ten thanh pho.Inputs[Derived Column Input]"
-                  description="Input to the Derived Column Transformation"
-                  name="Derived Column Input">
-                  <inputColumns>
-                    <inputColumn
-                      refId="Package\DFT cln_geolocation\DER Ten thanh pho.Inputs[Derived Column Input].Columns[city_step1]"
-                      cachedDataType="wstr"
-                      cachedLength="255"
-                      cachedName="city_step1"
-                      lineageId="Package\DFT cln_geolocation\DER Chuan hoa.Outputs[Derived Column Output].Columns[city_step1]" />
-                  </inputColumns>
-                  <externalMetadataColumns />
-                </input>
-              </inputs>
-              <outputs>
-                <output
-                  refId="Package\DFT cln_geolocation\DER Ten thanh pho.Outputs[Derived Column Output]"
-                  description="Default Output of the Derived Column Transformation"
-                  exclusionGroup="1"
-                  name="Derived Column Output"
-                  synchronousInputId="Package\DFT cln_geolocation\DER Ten thanh pho.Inputs[Derived Column Input]">
-                  <outputColumns>
-                    <outputColumn
-                      refId="Package\DFT cln_geolocation\DER Ten thanh pho.Outputs[Derived Column Output].Columns[city_c]"
-                      dataType="wstr"
-                      errorOrTruncationOperation="Computation"
-                      errorRowDisposition="FailComponent"
-                      length="255"
-                      lineageId="Package\DFT cln_geolocation\DER Ten thanh pho.Outputs[Derived Column Output].Columns[city_c]"
-                      name="city_c"
-                      truncationRowDisposition="FailComponent">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.String"
-                          description="Derived Column Expression"
-                          name="Expression">(DT_WSTR,255)(REPLACENULL(TRIM(REPLACE(REPLACE(REPLACE(#{Package\DFT cln_geolocation\DER Chuan hoa.Outputs[Derived Column Output].Columns[city_step1]}," ","\x0001\x0002"),"\x0002\x0001",""),"\x0001\x0002"," ")),"") == "" ? NULL(DT_WSTR,255) : (DT_WSTR,255)TRIM(REPLACE(REPLACE(REPLACE(#{Package\DFT cln_geolocation\DER Chuan hoa.Outputs[Derived Column Output].Columns[city_step1]}," ","\x0001\x0002"),"\x0002\x0001",""),"\x0001\x0002"," ")))</property>
-                        <property
-                          containsID="true"
-                          dataType="System.String"
-                          description="Derived Column Friendly Expression"
-                          expressionType="Notify"
-                          name="FriendlyExpression">(DT_WSTR,255)(REPLACENULL(TRIM(REPLACE(REPLACE(REPLACE(city_step1," ","\x0001\x0002"),"\x0002\x0001",""),"\x0001\x0002"," ")),"") == "" ? NULL(DT_WSTR,255) : (DT_WSTR,255)TRIM(REPLACE(REPLACE(REPLACE(city_step1," ","\x0001\x0002"),"\x0002\x0001",""),"\x0001\x0002"," ")))</property>
-                      </properties>
-                    </outputColumn>
-                  </outputColumns>
-                  <externalMetadataColumns />
-                </output>
-                <output
-                  refId="Package\DFT cln_geolocation\DER Ten thanh pho.Outputs[Derived Column Error Output]"
-                  description="Error Output of the Derived Column Transformation"
-                  exclusionGroup="1"
-                  isErrorOut="true"
-                  name="Derived Column Error Output"
-                  synchronousInputId="Package\DFT cln_geolocation\DER Ten thanh pho.Inputs[Derived Column Input]">
-                  <outputColumns>
-                    <outputColumn
-                      refId="Package\DFT cln_geolocation\DER Ten thanh pho.Outputs[Derived Column Error Output].Columns[ErrorCode]"
-                      dataType="i4"
-                      lineageId="Package\DFT cln_geolocation\DER Ten thanh pho.Outputs[Derived Column Error Output].Columns[ErrorCode]"
-                      name="ErrorCode"
-                      specialFlags="1" />
-                    <outputColumn
-                      refId="Package\DFT cln_geolocation\DER Ten thanh pho.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
-                      dataType="i4"
-                      lineageId="Package\DFT cln_geolocation\DER Ten thanh pho.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
-                      name="ErrorColumn"
-                      specialFlags="2" />
-                  </outputColumns>
-                  <externalMetadataColumns />
-                </output>
-              </outputs>
-            </component>
-            <component
               refId="Package\DFT cln_geolocation\DST cln_geolocation"
               componentClassID="Microsoft.OLEDBDestination"
               contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
@@ -1813,43 +1308,38 @@ WHERE rn = 1
                       cachedDataType="wstr"
                       cachedLength="5"
                       cachedName="zip_prefix"
-                      cachedSortKeyPosition="1"
                       externalMetadataColumnId="Package\DFT cln_geolocation\DST cln_geolocation.Inputs[OLE DB Destination Input].ExternalColumns[zip_prefix]"
-                      lineageId="Package\DFT cln_geolocation\SRT Bo dong trung.Outputs[Sort Output].Columns[zip_prefix]" />
+                      lineageId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[zip_prefix]" />
                     <inputColumn
                       refId="Package\DFT cln_geolocation\DST cln_geolocation.Inputs[OLE DB Destination Input].Columns[lat]"
                       cachedDataType="numeric"
-                      cachedName="lat"
                       cachedPrecision="18"
                       cachedScale="7"
-                      cachedSortKeyPosition="2"
+                      cachedName="lat"
                       externalMetadataColumnId="Package\DFT cln_geolocation\DST cln_geolocation.Inputs[OLE DB Destination Input].ExternalColumns[lat]"
-                      lineageId="Package\DFT cln_geolocation\SRT Bo dong trung.Outputs[Sort Output].Columns[lat]" />
+                      lineageId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[lat]" />
                     <inputColumn
                       refId="Package\DFT cln_geolocation\DST cln_geolocation.Inputs[OLE DB Destination Input].Columns[lng]"
                       cachedDataType="numeric"
-                      cachedName="lng"
                       cachedPrecision="18"
                       cachedScale="7"
-                      cachedSortKeyPosition="3"
+                      cachedName="lng"
                       externalMetadataColumnId="Package\DFT cln_geolocation\DST cln_geolocation.Inputs[OLE DB Destination Input].ExternalColumns[lng]"
-                      lineageId="Package\DFT cln_geolocation\SRT Bo dong trung.Outputs[Sort Output].Columns[lng]" />
+                      lineageId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[lng]" />
                     <inputColumn
-                      refId="Package\DFT cln_geolocation\DST cln_geolocation.Inputs[OLE DB Destination Input].Columns[city_c]"
+                      refId="Package\DFT cln_geolocation\DST cln_geolocation.Inputs[OLE DB Destination Input].Columns[city]"
                       cachedDataType="wstr"
                       cachedLength="255"
-                      cachedName="city_c"
-                      cachedSortKeyPosition="4"
+                      cachedName="city"
                       externalMetadataColumnId="Package\DFT cln_geolocation\DST cln_geolocation.Inputs[OLE DB Destination Input].ExternalColumns[city]"
-                      lineageId="Package\DFT cln_geolocation\SRT Bo dong trung.Outputs[Sort Output].Columns[city_c]" />
+                      lineageId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[city]" />
                     <inputColumn
-                      refId="Package\DFT cln_geolocation\DST cln_geolocation.Inputs[OLE DB Destination Input].Columns[state_c]"
+                      refId="Package\DFT cln_geolocation\DST cln_geolocation.Inputs[OLE DB Destination Input].Columns[state]"
                       cachedDataType="wstr"
                       cachedLength="255"
-                      cachedName="state_c"
-                      cachedSortKeyPosition="5"
+                      cachedName="state"
                       externalMetadataColumnId="Package\DFT cln_geolocation\DST cln_geolocation.Inputs[OLE DB Destination Input].ExternalColumns[state]"
-                      lineageId="Package\DFT cln_geolocation\SRT Bo dong trung.Outputs[Sort Output].Columns[state_c]" />
+                      lineageId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[state]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -1934,10 +1424,38 @@ WHERE rn = 1
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">-- Transform_Clean, nguồn geolocation: đọc nguyên bảng thô. Bỏ dòng trùng làm bằng Sort (Remove duplicates)
--- SAU khi chuẩn hoá, vì hai dòng chỉ khác dấu hoặc hoa/thường sẽ trùng sau khi làm sạch.
-SELECT geolocation_zip_code_prefix, geolocation_lat, geolocation_lng, geolocation_city, geolocation_state
-FROM staging.geolocation
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">-- Transform_Clean, nguồn geolocation: chuẩn hoá và bỏ dòng trùng ngay trong SQL.
+-- Trước đây Data Flow chuẩn hoá bằng Derived Column rồi bỏ trùng bằng Sort (Remove duplicates): Sort phải giữ
+-- và sắp xếp hơn 1 triệu dòng trong bộ nhớ nên chạy vài phút. SELECT DISTINCT của SQL Server nhanh hơn nhiều.
+-- Quy tắc giữ nguyên như các bảng khác của Transform_Clean:
+--   mã bưu chính: 1-5 chữ số, thêm 0 bên trái cho đủ 5; sai thì NULL
+--   thành phố: chữ thường, bỏ dấu tiếng Bồ Đào Nha, tab/xuống dòng thành dấu cách, gộp nhiều dấu cách; rỗng thì NULL
+--   bang: chữ hoa; toạ độ: đổi sang số (sai thì NULL), làm tròn 7 chữ số
+-- COLLATE Latin1_General_100_BIN2: so đúng từng ký tự như Sort của SSIS (collation mặc định không phân biệt hoa thường).
+-- Bỏ trùng SAU khi chuẩn hoá, vì hai dòng chỉ khác dấu hoặc hoa/thường sẽ trùng sau khi làm sạch (1.000.163 -&gt; 720.460 dòng).
+WITH t AS (
+    SELECT TRIM(geolocation_zip_code_prefix COLLATE Latin1_General_100_BIN2) AS zip_raw,
+           NULLIF(TRIM(geolocation_lat), N'') AS lat_raw,
+           NULLIF(TRIM(geolocation_lng), N'') AS lng_raw,
+           REPLACE(REPLACE(REPLACE(
+               TRANSLATE(LOWER(TRIM(geolocation_city COLLATE Latin1_General_100_BIN2)),
+                         N'áàâãäéèêëíìîïóòôõöúùûüç', N'aaaaaeeeeiiiiooooouuuuc'),
+               NCHAR(9), N' '), NCHAR(10), N' '), NCHAR(13), N' ') AS city_step1,
+           UPPER(TRIM(geolocation_state COLLATE Latin1_General_100_BIN2)) AS state_raw
+    FROM staging.geolocation
+), c AS (
+    SELECT CAST(CASE WHEN LEN(zip_raw) BETWEEN 1 AND 5 AND zip_raw NOT LIKE N'%[^0-9]%'
+                     THEN RIGHT(N'00000' + zip_raw, 5) END AS nvarchar(5))                AS zip_prefix,
+           CAST(ROUND(TRY_CONVERT(decimal(38, 24), lat_raw), 7) AS decimal(18, 7))        AS lat,
+           CAST(ROUND(TRY_CONVERT(decimal(38, 24), lng_raw), 7) AS decimal(18, 7))        AS lng,
+           CAST(NULLIF(TRIM(REPLACE(REPLACE(REPLACE(city_step1, N' ', NCHAR(1) + NCHAR(2)),
+                                            NCHAR(2) + NCHAR(1), N''), NCHAR(1) + NCHAR(2), N' ')), N'')
+                AS nvarchar(255))                                                        AS city,
+           CAST(NULLIF(state_raw, N'') AS nvarchar(255))                                 AS state
+    FROM t
+)
+SELECT DISTINCT zip_prefix, lat, lng, city, state
+FROM c
 </property>
                 <property
                   dataType="System.String"
@@ -1975,83 +1493,87 @@ FROM staging.geolocation
                   name="OLE DB Source Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[geolocation_zip_code_prefix]"
+                      refId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[zip_prefix]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].ExternalColumns[geolocation_zip_code_prefix]"
-                      length="255"
-                      lineageId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[geolocation_zip_code_prefix]"
-                      name="geolocation_zip_code_prefix"
+                      externalMetadataColumnId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].ExternalColumns[zip_prefix]"
+                      length="5"
+                      lineageId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[zip_prefix]"
+                      name="zip_prefix"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[geolocation_lat]"
-                      dataType="wstr"
+                      refId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[lat]"
+                      dataType="numeric"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].ExternalColumns[geolocation_lat]"
-                      length="255"
-                      lineageId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[geolocation_lat]"
-                      name="geolocation_lat"
+                      externalMetadataColumnId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].ExternalColumns[lat]"
+                      precision="18"
+                      scale="7"
+                      lineageId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[lat]"
+                      name="lat"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[geolocation_lng]"
-                      dataType="wstr"
+                      refId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[lng]"
+                      dataType="numeric"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].ExternalColumns[geolocation_lng]"
-                      length="255"
-                      lineageId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[geolocation_lng]"
-                      name="geolocation_lng"
+                      externalMetadataColumnId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].ExternalColumns[lng]"
+                      precision="18"
+                      scale="7"
+                      lineageId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[lng]"
+                      name="lng"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[geolocation_city]"
+                      refId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[city]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].ExternalColumns[geolocation_city]"
+                      externalMetadataColumnId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].ExternalColumns[city]"
                       length="255"
-                      lineageId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[geolocation_city]"
-                      name="geolocation_city"
+                      lineageId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[city]"
+                      name="city"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[geolocation_state]"
+                      refId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[state]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].ExternalColumns[geolocation_state]"
+                      externalMetadataColumnId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].ExternalColumns[state]"
                       length="255"
-                      lineageId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[geolocation_state]"
-                      name="geolocation_state"
+                      lineageId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].Columns[state]"
+                      name="state"
                       truncationRowDisposition="FailComponent" />
                   </outputColumns>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].ExternalColumns[geolocation_zip_code_prefix]"
+                      refId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].ExternalColumns[zip_prefix]"
                       dataType="wstr"
-                      length="255"
-                      name="geolocation_zip_code_prefix" />
+                      length="5"
+                      name="zip_prefix" />
                     <externalMetadataColumn
-                      refId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].ExternalColumns[geolocation_lat]"
-                      dataType="wstr"
-                      length="255"
-                      name="geolocation_lat" />
+                      refId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].ExternalColumns[lat]"
+                      dataType="numeric"
+                      precision="18"
+                      scale="7"
+                      name="lat" />
                     <externalMetadataColumn
-                      refId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].ExternalColumns[geolocation_lng]"
-                      dataType="wstr"
-                      length="255"
-                      name="geolocation_lng" />
+                      refId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].ExternalColumns[lng]"
+                      dataType="numeric"
+                      precision="18"
+                      scale="7"
+                      name="lng" />
                     <externalMetadataColumn
-                      refId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].ExternalColumns[geolocation_city]"
+                      refId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].ExternalColumns[city]"
                       dataType="wstr"
                       length="255"
-                      name="geolocation_city" />
+                      name="city" />
                     <externalMetadataColumn
-                      refId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].ExternalColumns[geolocation_state]"
+                      refId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output].ExternalColumns[state]"
                       dataType="wstr"
                       length="255"
-                      name="geolocation_state" />
+                      name="state" />
                   </externalMetadataColumns>
                 </output>
                 <output
@@ -2060,35 +1582,37 @@ FROM staging.geolocation
                   name="OLE DB Source Error Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Error Output].Columns[geolocation_zip_code_prefix]"
+                      refId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Error Output].Columns[zip_prefix]"
                       dataType="wstr"
-                      length="255"
-                      lineageId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Error Output].Columns[geolocation_zip_code_prefix]"
-                      name="geolocation_zip_code_prefix" />
+                      length="5"
+                      lineageId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Error Output].Columns[zip_prefix]"
+                      name="zip_prefix" />
                     <outputColumn
-                      refId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Error Output].Columns[geolocation_lat]"
-                      dataType="wstr"
-                      length="255"
-                      lineageId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Error Output].Columns[geolocation_lat]"
-                      name="geolocation_lat" />
+                      refId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Error Output].Columns[lat]"
+                      dataType="numeric"
+                      precision="18"
+                      scale="7"
+                      lineageId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Error Output].Columns[lat]"
+                      name="lat" />
                     <outputColumn
-                      refId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Error Output].Columns[geolocation_lng]"
-                      dataType="wstr"
-                      length="255"
-                      lineageId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Error Output].Columns[geolocation_lng]"
-                      name="geolocation_lng" />
+                      refId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Error Output].Columns[lng]"
+                      dataType="numeric"
+                      precision="18"
+                      scale="7"
+                      lineageId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Error Output].Columns[lng]"
+                      name="lng" />
                     <outputColumn
-                      refId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Error Output].Columns[geolocation_city]"
+                      refId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Error Output].Columns[city]"
                       dataType="wstr"
                       length="255"
-                      lineageId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Error Output].Columns[geolocation_city]"
-                      name="geolocation_city" />
+                      lineageId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Error Output].Columns[city]"
+                      name="city" />
                     <outputColumn
-                      refId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Error Output].Columns[geolocation_state]"
+                      refId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Error Output].Columns[state]"
                       dataType="wstr"
                       length="255"
-                      lineageId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Error Output].Columns[geolocation_state]"
-                      name="geolocation_state" />
+                      lineageId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Error Output].Columns[state]"
+                      name="state" />
                     <outputColumn
                       refId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
                       dataType="i4"
@@ -2106,241 +1630,13 @@ FROM staging.geolocation
                 </output>
               </outputs>
             </component>
-            <component
-              refId="Package\DFT cln_geolocation\SRT Bo dong trung"
-              componentClassID="Microsoft.Sort"
-              contactInfo="Sort;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
-              description="Sorts input data in ascending or descending order when it cannot be sorted at its source. For example, sort sales data by 'customer id' before it is written to a flat file and delivered to another department. Note: We do not recommend this transformation for large data flows."
-              localeId="1033"
-              name="SRT Bo dong trung"
-              version="1">
-              <properties>
-                <property
-                  dataType="System.Boolean"
-                  description="Indicates whether the Sort transformation removes rows with duplicate sort values."
-                  name="EliminateDuplicates">true</property>
-                <property
-                  dataType="System.Int32"
-                  description="Specifies the maximum number of threads to use for sorting."
-                  expressionType="Notify"
-                  name="MaximumThreads">-1</property>
-              </properties>
-              <inputs>
-                <input
-                  refId="Package\DFT cln_geolocation\SRT Bo dong trung.Inputs[Sort Input]"
-                  name="Sort Input">
-                  <inputColumns>
-                    <inputColumn
-                      refId="Package\DFT cln_geolocation\SRT Bo dong trung.Inputs[Sort Input].Columns[zip_prefix]"
-                      cachedDataType="wstr"
-                      cachedLength="5"
-                      cachedName="zip_prefix"
-                      lineageId="Package\DFT cln_geolocation\DER Chuan hoa.Outputs[Derived Column Output].Columns[zip_prefix]">
-                      <properties>
-                        <property
-                          dataType="System.Int32"
-                          description="Specifies the comparison options for character data."
-                          name="NewComparisonFlags">0</property>
-                        <property
-                          dataType="System.Int32"
-                          description="Specifies the sort order of the column."
-                          name="NewSortKeyPosition">1</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\DFT cln_geolocation\SRT Bo dong trung.Inputs[Sort Input].Columns[lat]"
-                      cachedDataType="numeric"
-                      cachedName="lat"
-                      cachedPrecision="18"
-                      cachedScale="7"
-                      lineageId="Package\DFT cln_geolocation\DER Lam tron 7 so.Outputs[Derived Column Output].Columns[lat]">
-                      <properties>
-                        <property
-                          dataType="System.Int32"
-                          description="Specifies the comparison options for character data."
-                          name="NewComparisonFlags">0</property>
-                        <property
-                          dataType="System.Int32"
-                          description="Specifies the sort order of the column."
-                          name="NewSortKeyPosition">2</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\DFT cln_geolocation\SRT Bo dong trung.Inputs[Sort Input].Columns[lng]"
-                      cachedDataType="numeric"
-                      cachedName="lng"
-                      cachedPrecision="18"
-                      cachedScale="7"
-                      lineageId="Package\DFT cln_geolocation\DER Lam tron 7 so.Outputs[Derived Column Output].Columns[lng]">
-                      <properties>
-                        <property
-                          dataType="System.Int32"
-                          description="Specifies the comparison options for character data."
-                          name="NewComparisonFlags">0</property>
-                        <property
-                          dataType="System.Int32"
-                          description="Specifies the sort order of the column."
-                          name="NewSortKeyPosition">3</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\DFT cln_geolocation\SRT Bo dong trung.Inputs[Sort Input].Columns[city_c]"
-                      cachedDataType="wstr"
-                      cachedLength="255"
-                      cachedName="city_c"
-                      lineageId="Package\DFT cln_geolocation\DER Ten thanh pho.Outputs[Derived Column Output].Columns[city_c]">
-                      <properties>
-                        <property
-                          dataType="System.Int32"
-                          description="Specifies the comparison options for character data."
-                          name="NewComparisonFlags">0</property>
-                        <property
-                          dataType="System.Int32"
-                          description="Specifies the sort order of the column."
-                          name="NewSortKeyPosition">4</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\DFT cln_geolocation\SRT Bo dong trung.Inputs[Sort Input].Columns[state_c]"
-                      cachedDataType="wstr"
-                      cachedLength="255"
-                      cachedName="state_c"
-                      lineageId="Package\DFT cln_geolocation\DER Chuan hoa.Outputs[Derived Column Output].Columns[state_c]">
-                      <properties>
-                        <property
-                          dataType="System.Int32"
-                          description="Specifies the comparison options for character data."
-                          name="NewComparisonFlags">0</property>
-                        <property
-                          dataType="System.Int32"
-                          description="Specifies the sort order of the column."
-                          name="NewSortKeyPosition">5</property>
-                      </properties>
-                    </inputColumn>
-                  </inputColumns>
-                  <externalMetadataColumns />
-                </input>
-              </inputs>
-              <outputs>
-                <output
-                  refId="Package\DFT cln_geolocation\SRT Bo dong trung.Outputs[Sort Output]"
-                  isSorted="true"
-                  name="Sort Output">
-                  <outputColumns>
-                    <outputColumn
-                      refId="Package\DFT cln_geolocation\SRT Bo dong trung.Outputs[Sort Output].Columns[zip_prefix]"
-                      dataType="wstr"
-                      length="5"
-                      lineageId="Package\DFT cln_geolocation\SRT Bo dong trung.Outputs[Sort Output].Columns[zip_prefix]"
-                      name="zip_prefix"
-                      sortKeyPosition="1">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Specifies the lineage identifier of the input column that is associated with this output column."
-                          name="SortColumnId">#{Package\DFT cln_geolocation\DER Chuan hoa.Outputs[Derived Column Output].Columns[zip_prefix]}</property>
-                      </properties>
-                    </outputColumn>
-                    <outputColumn
-                      refId="Package\DFT cln_geolocation\SRT Bo dong trung.Outputs[Sort Output].Columns[lat]"
-                      dataType="numeric"
-                      lineageId="Package\DFT cln_geolocation\SRT Bo dong trung.Outputs[Sort Output].Columns[lat]"
-                      name="lat"
-                      precision="18"
-                      scale="7"
-                      sortKeyPosition="2">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Specifies the lineage identifier of the input column that is associated with this output column."
-                          name="SortColumnId">#{Package\DFT cln_geolocation\DER Lam tron 7 so.Outputs[Derived Column Output].Columns[lat]}</property>
-                      </properties>
-                    </outputColumn>
-                    <outputColumn
-                      refId="Package\DFT cln_geolocation\SRT Bo dong trung.Outputs[Sort Output].Columns[lng]"
-                      dataType="numeric"
-                      lineageId="Package\DFT cln_geolocation\SRT Bo dong trung.Outputs[Sort Output].Columns[lng]"
-                      name="lng"
-                      precision="18"
-                      scale="7"
-                      sortKeyPosition="3">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Specifies the lineage identifier of the input column that is associated with this output column."
-                          name="SortColumnId">#{Package\DFT cln_geolocation\DER Lam tron 7 so.Outputs[Derived Column Output].Columns[lng]}</property>
-                      </properties>
-                    </outputColumn>
-                    <outputColumn
-                      refId="Package\DFT cln_geolocation\SRT Bo dong trung.Outputs[Sort Output].Columns[city_c]"
-                      dataType="wstr"
-                      length="255"
-                      lineageId="Package\DFT cln_geolocation\SRT Bo dong trung.Outputs[Sort Output].Columns[city_c]"
-                      name="city_c"
-                      sortKeyPosition="4">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Specifies the lineage identifier of the input column that is associated with this output column."
-                          name="SortColumnId">#{Package\DFT cln_geolocation\DER Ten thanh pho.Outputs[Derived Column Output].Columns[city_c]}</property>
-                      </properties>
-                    </outputColumn>
-                    <outputColumn
-                      refId="Package\DFT cln_geolocation\SRT Bo dong trung.Outputs[Sort Output].Columns[state_c]"
-                      dataType="wstr"
-                      length="255"
-                      lineageId="Package\DFT cln_geolocation\SRT Bo dong trung.Outputs[Sort Output].Columns[state_c]"
-                      name="state_c"
-                      sortKeyPosition="5">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Specifies the lineage identifier of the input column that is associated with this output column."
-                          name="SortColumnId">#{Package\DFT cln_geolocation\DER Chuan hoa.Outputs[Derived Column Output].Columns[state_c]}</property>
-                      </properties>
-                    </outputColumn>
-                  </outputColumns>
-                  <externalMetadataColumns />
-                </output>
-              </outputs>
-            </component>
           </components>
           <paths>
             <path
-              refId="Package\DFT cln_geolocation.Paths[Data Conversion Output]"
-              endId="Package\DFT cln_geolocation\DER Lam tron 7 so.Inputs[Derived Column Input]"
-              name="Data Conversion Output"
-              startId="Package\DFT cln_geolocation\CNV Toa do chinh xac.Outputs[Data Conversion Output]" />
-            <path
-              refId="Package\DFT cln_geolocation.Paths[Derived Column Output1]"
-              endId="Package\DFT cln_geolocation\CNV Toa do chinh xac.Inputs[Data Conversion Input]"
-              name="Derived Column Output"
-              startId="Package\DFT cln_geolocation\DER Ten thanh pho.Outputs[Derived Column Output]" />
-            <path
-              refId="Package\DFT cln_geolocation.Paths[Derived Column Output2]"
-              endId="Package\DFT cln_geolocation\SRT Bo dong trung.Inputs[Sort Input]"
-              name="Derived Column Output"
-              startId="Package\DFT cln_geolocation\DER Lam tron 7 so.Outputs[Derived Column Output]" />
-            <path
-              refId="Package\DFT cln_geolocation.Paths[Derived Column Output]"
-              endId="Package\DFT cln_geolocation\DER Ten thanh pho.Inputs[Derived Column Input]"
-              name="Derived Column Output"
-              startId="Package\DFT cln_geolocation\DER Chuan hoa.Outputs[Derived Column Output]" />
-            <path
               refId="Package\DFT cln_geolocation.Paths[OLE DB Source Output]"
-              endId="Package\DFT cln_geolocation\DER Chuan hoa.Inputs[Derived Column Input]"
+              endId="Package\DFT cln_geolocation\DST cln_geolocation.Inputs[OLE DB Destination Input]"
               name="OLE DB Source Output"
               startId="Package\DFT cln_geolocation\SRC geolocation.Outputs[OLE DB Source Output]" />
-            <path
-              refId="Package\DFT cln_geolocation.Paths[Sort Output]"
-              endId="Package\DFT cln_geolocation\DST cln_geolocation.Inputs[OLE DB Destination Input]"
-              name="Sort Output"
-              startId="Package\DFT cln_geolocation\SRT Bo dong trung.Outputs[Sort Output]" />
           </paths>
         </pipeline>
       </DTS:ObjectData>

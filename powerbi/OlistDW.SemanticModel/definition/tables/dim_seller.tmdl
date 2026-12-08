@@ -1,0 +1,25 @@
+table dim_seller
+	lineageTag: d8ff7676-f777-506d-bc3a-f1b23b47c834
+
+	column seller_key
+		dataType: int64
+		formatString: 0
+		lineageTag: dfe5c64a-461b-5426-9b9b-a7196691d276
+		summarizeBy: none
+		sourceColumn: seller_key
+
+	column seller_id
+		dataType: string
+		lineageTag: 5377853a-76ad-5fef-b6d9-691e134d6cea
+		summarizeBy: none
+		sourceColumn: seller_id
+
+	partition dim_seller = m
+		mode: import
+		source =
+			let
+			    Source = Sql.Database(SqlServer, SqlDatabase),
+			    Data = Source{[Schema="dwh", Item="dim_seller"]}[Data],
+			    Selected = Table.SelectColumns(Data, {"seller_key", "seller_id"})
+			in
+			    Selected

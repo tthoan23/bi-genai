@@ -297,16 +297,10 @@ class BuildOlistEtl
             n = f.Derive("DER Ten thanh pho", n, new Col("city_c", "w255", CityStep2("city_step1")));
             f.Destination("DST cln_sellers", n, "[intermediate].[cln_sellers]", A("seller_id=seller_id_c", "city=city_c", "state=state_c"));
         }
-        { // geolocation
+        { // geolocation: hơn 1 triệu dòng. Chuẩn hoá và bỏ dòng trùng làm luôn trong câu SQL nguồn (src_geolocation.sql),
+          // không dùng Derived Column + Sort (Sort phải sắp xếp cả triệu dòng trong bộ nhớ, chạy vài phút).
             var f = flowFor("geolocation"); var n = source(f, "geolocation");
-            n = f.Derive("DER Chuan hoa", n,
-                new Col("zip_prefix", "w5", Zip("geolocation_zip_code_prefix")), new Col("city_step1", "w255", CityStep1("geolocation_city")),
-                State("geolocation_state"), new Col("lat_raw", "w255", Blank("geolocation_lat", 255)), new Col("lng_raw", "w255", Blank("geolocation_lng", 255)));
-            n = f.Derive("DER Ten thanh pho", n, new Col("city_c", "w255", CityStep2("city_step1")));
-            n = f.Convert("CNV Toa do chinh xac", n, "lat_raw>lat_full:n38,24", "lng_raw>lng_full:n38,24");
-            n = f.Derive("DER Lam tron 7 so", n, new Col("lat", "n18,7", "ROUND({lat_full},7)").AllowTruncation(), new Col("lng", "n18,7", "ROUND({lng_full},7)").AllowTruncation());
-            n = f.SortDistinct("SRT Bo dong trung", n, "zip_prefix", "lat", "lng", "city_c", "state_c");
-            f.Destination("DST cln_geolocation", n, "[intermediate].[cln_geolocation]", A("city=city_c", "state=state_c"));
+            f.Destination("DST cln_geolocation", n, "[intermediate].[cln_geolocation]", null);
         }
         { // category_translation
             var f = flowFor("category_translation"); var n = source(f, "category_translation");

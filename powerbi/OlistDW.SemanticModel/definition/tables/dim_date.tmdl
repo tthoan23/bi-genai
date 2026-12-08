@@ -1,0 +1,109 @@
+table dim_date
+	lineageTag: 12edbe6d-2c70-59d1-89e2-84fba070e071
+	dataCategory: Time
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 774e1e61-217d-5b04-83d4-a4ed6f02550b
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column full_date
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: 82aad37b-abda-5153-ac30-534520d7a74a
+		summarizeBy: none
+		sourceColumn: full_date
+
+	column day_of_month
+		dataType: int64
+		formatString: 0
+		lineageTag: a045caad-c036-5cc6-879f-0cc0a3c7a560
+		summarizeBy: none
+		sourceColumn: day_of_month
+
+	column day_of_week_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 274f9ec7-df2e-5811-8ef6-db4c1a59cfa7
+		summarizeBy: none
+		sourceColumn: day_of_week_number
+
+	column day_of_week_name
+		dataType: string
+		lineageTag: 2eeb0896-3ce6-50cc-a298-3ff901564aca
+		summarizeBy: none
+		sourceColumn: day_of_week_name
+		sortByColumn: day_of_week_number
+
+	column month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: c8db7025-1504-5aeb-a81c-621351b7ef1a
+		summarizeBy: none
+		sourceColumn: month_number
+
+	column month_name
+		dataType: string
+		lineageTag: e56c359d-c33a-582f-9f60-dc5c7cb135e3
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_number
+
+	column year_month
+		dataType: string
+		lineageTag: 4bbe8bdc-f2ec-5667-bd2f-466b3f09c0ee
+		summarizeBy: none
+		sourceColumn: year_month
+
+	column quarter_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 6edcfdf5-484d-53f4-bc6f-51a166148689
+		summarizeBy: none
+		sourceColumn: quarter_number
+
+	column year_quarter
+		dataType: string
+		lineageTag: 2c557ea9-9e23-50f6-8c3b-2205fb5eb718
+		summarizeBy: none
+		sourceColumn: year_quarter
+
+	column calendar_year
+		dataType: int64
+		formatString: 0
+		lineageTag: fe7ea832-d07f-53b9-800f-85f305c3c7a8
+		summarizeBy: none
+		sourceColumn: calendar_year
+
+	hierarchy 'Năm - Quý - Tháng - Ngày'
+		lineageTag: 9bdfe48f-98da-5a89-999a-fcbfa63cf270
+
+		level calendar_year
+			lineageTag: 2715cf9e-e9d9-5fb4-9c26-f8e06fe2b274
+			column: calendar_year
+
+		level year_quarter
+			lineageTag: 7f6b8012-a059-52b5-b055-43938b0a1047
+			column: year_quarter
+
+		level month_name
+			lineageTag: 26782c29-4adc-55c7-bcb3-8b6e7b7f5c6e
+			column: month_name
+
+		level full_date
+			lineageTag: 2a892edd-4bc0-5f27-8591-ba29722f20c0
+			column: full_date
+
+	partition dim_date = m
+		mode: import
+		source =
+			let
+			    Source = Sql.Database(SqlServer, SqlDatabase),
+			    Data = Source{[Schema="dwh", Item="dim_date"]}[Data],
+			    Filtered = Table.SelectRows(Data, each [member_type] = "Calendar"),
+			    Selected = Table.SelectColumns(Filtered, {"date_key", "full_date", "day_of_month", "day_of_week_number", "day_of_week_name", "month_number", "month_name", "year_month", "quarter_number", "year_quarter", "calendar_year"})
+			in
+			    Selected

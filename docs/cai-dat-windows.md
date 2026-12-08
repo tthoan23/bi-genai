@@ -38,7 +38,7 @@ Kiểm tra (PowerShell): `Get-OdbcDriver -Name "ODBC Driver 18*"`
 
 ## 6. Power BI Desktop
 Cài từ Microsoft Store (tìm "Power BI Desktop") hoặc trang powerbi.microsoft.com/desktop.
-Dùng để mở `Dashboard_OlistDW.pbix` ở thư mục gốc repo.
+Dùng để mở `powerbi/OlistDW.pbip` (bản từ 2024 trở lên).
 
 ## 7. Giới hạn bộ nhớ SQL Server (khuyến nghị cho máy ~8 GB)
 Chạy cùng lúc SQL Server, Visual Studio và Power BI sẽ chậm. Trong SSMS, New Query, chạy:

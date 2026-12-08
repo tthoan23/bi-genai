@@ -1,0 +1,361 @@
+{
+  "config": "{\"version\": \"5.57\", \"themeCollection\": {\"baseTheme\": {\"name\": \"CY24SU06\", \"version\": \"5.57\", \"type\": 2}}, \"activeSectionIndex\": 0, \"defaultDrillFilterOtherVisuals\": true}",
+  "layoutOptimization": 0,
+  "resourcePackages": [],
+  "sections": [
+    {
+      "config": "{}",
+      "displayName": "1. Tổng quan",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.0,
+      "name": "ReportSection1",
+      "ordinal": 0,
+      "visualContainers": [
+        {
+          "x": 10,
+          "y": 10,
+          "z": 0,
+          "width": 800,
+          "height": 50,
+          "config": "{\"name\": \"5d028f05f6475dea9\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 10, \"z\": 0, \"width\": 800, \"height\": 50}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Tổng quan đơn hàng Olist\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"16pt\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1060,
+          "y": 10,
+          "z": 0,
+          "width": 210,
+          "height": 60,
+          "config": "{\"name\": \"294d92c4ae46544b8\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1060, \"y\": 10, \"z\": 0, \"width\": 210, \"height\": 60}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_date.calendar_year\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_date\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"calendar_year\"}, \"Name\": \"dim_date.calendar_year\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Năm'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 10,
+          "y": 80,
+          "z": 0,
+          "width": 200,
+          "height": 110,
+          "config": "{\"name\": \"9d2ec711cbc35028a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 80, \"z\": 0, \"width\": 200, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_order_experience.Số đơn\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_order_experience\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Số đơn\"}, \"Name\": \"fact_order_experience.Số đơn\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Số đơn'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 220,
+          "y": 80,
+          "z": 0,
+          "width": 200,
+          "height": 110,
+          "config": "{\"name\": \"966e03065cf05c988\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 220, \"y\": 80, \"z\": 0, \"width\": 200, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_order_item.Tiền hàng (BRL)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_order_item\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Tiền hàng (BRL)\"}, \"Name\": \"fact_order_item.Tiền hàng (BRL)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Tiền hàng (BRL)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 430,
+          "y": 80,
+          "z": 0,
+          "width": 200,
+          "height": 110,
+          "config": "{\"name\": \"7794ee6b80e651658\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 430, \"y\": 80, \"z\": 0, \"width\": 200, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_order_experience.Tỷ lệ giao trễ\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_order_experience\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Tỷ lệ giao trễ\"}, \"Name\": \"fact_order_experience.Tỷ lệ giao trễ\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Tỷ lệ giao trễ'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 640,
+          "y": 80,
+          "z": 0,
+          "width": 200,
+          "height": 110,
+          "config": "{\"name\": \"7b0bd751fe7e53108\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 640, \"y\": 80, \"z\": 0, \"width\": 200, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_order_experience.Điểm đánh giá TB\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_order_experience\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Điểm đánh giá TB\"}, \"Name\": \"fact_order_experience.Điểm đánh giá TB\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Điểm đánh giá TB'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 850,
+          "y": 80,
+          "z": 0,
+          "width": 200,
+          "height": 110,
+          "config": "{\"name\": \"e154efa039b758e49\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 850, \"y\": 80, \"z\": 0, \"width\": 200, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_order_experience.Số ngày giao TB\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_order_experience\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Số ngày giao TB\"}, \"Name\": \"fact_order_experience.Số ngày giao TB\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Số ngày giao TB'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1060,
+          "y": 80,
+          "z": 0,
+          "width": 200,
+          "height": 110,
+          "config": "{\"name\": \"ed1da24fe43d5935b\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1060, \"y\": 80, \"z\": 0, \"width\": 200, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_order_item.Giá trị đơn TB (BRL)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_order_item\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Giá trị đơn TB (BRL)\"}, \"Name\": \"fact_order_item.Giá trị đơn TB (BRL)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Giá trị đơn TB (BRL)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 10,
+          "y": 200,
+          "z": 0,
+          "width": 830,
+          "height": 250,
+          "config": "{\"name\": \"e9830356f6645ed89\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 200, \"z\": 0, \"width\": 830, \"height\": 250}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_date.year_month\"}], \"Y\": [{\"queryRef\": \"fact_order_experience.Số đơn\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_date\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"fact_order_experience\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"year_month\"}, \"Name\": \"dim_date.year_month\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Số đơn\"}, \"Name\": \"fact_order_experience.Số đơn\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Số đơn theo tháng mua'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 850,
+          "y": 200,
+          "z": 0,
+          "width": 420,
+          "height": 250,
+          "config": "{\"name\": \"781caab64cfa522cb\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 850, \"y\": 200, \"z\": 0, \"width\": 420, \"height\": 250}}], \"singleVisual\": {\"visualType\": \"donutChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_order_status.status_label\"}], \"Y\": [{\"queryRef\": \"fact_order_experience.Số đơn\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_order_status\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"fact_order_experience\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"status_label\"}, \"Name\": \"dim_order_status.status_label\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Số đơn\"}, \"Name\": \"fact_order_experience.Số đơn\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Số đơn theo trạng thái'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 10,
+          "y": 460,
+          "z": 0,
+          "width": 1260,
+          "height": 250,
+          "config": "{\"name\": \"32244dfd813658cba\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 460, \"z\": 0, \"width\": 1260, \"height\": 250}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_geography.state_code\"}], \"Y\": [{\"queryRef\": \"fact_order_experience.Số đơn\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_geography\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"fact_order_experience\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"state_code\"}, \"Name\": \"dim_geography.state_code\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Số đơn\"}, \"Name\": \"fact_order_experience.Số đơn\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Số đơn\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Số đơn theo bang của khách'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "width": 1280.0
+    },
+    {
+      "config": "{}",
+      "displayName": "2. Giao hàng & Đánh giá",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.0,
+      "name": "ReportSection2",
+      "ordinal": 1,
+      "visualContainers": [
+        {
+          "x": 10,
+          "y": 10,
+          "z": 0,
+          "width": 800,
+          "height": 50,
+          "config": "{\"name\": \"f624f0f853245fc0b\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 10, \"z\": 0, \"width\": 800, \"height\": 50}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Giao hàng và đánh giá\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"16pt\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1060,
+          "y": 10,
+          "z": 0,
+          "width": 210,
+          "height": 60,
+          "config": "{\"name\": \"35ebd9a8018e5518a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1060, \"y\": 10, \"z\": 0, \"width\": 210, \"height\": 60}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_date.calendar_year\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_date\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"calendar_year\"}, \"Name\": \"dim_date.calendar_year\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Năm'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 10,
+          "y": 80,
+          "z": 0,
+          "width": 200,
+          "height": 110,
+          "config": "{\"name\": \"bdbe5a5397d352039\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 80, \"z\": 0, \"width\": 200, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_order_experience.Tỷ lệ giao trễ\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_order_experience\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Tỷ lệ giao trễ\"}, \"Name\": \"fact_order_experience.Tỷ lệ giao trễ\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Tỷ lệ giao trễ'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 220,
+          "y": 80,
+          "z": 0,
+          "width": 200,
+          "height": 110,
+          "config": "{\"name\": \"7512d777c7a75fa2a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 220, \"y\": 80, \"z\": 0, \"width\": 200, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_order_experience.Số ngày giao trung vị\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_order_experience\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Số ngày giao trung vị\"}, \"Name\": \"fact_order_experience.Số ngày giao trung vị\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Số ngày giao trung vị'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 430,
+          "y": 80,
+          "z": 0,
+          "width": 200,
+          "height": 110,
+          "config": "{\"name\": \"d2f12c6c422050168\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 430, \"y\": 80, \"z\": 0, \"width\": 200, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_order_experience.Số ngày giao P90\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_order_experience\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Số ngày giao P90\"}, \"Name\": \"fact_order_experience.Số ngày giao P90\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Số ngày giao P90'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 640,
+          "y": 80,
+          "z": 0,
+          "width": 200,
+          "height": 110,
+          "config": "{\"name\": \"ebfeae1980a45382a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 640, \"y\": 80, \"z\": 0, \"width\": 200, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_order_experience.Số ngày trễ TB\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_order_experience\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Số ngày trễ TB\"}, \"Name\": \"fact_order_experience.Số ngày trễ TB\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Số ngày trễ TB'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 850,
+          "y": 80,
+          "z": 0,
+          "width": 200,
+          "height": 110,
+          "config": "{\"name\": \"29faae8a3bb055abb\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 850, \"y\": 80, \"z\": 0, \"width\": 200, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_order_experience.Điểm TB - giao đúng hạn\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_order_experience\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Điểm TB - giao đúng hạn\"}, \"Name\": \"fact_order_experience.Điểm TB - giao đúng hạn\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Điểm TB - giao đúng hạn'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1060,
+          "y": 80,
+          "z": 0,
+          "width": 200,
+          "height": 110,
+          "config": "{\"name\": \"44129763b4f85129b\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1060, \"y\": 80, \"z\": 0, \"width\": 200, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_order_experience.Điểm TB - giao trễ\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_order_experience\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Điểm TB - giao trễ\"}, \"Name\": \"fact_order_experience.Điểm TB - giao trễ\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Điểm TB - giao trễ'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 10,
+          "y": 200,
+          "z": 0,
+          "width": 830,
+          "height": 250,
+          "config": "{\"name\": \"114c141b1d9b500b9\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 200, \"z\": 0, \"width\": 830, \"height\": 250}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_date.year_month\"}], \"Y\": [{\"queryRef\": \"fact_order_experience.Tỷ lệ giao trễ\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_date\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"fact_order_experience\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"year_month\"}, \"Name\": \"dim_date.year_month\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Tỷ lệ giao trễ\"}, \"Name\": \"fact_order_experience.Tỷ lệ giao trễ\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Tỷ lệ giao trễ theo tháng mua'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 850,
+          "y": 200,
+          "z": 0,
+          "width": 420,
+          "height": 250,
+          "config": "{\"name\": \"476ecedd5e695c609\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 850, \"y\": 200, \"z\": 0, \"width\": 420, \"height\": 250}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_delivery_outcome.outcome_label\"}], \"Y\": [{\"queryRef\": \"fact_order_experience.Điểm đánh giá TB\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_delivery_outcome\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"fact_order_experience\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"outcome_label\"}, \"Name\": \"dim_delivery_outcome.outcome_label\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Điểm đánh giá TB\"}, \"Name\": \"fact_order_experience.Điểm đánh giá TB\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Điểm đánh giá theo kết quả giao'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 10,
+          "y": 460,
+          "z": 0,
+          "width": 830,
+          "height": 250,
+          "config": "{\"name\": \"cc9e59a9ae385a3c9\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 460, \"z\": 0, \"width\": 830, \"height\": 250}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_geography.state_code\"}], \"Y\": [{\"queryRef\": \"fact_order_experience.Tỷ lệ giao trễ\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_geography\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"fact_order_experience\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"state_code\"}, \"Name\": \"dim_geography.state_code\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Tỷ lệ giao trễ\"}, \"Name\": \"fact_order_experience.Tỷ lệ giao trễ\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Tỷ lệ giao trễ\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Tỷ lệ giao trễ theo bang'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 850,
+          "y": 460,
+          "z": 0,
+          "width": 420,
+          "height": 250,
+          "config": "{\"name\": \"38272bc9e73155ffb\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 850, \"y\": 460, \"z\": 0, \"width\": 420, \"height\": 250}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_delivery_outcome.outcome_label\"}], \"Y\": [{\"queryRef\": \"fact_order_experience.Ngày duyệt TB\"}, {\"queryRef\": \"fact_order_experience.Ngày chuẩn bị TB\"}, {\"queryRef\": \"fact_order_experience.Ngày vận chuyển TB\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_delivery_outcome\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"fact_order_experience\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"outcome_label\"}, \"Name\": \"dim_delivery_outcome.outcome_label\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Ngày duyệt TB\"}, \"Name\": \"fact_order_experience.Ngày duyệt TB\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Ngày chuẩn bị TB\"}, \"Name\": \"fact_order_experience.Ngày chuẩn bị TB\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Ngày vận chuyển TB\"}, \"Name\": \"fact_order_experience.Ngày vận chuyển TB\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Thời gian từng bước (ngày)'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "width": 1280.0
+    },
+    {
+      "config": "{}",
+      "displayName": "3. Danh mục & Người bán",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.0,
+      "name": "ReportSection3",
+      "ordinal": 2,
+      "visualContainers": [
+        {
+          "x": 10,
+          "y": 10,
+          "z": 0,
+          "width": 800,
+          "height": 50,
+          "config": "{\"name\": \"95b4063455cd5a839\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 10, \"z\": 0, \"width\": 800, \"height\": 50}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Danh mục và người bán\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"16pt\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1060,
+          "y": 10,
+          "z": 0,
+          "width": 210,
+          "height": 60,
+          "config": "{\"name\": \"091e016f6ee25f2c9\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1060, \"y\": 10, \"z\": 0, \"width\": 210, \"height\": 60}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_date.calendar_year\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_date\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"calendar_year\"}, \"Name\": \"dim_date.calendar_year\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Năm'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 10,
+          "y": 80,
+          "z": 0,
+          "width": 200,
+          "height": 110,
+          "config": "{\"name\": \"6d7d774debb95b589\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 80, \"z\": 0, \"width\": 200, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_order_item.Tiền hàng (BRL)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_order_item\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Tiền hàng (BRL)\"}, \"Name\": \"fact_order_item.Tiền hàng (BRL)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Tiền hàng (BRL)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 220,
+          "y": 80,
+          "z": 0,
+          "width": 200,
+          "height": 110,
+          "config": "{\"name\": \"57f5ca9b0340550fa\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 220, \"y\": 80, \"z\": 0, \"width\": 200, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_order_item.Phí vận chuyển (BRL)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_order_item\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Phí vận chuyển (BRL)\"}, \"Name\": \"fact_order_item.Phí vận chuyển (BRL)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Phí vận chuyển (BRL)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 430,
+          "y": 80,
+          "z": 0,
+          "width": 200,
+          "height": 110,
+          "config": "{\"name\": \"abcac14eefc45946a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 430, \"y\": 80, \"z\": 0, \"width\": 200, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_order_item.Tỷ lệ phí vận chuyển\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_order_item\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Tỷ lệ phí vận chuyển\"}, \"Name\": \"fact_order_item.Tỷ lệ phí vận chuyển\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Tỷ lệ phí vận chuyển'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 640,
+          "y": 80,
+          "z": 0,
+          "width": 200,
+          "height": 110,
+          "config": "{\"name\": \"59c5c41ff09f5c2a8\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 640, \"y\": 80, \"z\": 0, \"width\": 200, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_order_item.Số dòng hàng\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_order_item\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Số dòng hàng\"}, \"Name\": \"fact_order_item.Số dòng hàng\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Số dòng hàng'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 850,
+          "y": 80,
+          "z": 0,
+          "width": 200,
+          "height": 110,
+          "config": "{\"name\": \"732f9192fc925f5ea\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 850, \"y\": 80, \"z\": 0, \"width\": 200, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_order_item.Số người bán\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_order_item\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Số người bán\"}, \"Name\": \"fact_order_item.Số người bán\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Số người bán'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 10,
+          "y": 200,
+          "z": 0,
+          "width": 620,
+          "height": 510,
+          "config": "{\"name\": \"c4e73bb167f15da59\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 200, \"z\": 0, \"width\": 620, \"height\": 510}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_product.category_name_english\"}], \"Y\": [{\"queryRef\": \"fact_order_item.Tiền hàng (BRL)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_product\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"fact_order_item\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"category_name_english\"}, \"Name\": \"dim_product.category_name_english\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Tiền hàng (BRL)\"}, \"Name\": \"fact_order_item.Tiền hàng (BRL)\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Tiền hàng (BRL)\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Tiền hàng theo danh mục'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 640,
+          "y": 200,
+          "z": 0,
+          "width": 630,
+          "height": 510,
+          "config": "{\"name\": \"ea6f2ff4ad5b5b9cb\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 640, \"y\": 200, \"z\": 0, \"width\": 630, \"height\": 510}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_product.category_name_english\"}, {\"queryRef\": \"fact_order_item.Số dòng hàng\"}, {\"queryRef\": \"fact_order_experience.Tỷ lệ giao trễ (theo SP/NB)\"}, {\"queryRef\": \"fact_order_experience.Điểm đánh giá TB (theo SP/NB)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_product\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"fact_order_item\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"fact_order_experience\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"category_name_english\"}, \"Name\": \"dim_product.category_name_english\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Số dòng hàng\"}, \"Name\": \"fact_order_item.Số dòng hàng\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Tỷ lệ giao trễ (theo SP/NB)\"}, \"Name\": \"fact_order_experience.Tỷ lệ giao trễ (theo SP/NB)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Điểm đánh giá TB (theo SP/NB)\"}, \"Name\": \"fact_order_experience.Điểm đánh giá TB (theo SP/NB)\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Số dòng hàng\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Trễ và đánh giá theo danh mục'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "width": 1280.0
+    },
+    {
+      "config": "{}",
+      "displayName": "4. AI tóm tắt",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.0,
+      "name": "ReportSection4",
+      "ordinal": 3,
+      "visualContainers": [
+        {
+          "x": 10,
+          "y": 10,
+          "z": 0,
+          "width": 1000,
+          "height": 50,
+          "config": "{\"name\": \"a8e6e47ed1d35a76a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 10, \"z\": 0, \"width\": 1000, \"height\": 50}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"AI tóm tắt và giải thích KPI (dwh.v_ai_insight_latest)\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"16pt\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 10,
+          "y": 80,
+          "z": 0,
+          "width": 1260,
+          "height": 630,
+          "config": "{\"name\": \"3bf37c45dd2f52a99\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 80, \"z\": 0, \"width\": 1260, \"height\": 630}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"ai_insight.section\"}, {\"queryRef\": \"ai_insight.sort_order\"}, {\"queryRef\": \"ai_insight.title\"}, {\"queryRef\": \"ai_insight.content\"}, {\"queryRef\": \"ai_insight.evidence\"}, {\"queryRef\": \"ai_insight.confidence\"}, {\"queryRef\": \"ai_insight.unverified_numbers\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"ai_insight\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"section\"}, \"Name\": \"ai_insight.section\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"sort_order\"}, \"Name\": \"ai_insight.sort_order\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"title\"}, \"Name\": \"ai_insight.title\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"content\"}, \"Name\": \"ai_insight.content\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"evidence\"}, \"Name\": \"ai_insight.evidence\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"confidence\"}, \"Name\": \"ai_insight.confidence\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"unverified_numbers\"}, \"Name\": \"ai_insight.unverified_numbers\"}], \"OrderBy\": [{\"Direction\": 1, \"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"sort_order\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Nhận định do AI sinh, đã đối chiếu số liệu'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "width": 1280.0
+    }
+  ]
+}
