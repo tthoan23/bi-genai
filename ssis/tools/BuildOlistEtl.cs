@@ -445,7 +445,7 @@ class BuildOlistEtl
         var p = NewPackage("Load_Dimensions", "Load Dimensions: chèn khoá nghiệp vụ mới (khoá IDENTITY không đổi), cập nhật thuộc tính (SCD 1)");
         var steps = new List<Executable>();
         Func<string, Flow> flowFor = delegate(string t) { var f = new Flow(p, p, "DFT " + t); steps.Add(f.Task); return f; };
-        string seeds = "@[$Project::RawDir] + \"\\\\..\\\\..\\\\olist_dbt\\\\seeds\\\\";
+        string seeds = "@[$Project::RawDir] + \"\\\\..\\\\seeds\\\\";
 
         Control.FlatFile(p, "FF seed_order_status", seeds + "seed_order_status.csv\"", "\r\n", A("status_key", "order_status", "status_label", "status_group"), 50);
         Control.FlatFile(p, "FF seed_delivery_outcome", seeds + "seed_delivery_outcome.csv\"", "\r\n", A("outcome_key", "outcome_code", "outcome_label", "sort_order"), 50);

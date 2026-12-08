@@ -1,38 +1,25 @@
-# Dữ liệu giải nén và kho DuckDB: mỗi người tự tạo trên máy mình
+# Dữ liệu giải nén và batch mô phỏng: mỗi người tự tạo trên máy mình
 data/raw/
 data/batches/
-warehouse/*.duckdb
-warehouse/*.duckdb.wal
 
-# Mage: dữ liệu chạy, log, thư mục home trong container
-mage_data/
-.mage_home/
-olist_bi/.ssh_tunnel/
-
-# dbt
-**/target/
-**/logs/
-**/dbt_packages/
-
-# Cấu hình riêng và bí mật (API key của AI, UID/GID trên Linux)
+# Cấu hình riêng và bí mật
 .env
 
+# SSIS / Visual Studio
+ssis/**/bin/
+ssis/**/obj/
+*.user
+*.suo
+.vs/
+
+# Power BI: file tạm khi đang mở .pbix
+~$*.pbix
+
 # Python, hệ điều hành, editor
+.venv/
 __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
-
-# dbt tự tạo, chứa mã định danh riêng của máy
-**/.user.yml
-
-# Các file và thư mục khác
-.env
-.venv/
-ssis/**/bin/
-ssis/**/obj/
-*.user
-*.suo
-.vs/

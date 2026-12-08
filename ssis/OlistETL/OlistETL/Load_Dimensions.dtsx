@@ -22,7 +22,7 @@
       DTS:DTSID="{ED16AFC2-A2D8-4459-B95D-B88AC06E0954}"
       DTS:ObjectName="FF seed_delivery_outcome">
       <DTS:PropertyExpression
-        DTS:Name="ConnectionString">@[$Project::RawDir] + "\\..\\..\\olist_dbt\\seeds\\seed_delivery_outcome.csv"</DTS:PropertyExpression>
+        DTS:Name="ConnectionString">@[$Project::RawDir] + "\\..\\seeds\\seed_delivery_outcome.csv"</DTS:PropertyExpression>
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:Format="Delimited"
@@ -33,7 +33,7 @@
           DTS:TextQualifier="_x0022_"
           DTS:CodePage="65001"
           DTS:AlwaysCheckForRowDelimiters="False"
-          DTS:ConnectionString="D:\uni\nam4ky1\IS_for_BI\minipro\repo_code\data\batches\..\..\olist_dbt\seeds\seed_delivery_outcome.csv">
+          DTS:ConnectionString="D:\uni\nam4ky1\IS_for_BI\minipro\repo_code\data\batches\..\seeds\seed_delivery_outcome.csv">
           <DTS:FlatFileColumns>
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -81,7 +81,7 @@
       DTS:DTSID="{6C44E43B-CFC0-47B2-A827-07C4868B24DE}"
       DTS:ObjectName="FF seed_order_status">
       <DTS:PropertyExpression
-        DTS:Name="ConnectionString">@[$Project::RawDir] + "\\..\\..\\olist_dbt\\seeds\\seed_order_status.csv"</DTS:PropertyExpression>
+        DTS:Name="ConnectionString">@[$Project::RawDir] + "\\..\\seeds\\seed_order_status.csv"</DTS:PropertyExpression>
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:Format="Delimited"
@@ -92,7 +92,7 @@
           DTS:TextQualifier="_x0022_"
           DTS:CodePage="65001"
           DTS:AlwaysCheckForRowDelimiters="False"
-          DTS:ConnectionString="D:\uni\nam4ky1\IS_for_BI\minipro\repo_code\data\batches\..\..\olist_dbt\seeds\seed_order_status.csv">
+          DTS:ConnectionString="D:\uni\nam4ky1\IS_for_BI\minipro\repo_code\data\batches\..\seeds\seed_order_status.csv">
           <DTS:FlatFileColumns>
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"

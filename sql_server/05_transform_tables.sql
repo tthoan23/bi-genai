@@ -8,7 +8,7 @@ GO
 DECLARE @sql nvarchar(max) = N'';
 SELECT @sql += N'DROP TABLE IF EXISTS intermediate.' + QUOTENAME(name) + N';'
 FROM sys.tables WHERE schema_id = SCHEMA_ID(N'intermediate');
-EXEC sys.sp_executesql @sql;   -- gồm cả bảng int_* do bản dbt tạo trước đây
+EXEC sys.sp_executesql @sql;
 GO
 
 -- ---------- Transform_Clean ----------

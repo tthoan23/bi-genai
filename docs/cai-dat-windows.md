@@ -1,7 +1,8 @@
 # Cài đặt môi trường SSIS (Windows)
 
-SSIS chỉ chạy trên **Windows x64**. macOS và Linux chạy được SQL Server bằng Docker
-(mục 7) nhưng không mở được trình thiết kế SSIS.
+Toàn bộ hệ thống (SQL Server, SSIS, Power BI Desktop) chỉ chạy trên **Windows x64**.
+SQL Server phải **cài trên máy**, không dùng bản Docker: các thủ tục nạp dữ liệu đọc file CSV bằng
+`OPENROWSET(BULK ...)` theo đường dẫn Windows.
 
 ## 1. SQL Server 2022 Developer
 1. Vào microsoft.com/sql-server/sql-server-downloads, mục **Developer**, bấm **Download now**.
@@ -21,29 +22,21 @@ Dùng bản 2022. Visual Studio 2026 dùng chung extension nhưng có người b
 3. Đóng hết VS, cửa sổ VSIX Installer hiện ra, bấm **Modify**.
 4. Kiểm tra: **File > New > Project**, gõ "Integration Services" phải thấy template.
 
-## 4. Python và dbt-sqlserver
-1. Cài Python 3.11 từ python.org, tick **Add python.exe to PATH**.
-2. Trong thư mục repo:
-       python -m venv .venv
-       .venv\Scripts\activate
-       pip install dbt-sqlserver
-   (nếu có nhiều bản dbt-core, chọn bản dbt-sqlserver ổn định khớp phiên bản dbt-core)
-3. Kiểm tra: `dbt --version` phải liệt kê plugin `sqlserver`.
+Project kết nối database bằng **Microsoft OLE DB Driver for SQL Server** (`MSOLEDBSQL`), thường đã có sẵn
+khi cài SQL Server hoặc SSMS. Nếu **Test Connection** báo thiếu provider, tải và cài driver này từ trang Microsoft.
 
-## 5. ODBC Driver 18
-Tải "Microsoft ODBC Driver 18 for SQL Server" (msodbcsql.msi) từ trang Microsoft và cài.
-Kiểm tra (PowerShell): `Get-OdbcDriver -Name "ODBC Driver 18*"`
+## 4. Python
+Chỉ dùng để tạo dữ liệu batch mô phỏng (`scripts/make_batches.py`, `scripts/make_test_batch.py`)
+và đăng ký package (`ssis/tools/register_packages.py`). Các script chỉ dùng thư viện chuẩn, không cần `pip install`.
+1. Cài Python 3.10 trở lên từ python.org, tick **Add python.exe to PATH**.
+2. Kiểm tra (PowerShell): `python --version`.
+
+## 5. Power BI Desktop
+Cài từ Microsoft Store (tìm "Power BI Desktop") hoặc trang powerbi.microsoft.com/desktop.
+Dùng để mở `Dashboard_OlistDW.pbix` ở thư mục gốc repo.
 
 ## 6. Giới hạn bộ nhớ SQL Server (khuyến nghị cho máy ~8 GB)
-Trong SSMS, New Query, chạy:
+Chạy cùng lúc SQL Server, Visual Studio và Power BI sẽ chậm. Trong SSMS, New Query, chạy:
 
     EXEC sp_configure 'show advanced options', 1; RECONFIGURE;
     EXEC sp_configure 'max server memory (MB)', 2048; RECONFIGURE;
-
-## 7. Không có Windows: chạy SQL Server bằng Docker
-Chỉ chạy được database. Mở và sửa project SSIS vẫn cần Windows.
-1. Copy `.env.example` thành `.env`, đặt `MSSQL_SA_PASSWORD` đủ mạnh. Không commit `.env`.
-2. `docker compose -f sql_server/docker-compose.yml --env-file .env up -d`
-3. Chạy file SQL (làm lần lượt 00, 01, 02):
-       docker cp sql_server olist_sqlserver:/tmp/sql
-       docker exec olist_sqlserver /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "<mật khẩu>" -C -i /tmp/sql/00_database.sql

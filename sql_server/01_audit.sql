@@ -27,12 +27,12 @@ CREATE TABLE audit.etl_run (
     error_message NVARCHAR(MAX) NULL
 );
 
--- Mỗi bước trong một lần chạy: nạp từng bảng, sau này thêm từng model và test của dbt.
+-- Mỗi bước trong một lần chạy: nạp từng bảng, từng bước Transform, Load và từng kiểm thử.
 IF OBJECT_ID(N'audit.etl_step_log', N'U') IS NULL
 CREATE TABLE audit.etl_step_log (
     log_id        INT           IDENTITY(1,1) NOT NULL CONSTRAINT PK_etl_step_log PRIMARY KEY,
     run_id        INT           NOT NULL,
-    step          VARCHAR(20)   NOT NULL,               -- ingest hoặc dbt
+    step          VARCHAR(20)   NOT NULL,               -- ingest, transform, load_dim, load_fact, test
     table_name    VARCHAR(200)  NULL,
     rows_read     BIGINT        NULL,
     rows_loaded   BIGINT        NULL,

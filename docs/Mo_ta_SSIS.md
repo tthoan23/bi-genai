@@ -1,6 +1,6 @@
 # Mô tả project SSIS `OlistETL`: tích hợp dữ liệu Olist vào kho dữ liệu
 
-Nhóm 9, môn CSC12107, mini project BI trên dữ liệu Olist. Nhánh `ssis/t3-ssis-etl`.
+Nhóm 9, môn CSC12107, mini project BI trên dữ liệu Olist.
 Tài liệu này mô tả thiết kế; cách cài và chạy demo xem [huong_dan_SSIS.md](huong_dan_SSIS.md).
 
 ## Tóm tắt
@@ -33,7 +33,7 @@ Project SSIS `OlistETL` đưa 9 file CSV Olist vào kho dữ liệu SQL Server `
 
 ## 1. Các package và vai trò trong ETL
 
-Project có **7 package làm việc** và 1 package rỗng (`Package.dtsx`, do Task 1 tạo sẵn, không dùng).
+Project có **7 package**.
 
 | # | Package | Công đoạn | Đọc từ → Ghi vào | Việc chính |
 |---|---|---|---|---|
@@ -41,7 +41,7 @@ Project có **7 package làm việc** và 1 package rỗng (`Package.dtsx`, do T
 | 1 | `Ingest_Staging` | **Extract, Validate, Load Staging** | CSV → `staging.*` | Đọc 9 file, kiểm tra tiêu đề và SHA-256, bỏ qua file đã nạp, lọc LSET/CET và so mã băm, tách dòng lỗi |
 | 2 | `Transform_Clean` | **Transform** (làm sạch) | `staging.*` → `intermediate.cln_*` | Lấy bản mới nhất mỗi khoá, chuẩn hoá chuỗi, đổi kiểu dữ liệu, gắn cờ lỗi đọc, bỏ dòng trùng toạ độ |
 | 3 | `Transform_Business` | **Transform** (nghiệp vụ) | `cln_*` → `intermediate.int_*` | Vòng đời đơn, đúng hạn hay trễ, đánh giá đại diện, gộp dòng hàng, đối chiếu thanh toán, mã bưu chính chuẩn; xác định đơn bị ảnh hưởng |
-| 4 | `Load_Dimensions` | **Load** (dimension) | `cln_*`, `int_*`, CSV seed → `dwh.dim_*` | Chèn khoá nghiệp vụ mới (khoá thay thế không đổi), cập nhật thuộc tính (SCD 1), dựng lịch ngày |
+| 4 | `Load_Dimensions` | **Load** (dimension) | `cln_*`, `int_*`, CSV seed (`data/seeds/`) → `dwh.dim_*` | Chèn khoá nghiệp vụ mới (khoá thay thế không đổi), cập nhật thuộc tính (SCD 1), dựng lịch ngày |
 | 5 | `Load_Facts` | **Load** (fact) | `int_*`, `cln_*` → stage → `dwh.fact_*` | Tra khoá dimension, tính khoá ngày và measure, MERGE các đơn bị ảnh hưởng vào fact |
 | 6 | `Test_DW` | **Test** | kho, audit | 19 kiểm tra: không mất hay nhân dòng, khoá không mồ côi, khoá không đổi, đối chiếu trích xuất… |
 
@@ -249,7 +249,7 @@ OLE DB Source ─► [Lookup tên danh mục tiếng Anh ─► Derived Column] 
 
 | Thiết kế | Lý do |
 |---|---|
-| Khoá thay thế là cột `IDENTITY`, **chỉ chèn khoá nghiệp vụ mới** | Khoá đã cấp không bao giờ đổi, kể cả khi chạy lại hay nạp tăng thêm (kiểm thử T08: 151.323 khoá không đổi). Thay cho 6 bảng map `km_*` của bản dbt |
+| Khoá thay thế là cột `IDENTITY`, **chỉ chèn khoá nghiệp vụ mới** | Khoá đã cấp không bao giờ đổi, kể cả khi chạy lại hay nạp tăng thêm (kiểm thử T08: 151.323 khoá không đổi). Không cần bảng map khoá riêng |
 | Lookup *No Match Output* | Mẫu chuẩn của SSIS để tách bản ghi mới và bản ghi đã có |
 | Conditional Split rồi OLE DB Command | SCD Type 1: chỉ ghi đè khi thuộc tính thật sự đổi, và cập nhật `dw_updated_at` |
 | Dòng Unknown khoá 0 (tạo sẵn bằng SQL) | Fact không tìm được dimension thì nhận khoá 0, không mất dòng |

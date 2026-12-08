@@ -23,7 +23,6 @@ Thiết kế chi tiết xem [Mo_ta_SSIS.md](Mo_ta_SSIS.md).
 ```powershell
 git clone https://github.com/tthoan23/bi-genai.git
 cd bi-genai
-git switch ssis/t3-ssis-etl
 ```
 
 ## 2. Chuẩn bị dữ liệu
@@ -67,7 +66,7 @@ foreach ($f in $files) { sqlcmd -S "localhost\SQLEXPRESS" -E -C -b -I -f 65001 -
 
 **Kiểm tra trong SSMS:** database `OlistDW` có các schema `staging`, `intermediate`, `dwh`, `audit`; bảng `dwh.dim_customer` có 1 dòng (Unknown).
 
-Không chạy `03_staging_load.sql`, vì `08` đã tạo bảng `_load` thay cho nó. Chạy lại các file trên vẫn an toàn, nhưng:
+Chạy lại các file trên vẫn an toàn, nhưng:
 - `05` xoá dữ liệu của schema `intermediate`.
 - `06_dwh_reset.sql` xoá toàn bộ kho.
 
@@ -206,7 +205,5 @@ Thứ tự: `Ingest_Staging` → `Transform_Clean` → `Transform_Business` → 
   `build.ps1` Validate từng package với database thật rồi ghi đè `.dtsx`.
 - **Sửa tay trong Visual Studio sẽ bị mất** ở lần build sau.
 - Câu SQL dùng trong OLE DB Source nằm ở `ssis\OlistETL\queries\` (sinh bằng `ssis\tools\make_queries.py`).
-- Đối chiếu với bản tham chiếu DuckDB (cần `warehouse\olist.duckdb` của bản Mage và gói `pyodbc`, `duckdb`):
-  ```powershell
-  python -X utf8 ssis\tools\verify_dw.py cln int dim fact
-  ```
+- Hai bảng tra cứu `dim_order_status`, `dim_delivery_outcome` nạp từ CSV trong `data\seeds\`
+  (đường dẫn tính từ `RawDir`: `<RawDir>\..\seeds\`).

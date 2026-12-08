@@ -1,7 +1,7 @@
 -- Task 3 (SSIS): bảng kho dữ liệu (schema dwh), galaxy schema: 7 dimension, 2 fact.
 -- Chạy sau 05. Dimension GIỮ dữ liệu qua các lần chạy (khoá thay thế không đổi), nên chỉ tạo khi chưa có.
 --   Khoá thay thế = cột IDENTITY. Package Load_Dimensions chỉ CHÈN khoá nghiệp vụ mới (Lookup không khớp)
---   và CẬP NHẬT thuộc tính (SCD Type 1): khoá đã cấp không bao giờ đổi. Thay cho 6 bảng km_* của bản dbt.
+--   và CẬP NHẬT thuộc tính (SCD Type 1): khoá đã cấp không bao giờ đổi.
 --   Mỗi dimension có dòng Unknown khoá 0; dim_date có thêm 0, -1, -2.
 -- Fact nạp lại toàn bộ mỗi lần chạy (TRUNCATE rồi nạp); khoá chính là khoá nghiệp vụ.
 -- Muốn làm lại từ đầu (cấp khoá lại): chạy 06_dwh_reset.sql rồi chạy lại file này.
