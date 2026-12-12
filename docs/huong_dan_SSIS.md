@@ -3,6 +3,8 @@
 Dành cho thành viên vừa clone repo về máy. Làm lần lượt; mỗi bước có cách kiểm tra kết quả.
 Thiết kế chi tiết xem [Mo_ta_SSIS.md](Mo_ta_SSIS.md).
 
+**Cách nhanh:** nhấp đúp `setup.cmd` ở thư mục gốc repo thay cho mục 2, 3 và phần đặt tham số ở mục 4. Sau mỗi lần chạy `Master`, nhấp đúp `check.cmd` để đối chiếu kết quả.
+
 ## 0. Cần có
 
 | Phần mềm | Ghi chú |
@@ -10,7 +12,7 @@ Thiết kế chi tiết xem [Mo_ta_SSIS.md](Mo_ta_SSIS.md).
 | Windows x64 | Trình thiết kế SSIS chỉ chạy trên Windows |
 | SQL Server 2022 hoặc 2025 (Developer/Express) **cài trên máy** | Không dùng bản Docker được: các thủ tục đọc file CSV bằng `OPENROWSET(BULK ...)` theo đường dẫn Windows |
 | SSMS | Chạy file SQL, xem kết quả |
-| Visual Studio 2022 + extension **SQL Server Integration Services Projects 2022+** | Cách cài: [cai-dat-windows.md](cai-dat-windows.md) mục 3. Project đặt *TargetServerVersion* SQL Server 2025 |
+| Visual Studio 2022 + extension **SQL Server Integration Services Projects 2022+** | Cách cài: [cai-dat-windows.md](cai-dat-windows.md) mục 4. Project đặt *TargetServerVersion* SQL Server 2025 |
 | Python 3.10 trở lên | Chỉ dùng để tạo dữ liệu batch (thư viện chuẩn, không cần cài gói) |
 | Git | |
 
@@ -83,7 +85,7 @@ Chạy lại các file trên vẫn an toàn, nhưng:
 | `SqlServerName` | Tên máy chủ SQL, ví dụ `localhost\SQLEXPRESS` hoặc `localhost` |
 | `DatabaseName` | `OlistDW` |
 | `RawDir` | Đường dẫn **tuyệt đối** tới `data\batches` của repo, ví dụ `D:\bi-genai\data\batches` |
-| `BatchId` | `FULL_001` (lưu ý: giá trị mặc định trong `Project.params` trên repo hiện đang để sẵn `INC_003` cho kịch bản test lỗi; nếu chạy mới từ đầu cần chỉnh lại thành `FULL_001`) |
+| `BatchId` | `FULL_001` (mặc định); đổi sang `INC_001`, `INC_002` ở các lần chạy sau |
 
    Cách khác: đóng VS rồi chạy `python ssis\tools\register_packages.py --server "localhost\SQLEXPRESS"`
    (tự đặt `SqlServerName` và `RawDir` theo vị trí repo).

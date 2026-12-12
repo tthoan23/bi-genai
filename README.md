@@ -18,6 +18,22 @@
 
 Mọi thứ chạy trên **Windows x64**. Hướng dẫn chi tiết từng bước: [docs/huong_dan_SSIS.md](docs/huong_dan_SSIS.md). Thiết kế các package: [docs/Mo_ta_SSIS.md](docs/Mo_ta_SSIS.md).
 
+## Chạy nhanh
+
+1. Cài phần mềm theo [docs/cai-dat-windows.md](docs/cai-dat-windows.md) (làm một lần).
+2. Mở PowerShell, tải repo về ổ ngoài `C:\Users`, ví dụ `D:\` (không có ổ D thì dùng `C:\`):
+   ```powershell
+   cd D:\
+   git clone https://github.com/tthoan23/bi-genai.git
+   ```
+3. Vào thư mục `bi-genai`, **nhấp đúp `setup.cmd`**, chờ đến dòng `6/6 XONG`. Script tự tạo dữ liệu, tạo database và điền tham số. Nếu hiện `[LỖI]`, làm theo dòng đó rồi chạy lại.
+4. Mở `ssis\OlistETL\OlistETL.sln` bằng Visual Studio 2022. Nhấp phải **`Master.dtsx`** → **Execute Package**, chờ tick xanh hết rồi bấm **Shift+F5**.
+5. **Nhấp đúp `check.cmd`**: phải hiện `KẾT QUẢ: ĐẠT`.
+6. Mở **Project.params**, đổi `BatchId` thành `INC_001`, **Ctrl+S**, làm lại bước 4 và 5. Rồi làm tương tự với `INC_002`.
+7. Mở `powerbi\OlistDW.pbip`, bấm **Refresh**. Trang AI trống cho đến khi chạy mục 8.
+
+`setup.cmd` sửa `Project.params` và `expressions.tmdl` theo máy của bạn; **đừng commit** hai file này. Các mục 3 đến 5 bên dưới là cách làm tay của cùng những bước trên.
+
 ## Mục lục
 
 1. [Cấu trúc thư mục](#1-cấu-trúc-thư-mục)
@@ -41,7 +57,9 @@ bi-genai/
 │   ├── seeds/                          bảng tra cứu: trạng thái đơn, nhóm kết quả giao
 │   ├── raw/                            bản giải nén (tự tạo, không đưa lên git)
 │   └── batches/                        batch mô phỏng FULL_001, INC_001..003 (tự tạo, không đưa lên git)
+├── setup.cmd, check.cmd                nhấp đúp để chuẩn bị mọi thứ / kiểm tra kết quả
 ├── scripts/
+│   ├── setup.ps1, check.ps1, common.ps1  mã của setup.cmd và check.cmd
 │   ├── make_batches.py                 tạo FULL_001, INC_001, INC_002 từ data/raw
 │   └── make_test_batch.py              tạo INC_003 (2 dòng hỏng để kiểm thử xử lý lỗi)
 ├── sql_server/                         tạo database OlistDW: schema, bảng, thủ tục (chạy theo thứ tự số)
@@ -87,7 +105,7 @@ Dữ liệu Olist là dữ liệu tĩnh, nên các batch mô phỏng nguồn tha
 
 ## 4. Tạo database
 
-Trong SSMS chạy lần lượt các file trong `sql_server\`, hoặc chạy bằng `sqlcmd` tại thư mục repo (thay tên máy chủ nếu khác):
+Trong SSMS chạy lần lượt các file trong `sql_server\`, hoặc chạy bằng `sqlcmd` tại thư mục repo (bản Developer: thay `localhost\SQLEXPRESS` bằng `localhost`):
 
 ```powershell
 $files = '00_database','01_audit','02_staging','04_ingest_helpers','05_transform_tables','06_dwh_tables','07_etl_procs','08_ingest_ssis','09_ai_insight'
@@ -166,7 +184,7 @@ Thư mục `ai/` dùng Claude để tóm tắt KPI, giải thích xu hướng v�
 
 ```powershell
 pip install -r ai\requirements.txt
-ant auth login                                 # hoặc đặt ANTHROPIC_API_KEY
+$env:ANTHROPIC_API_KEY = "..."                  # hoặc ant auth login nếu đã cài ant
 python -m ai.insight --save --out bao_cao_ai.md
 python -m ai.ask --show-sql "Bang nào có tỷ lệ giao trễ cao nhất?"
 ```
@@ -190,6 +208,8 @@ python -m ai.ask --show-sql "Bang nào có tỷ lệ giao trễ cao nhất?"
 
 | Hiện tượng | Cách xử lý |
 |---|---|
+| `check.cmd` báo geolocation = 0 | `setup.cmd` đã tạo lại bảng trung gian; chạy lại `Master.dtsx` với batch cuối |
+| `Load_Dimensions` lỗi ở `seed_...` | File trong `data\seeds` phải xuống dòng kiểu CRLF; lấy lại bằng `git checkout -- data/seeds` |
 | Không mở được `.slnx` | Mở `OlistETL.sln` |
 | Test Connection lỗi | Sai `SqlServerName`; kiểm tra dịch vụ SQL Server đang chạy (`services.msc`) |
 | `Cannot bulk load … does not exist or you don't have file access rights` | Sai `RawDir`, chưa tạo batch (mục 3), hoặc dịch vụ SQL Server không có quyền đọc thư mục repo (mục 2) |

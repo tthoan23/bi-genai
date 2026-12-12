@@ -31,17 +31,22 @@ SQL Server dwh ──► 8 bảng KPI có mã Q01..Q08 (ai/facts.py) ──► C
 3. Tại thư mục repo:
    ```powershell
    python -m venv .venv
+   Set-ExecutionPolicy -Scope Process Bypass    # chỉ cho cửa sổ này, để bật được .venv
    .venv\Scripts\activate
    pip install -r ai\requirements.txt
    ```
-4. Tạo bảng lưu kết quả AI: chạy `sql_server\09_ai_insight.sql` trong SSMS (sau các file 00 đến 08).
-5. Đăng nhập Anthropic: `ant auth login` (mở trình duyệt, đăng nhập tài khoản Claude Console), hoặc đặt biến môi trường `ANTHROPIC_API_KEY`. Không ghi khoá vào mã nguồn hay file trong repo.
+4. Tạo bảng lưu kết quả AI: `setup.cmd` đã làm sẵn; làm tay thì chạy `sql_server\09_ai_insight.sql` trong SSMS (sau các file 00 đến 08).
+5. Đăng nhập Anthropic, một trong hai cách. Cả hai cần tài khoản Claude Console (trả phí theo lượt dùng, khác tài khoản claude.ai):
+   - Đã cài công cụ `ant`: chạy `ant auth login`, đăng nhập trên trình duyệt.
+   - Chưa có `ant`: tạo API key trong Claude Console, rồi gõ `$env:ANTHROPIC_API_KEY = "..."` trong cửa sổ PowerShell đang dùng.
+
+   Không ghi khoá vào mã nguồn hay file trong repo.
 
 **Biến môi trường (tuỳ chọn):**
 
 | Biến | Mặc định | Ý nghĩa |
 |---|---|---|
-| `OLIST_SQL_SERVER` | `localhost\SQLEXPRESS` | Máy chủ SQL |
+| `OLIST_SQL_SERVER` | `localhost\SQLEXPRESS` | Máy chủ SQL (`setup.cmd` tự đặt) |
 | `OLIST_SQL_DATABASE` | `OlistDW` | Database |
 | `OLIST_SQL_USER`, `OLIST_SQL_PASSWORD` | (trống) | Đăng nhập SQL; bỏ trống thì dùng Windows Authentication |
 | `OLIST_AI_MODEL` | `claude-opus-5-5` | Model Claude |
