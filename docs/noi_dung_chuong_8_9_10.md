@@ -10,7 +10,7 @@ Mô hình dạng galaxy schema, nối trực tiếp từ SQL Server (`OlistDW`, 
 - **Hai bảng fact:** `fact_order_experience` (grain: một đơn hàng, chứa các mốc thời gian, thời gian từng bước, điểm đánh giá đại diện, cờ trễ) và `fact_order_item` (grain: một dòng hàng, chứa tiền hàng, phí vận chuyển). Tách hai fact để điểm đánh giá không bị nhân theo số dòng hàng.
 - **Dimension:** `dim_date` (role-playing: ngày mua là quan hệ chính; ngày giao thực tế và ngày dự kiến là quan hệ không hoạt động, dùng `USERELATIONSHIP`), `dim_geography` (khách), `dim_geography_seller`, `dim_order_status`, `dim_delivery_outcome`, `dim_product`, `dim_seller`.
 - **Hierarchy:** Năm – Quý – Tháng – Ngày; Bang – Thành phố – Zip; Danh mục – Sản phẩm.
-- **Quy tắc measure:** mọi tỷ lệ tính bằng tử/mẫu (`DIVIDE(SUM(tử), SUM(mẫu))`), không lấy trung bình của các tỷ lệ. Ví dụ lấy trung bình tỷ lệ trễ của các bang cho 9,86% (sai), còn tử/mẫu toàn hệ thống cho kết quả đúng.
+- **Quy tắc measure:** mọi tỷ lệ tính bằng tử/mẫu (`DIVIDE(SUM(tử), SUM(mẫu))`), không lấy trung bình của các tỷ lệ. Ví dụ gộp hai tháng 10/2016 và 03/2018: trung bình hai tỷ lệ cho 9,86% (sai), còn tử/mẫu cho 18,30% (đúng).
 - **TREATAS:** các measure hậu tố `(theo SP/NB)` chuyển bộ lọc danh mục/người bán từ `fact_order_item` sang `fact_order_experience`, để xem tỷ lệ trễ theo danh mục mà không đếm trùng đơn.
 - **Bảng AI:** `ai_insight`, `ai_giai_thich`, `ai_cau_hoi`, `ai_qa_log` (đọc từ `dwh.v_ai_insight_latest` và `dwh.ai_qa_log`).
 

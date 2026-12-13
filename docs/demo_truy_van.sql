@@ -16,14 +16,15 @@ SELECT 'fact_order_experience (1 đơn = 1 dòng)' AS bang, COUNT(*) AS so_dong 
 UNION ALL
 SELECT 'fact_order_item (1 dòng hàng = 1 dòng)', COUNT(*) FROM dwh.fact_order_item;
 
--- 2.3 Vì sao tách hai fact: nối nhầm thì điểm đánh giá bị nhân theo số dòng hàng
+-- 2.3 Vì sao tách hai fact: nối nhầm thì điểm đánh giá bị nhân theo số dòng hàng (đơn đã giao: 4,16 so với 4,08)
 SELECT 'Đúng: tính trên bảng 1 đơn = 1 dòng' AS cach_tinh,
        CAST(AVG(1.0 * representative_review_score) AS decimal(18,2)) AS diem_tb
-FROM dwh.fact_order_experience
+FROM dwh.fact_order_experience WHERE delivered_count = 1
 UNION ALL
 SELECT 'Sai: nối sang bảng dòng hàng rồi lấy trung bình',
        CAST(AVG(1.0 * e.representative_review_score) AS decimal(18,2))
-FROM dwh.fact_order_item i JOIN dwh.fact_order_experience e ON e.order_id = i.order_id;
+FROM dwh.fact_order_item i JOIN dwh.fact_order_experience e ON e.order_id = i.order_id
+WHERE e.delivered_count = 1;
 
 -- 2.4 Khóa đặc biệt của dim_date (0, -1, -2)
 SELECT date_key, member_type FROM dwh.dim_date WHERE date_key <= 0 ORDER BY date_key;
@@ -68,19 +69,21 @@ SELECT SUM(order_count) AS so_don,
        CAST(100.0 * SUM(reviewed_order_count) / SUM(order_count) AS decimal(18,2)) AS ty_le_co_danh_gia_pct
 FROM dwh.fact_order_experience;
 
--- 5.2 Bẫy mẫu số: chia cho mọi đơn (sai) so với chỉ đơn đủ điều kiện xét giao (đúng)
-SELECT CAST(100.0 * SUM(late_count) / SUM(order_count) AS decimal(18,2)) AS sai_chia_moi_don_pct,
-       CAST(100.0 * SUM(late_count) / SUM(delivery_eligible_count) AS decimal(18,2)) AS dung_pct
-FROM dwh.fact_order_experience;
+-- 5.2 Bẫy cách so sánh: so theo giờ (8,11%) hay theo ngày (6,77%). Ngày dự kiến không có giờ nên nhóm so theo ngày
+SELECT CAST(100.0 * SUM(CASE WHEN delivered_ts > estimated_ts THEN 1 ELSE 0 END) / SUM(delivery_eligible_count) AS decimal(18,2)) AS theo_gio_pct,
+       CAST(100.0 * SUM(late_count) / SUM(delivery_eligible_count) AS decimal(18,2)) AS theo_ngay_pct
+FROM dwh.fact_order_experience WHERE delivery_eligible_count = 1;
 
--- 5.3 Bẫy trung bình của tỷ lệ: trung bình tỷ lệ từng bang so với tử chia mẫu toàn bộ
+-- 5.3 Bẫy trung bình của tỷ lệ: gộp hai tháng 10/2016 (265 đơn) và 03/2018 (7.003 đơn)
 WITH t AS (
-  SELECT g.state_code, SUM(f.late_count) AS tre, SUM(f.delivery_eligible_count) AS du
-  FROM dwh.fact_order_experience f JOIN dwh.dim_geography g ON g.geography_key = f.customer_geography_key
-  GROUP BY g.state_code HAVING SUM(f.delivery_eligible_count) > 0)
-SELECT CAST(AVG(100.0 * tre / du) AS decimal(18,2)) AS sai_tb_ty_le_tung_bang_pct,
-       CAST(100.0 * SUM(tre) / SUM(du) AS decimal(18,2)) AS dung_tu_chia_mau_pct
-FROM t;
+  SELECT d.year_month, SUM(f.delivery_eligible_count) AS du, SUM(f.late_count) AS tre
+  FROM dwh.fact_order_experience f JOIN dwh.dim_date d ON d.date_key = f.purchase_date_key
+  WHERE d.year_month IN ('2016-10', '2018-03') GROUP BY d.year_month)
+SELECT year_month, du, tre, CAST(100.0 * tre / du AS decimal(18,2)) AS ty_le_pct FROM t
+UNION ALL
+SELECT 'Sai: trung bình hai tỷ lệ', NULL, NULL, CAST(AVG(100.0 * tre / du) AS decimal(18,2)) FROM t
+UNION ALL
+SELECT 'Đúng: tử chia mẫu', SUM(du), SUM(tre), CAST(100.0 * SUM(tre) / SUM(du) AS decimal(18,2)) FROM t;
 
 -- 5.4 Trang 2: bốn bang có số đơn trễ nhiều nhất (SP, RJ, MG, BA)
 SELECT TOP (4) g.state_code, SUM(f.late_count) AS so_don_tre,
