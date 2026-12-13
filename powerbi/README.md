@@ -1,6 +1,6 @@
 # Power BI: OlistDW.pbip
 
-Dashboard dạng PBIP (thư mục, git thấy thay đổi theo từng file). Semantic model ở `OlistDW.SemanticModel/definition` (TMDL), report ở `OlistDW.Report/report.json` (sinh bằng `tools/build_report.py`).
+Dashboard dạng PBIP (thư mục, git thấy thay đổi theo từng file). Semantic model ở `OlistDW.SemanticModel/definition` (TMDL), report ở `OlistDW.Report/definition/` (định dạng PBIR: mỗi trang và mỗi visual một file JSON).
 
 ## Trang nào trả lời câu hỏi nghiệp vụ nào
 
@@ -30,23 +30,23 @@ Số đúng để đối chiếu sau `INC_002` (không lọc): 99.441 đơn; 96.
 4. Trang 7 và 8 trống cho đến khi chạy `python -m ai.insight --save` và `python -m ai.ask --log ...` (xem `ai/README.md`).
 5. Máy 8 GB RAM: đóng bớt trình duyệt khi refresh. Power BI Desktop chiếm khoảng 1,5 GB; nếu SQL Server thiếu bộ nhớ, truy vấn sẽ đứng ở trạng thái `RESOURCE_SEMAPHORE` (xem README gốc, mục xử lý sự cố).
 
-## Chỉnh tay trong Desktop sau khi refresh (5-10 phút)
+## Thiết lập đã làm sẵn trong file
 
-`build_report.py` dựng bố cục và trường dữ liệu; các thiết lập dưới đây làm trong Desktop cho chắc:
+Các mục sau đã sửa trực tiếp trong `visual.json` và `report.json`; bạn chỉ cần mở Desktop, Refresh và kiểm tra bằng mắt:
 
-1. **Drill-through:** mở trang 6, khung Visualizations → **Drill through**, kéo `dim_geography[state_code]`, `dim_date[year_month]`, `dim_delivery_outcome[outcome_label]`, `dim_product[category_name_english]` vào. Bật **Keep all filters**. Sau đó ở trang 2, nhấp phải một bang trong bảng → **Drill through → 6. Chi tiết đơn hàng**.
-2. **Drill-down:** các biểu đồ theo tháng có trục Năm → Quý → Tháng; bấm mũi tên ↓ ở góc visual hoặc **Expand all down one level** để đi xuống, mặc định đang ở mức Năm. Muốn mặc định hiện theo tháng thì bấm **Expand all** hai lần rồi lưu.
-3. **Định dạng có điều kiện:** bảng bang (trang 2) cột Tỷ lệ giao trễ → Conditional formatting → Background color (thang màu trắng → đỏ); bảng danh mục, người bán (trang 4) tương tự; cột `confidence` (trang 7) theo giá trị cao / trung_binh / thap.
-4. **Word wrap** cho bảng trang 7, 8: Format → Values → Text wrap = On; kéo rộng cột `content`, `evidence`, `reasoning`.
-5. **Theme:** View → Themes, chọn một theme; giữ màu đỏ cam cho "trễ", xanh cho "đúng hạn" nếu chỉnh màu series.
-6. **Lưu:** File → Save (giữ PBIP). Sau đó File → **Save as** → `powerbi\Dashboard_OlistDW.pbix` (đề yêu cầu nộp .pbix). Không commit `definition/expressions.tmdl` nếu đã đổi tên máy chủ.
+- **Tiêu đề:** mọi visual chỉ giữ tiêu đề tiếng Việt (tắt phụ đề, nhãn thẻ và tiêu đề bộ lọc tự sinh tiếng Anh).
+- **Định dạng có điều kiện:** nền trắng → đỏ cam cho Tỷ lệ giao trễ và Tỷ trọng đơn trễ (trang 2), Tỷ lệ giao trễ theo danh mục và người bán (trang 4); cột `confidence` (trang 7): cao xanh, trung_binh vàng, thap xám.
+- **Word wrap và độ rộng cột** cho bảng trang 7, 8.
+- **Theme** `OlistTheme` (đỏ cam cho "trễ", xanh lá cho "đúng hạn").
 
-Sau khi đã chỉnh tay và lưu, **đừng chạy lại `build_report.py`** (script ghi đè `report.json`).
+Nếu Desktop không nhận một thiết lập, làm tay: Format → Cell elements → Background color → fx (định dạng có điều kiện); Format → Values → Text wrap; View → Themes.
 
-## Sinh lại report
+## Còn làm tay trong Desktop
 
-```powershell
-.venv\Scripts\python powerbi\tools\build_report.py
-```
+1. **Drill-through:** mở trang 6, khung Visualizations → **Drill through**, kéo `dim_geography[state_code]`, `dim_date[year_month]`, `dim_delivery_outcome[outcome_label]`, `dim_product[category_name_english]` vào. Bật **Keep all filters**. Sau đó ở trang 2, nhấp phải một bang trong bảng → Drill through → trang 6.
+2. **Drill-down:** các biểu đồ theo tháng có trục Năm → Quý → Tháng; bấm mũi tên ↓ ở góc visual để đi xuống (mặc định ở mức Năm).
+3. **Lưu:** File → Save (giữ PBIP). Sau đó File → **Save as** → `powerbi\Dashboard_OlistDW.pbix` (đề yêu cầu nộp .pbix). Không commit `definition/expressions.tmdl` nếu đã đổi tên máy chủ.
 
-Đóng Power BI Desktop trước khi chạy, sau đó mở lại và xem từng trang.
+## Về `tools/build_report.py`
+
+Script này sinh `report.json` (định dạng cũ) và là bản gốc của bố cục 8 trang. Sau khi Desktop lưu sang PBIR, **không chạy lại** (nó cần `report.json` đã bị xóa, và nếu khôi phục sẽ ghi đè chỉnh sửa hiện tại). Mọi chỉnh sửa tiếp theo làm trực tiếp trong Desktop hoặc trong các file `visual.json`.

@@ -134,6 +134,10 @@ python -m ai.ask                                                         # hỏi
 - 5 danh mục có tỷ lệ trễ cao nhất trong các danh mục có trên 1.000 đơn?
 - Số ngày vận chuyển trung bình của các đơn giao tới RJ?
 
+## Kết quả đã chạy (batch `INC_002`, Gemini `gemini-3.5-flash-lite`)
+
+Lưu ở `docs/ai/`: `kpi_INC_002.json` (bảng KPI), `bao_cao_ai_zero_shot.md`, `bao_cao_ai_one_shot_cot.md`, `bao_cao_ai_focus.md` (đều 0 số bị `⚠`) và `hoi_dap_mau.md` (5 câu hỏi đáp). Zero-shot giải thích đỉnh trễ bằng Black Friday dù dữ liệu không có; one-shot + CoT nói rõ là giả thuyết và hạ mức chắc chắn. Kiểm chứng số chỉ bắt số lệch, không bắt được suy đoán bằng lời.
+
 ## Hiển thị trên Power BI
 
 - Trang **7. AI tóm tắt & giải thích**: bảng `ai_cau_hoi` (10 câu hỏi nghiệp vụ), `ai_insight` (tóm tắt, hạn chế), `ai_giai_thich` (bằng chứng, giả thuyết, các bước lập luận, mức độ chắc chắn), cùng thẻ batch, model, kiểu prompt, số lần gọi, số ý chưa kiểm chứng. Cả ba bảng đọc `dwh.v_ai_insight_latest`.

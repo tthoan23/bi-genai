@@ -70,7 +70,7 @@ bi-genai/
 │   ├── OlistETL/queries/               câu SQL nguồn của các OLE DB Source
 │   └── tools/                          sinh package bằng C# (build.ps1), đăng ký package vào project
 ├── ai/                                 Generative AI: tóm tắt, giải thích KPI, hỏi đáp (xem ai/README.md)
-├── powerbi/                            dashboard dạng PBIP: OlistDW.pbip, .Report (8 trang), .SemanticModel (TMDL), tools/build_report.py
+├── powerbi/                            dashboard dạng PBIP: OlistDW.pbip, .Report (8 trang, định dạng PBIR), .SemanticModel (TMDL)
 └── docs/                               hướng dẫn chạy, mô tả thiết kế, cài đặt Windows, chia việc
 ```
 
@@ -174,7 +174,7 @@ Lưu bằng **File → Save** (giữ dạng .pbip) để git thấy thay đổi 
 | `OlistDW.SemanticModel/definition/tables/` | 2 fact, `dim_date` (chỉ ngày thật), `dim_geography` (khách), `dim_geography_seller` (người bán), `dim_order_status`, `dim_delivery_outcome`, `dim_product`, `dim_seller`; bảng AI `ai_insight`, `ai_cau_hoi`, `ai_giai_thich`, `ai_qa_log` |
 | `relationships.tmdl` | Quan hệ theo khoá thay thế; `dim_date` nối theo ngày mua, ngày giao và ngày dự kiến để không hoạt động (dùng `USERELATIONSHIP`) |
 | Measure | Trong `fact_order_experience.tmdl` (đơn, trễ, đúng hạn, độ phủ, tỷ trọng đơn trễ, tỷ lệ trễ tháng trước, số ngày chờ TB/trung vị/P90, số ngày trễ, đánh giá, lỗi dữ liệu, các measure `(theo SP/NB)`) và `fact_order_item.tmdl` (tiền hàng, phí vận chuyển; cột tính `Tuyến giao` cùng bang/khác bang) |
-| `OlistDW.Report/report.json` | 8 trang, mỗi trang trả lời một nhóm câu hỏi BQ01..BQ10: Tổng quan; Giao hàng; Đánh giá khách hàng; Danh mục & Người bán; Chất lượng dữ liệu; Chi tiết đơn hàng; AI tóm tắt & giải thích; AI hỏi đáp. Sinh bằng `powerbi/tools/build_report.py` |
+| `OlistDW.Report/definition/` | Định dạng PBIR: mỗi trang một thư mục `pages/ReportSectionN/`, mỗi visual một `visual.json`; theme `StaticResources/RegisteredResources/OlistTheme.json`. 8 trang, mỗi trang trả lời một nhóm câu hỏi BQ01..BQ10: Tổng quan; Giao hàng; Đánh giá khách hàng; Danh mục & Người bán; Chất lượng dữ liệu; Chi tiết đơn hàng; AI tóm tắt & giải thích; AI hỏi đáp. Desktop đã chuyển report sang PBIR khi lưu, nên `tools/build_report.py` (sinh `report.json`) chỉ còn là bản gốc ban đầu, không chạy lại |
 
 Bảng câu hỏi nghiệp vụ → trang, số đối chiếu và các bước chỉnh tay (drill-through, định dạng có điều kiện, lưu .pbix): [powerbi/README.md](powerbi/README.md). Chi tiết semantic model: [docs/Mo_ta_SSIS.md](docs/Mo_ta_SSIS.md) mục 3.2.
 
@@ -201,9 +201,12 @@ python -m ai.ask --show-sql --log "Bang nào có tỷ lệ giao trễ cao nhất
 - [x] SSIS: Load Dimensions, Load Facts, kiểm thử (`Test_DW`), điều phối (`Master`)
 - [x] Full Load lần đầu, Incremental Load các lần sau; chạy lại không trùng; xử lý dòng lỗi
 - [x] Dashboard Power BI dạng PBIP: semantic model, measure, 8 trang phủ BQ01..BQ10 (`powerbi/`)
-- [ ] Mở trên Windows, refresh với kho thật, chỉnh tay theo `powerbi/README.md`, lưu `.pbix`
+- [x] Định dạng có điều kiện, word wrap, theme, bỏ tiêu đề tiếng Anh thừa (sửa trong `visual.json`)
+- [ ] Mở trên Windows, refresh với kho thật, kiểm tra từng trang, lưu `.pbix`
 - [x] AI (Gemini): tóm tắt, trả lời BQ01..BQ10, giải thích, hỏi đáp, kiểm chứng và tự sửa số liệu (`ai/`)
-- [ ] Chạy AI trên kho thật và đưa kết quả lên dashboard
+- [x] Đã chạy AI trên kho thật (`INC_002`), kết quả lưu ở `docs/ai/`, nhật ký hỏi đáp ở `dwh.ai_qa_log`
+- [ ] Refresh Power BI để hiện kết quả AI ở trang 7, 8
+- [ ] Dán `docs/noi_dung_chuong_7.md` và `docs/noi_dung_chuong_8_9_10.md` vào Google Doc; quay video theo `docs/loi_thoai_video.md`
 
 ## 10. Xử lý sự cố
 
