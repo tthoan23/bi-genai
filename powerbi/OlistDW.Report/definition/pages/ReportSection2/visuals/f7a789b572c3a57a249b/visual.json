@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "f7a789b572c3a57a249b",
   "position": {
-    "x": 430.35315829208957,
+    "x": 430.3531582920896,
     "y": 99.21315325895479,
     "z": 5000,
     "height": 90.1937756899589,
@@ -48,6 +48,13 @@
                   "Value": "'Số ngày chờ TB'"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
             }
           }
         }
@@ -75,6 +82,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "22D"
                 }
               }
             }

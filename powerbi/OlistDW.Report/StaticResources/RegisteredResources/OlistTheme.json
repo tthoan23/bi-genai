@@ -1,10 +1,30 @@
 {
   "name": "OlistTheme",
-  "dataColors": ["#2E86AB", "#E8590C", "#2F9E44", "#F2B134", "#7B61A3", "#6C757D", "#17A2B8", "#C2255C"],
-  "good": "#2F9E44", "bad": "#E8590C", "neutral": "#F2B134",
-  "maximum": "#E8590C", "center": "#F2B134", "minimum": "#2F9E44", "null": "#CED4DA",
+  "dataColors": [
+    "#2E86AB",
+    "#E8590C",
+    "#2F9E44",
+    "#F2B134",
+    "#7B61A3",
+    "#6C757D",
+    "#17A2B8",
+    "#C2255C"
+  ],
+  "good": "#2F9E44",
+  "bad": "#E8590C",
+  "neutral": "#F2B134",
+  "maximum": "#E8590C",
+  "center": "#F2B134",
+  "minimum": "#2F9E44",
+  "null": "#CED4DA",
   "textClasses": {
-    "title": {"fontFace": "Segoe UI Semibold", "color": "#212529"},
-    "label": {"fontFace": "Segoe UI", "color": "#495057"}
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#212529"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#495057"
+    }
   }
 }

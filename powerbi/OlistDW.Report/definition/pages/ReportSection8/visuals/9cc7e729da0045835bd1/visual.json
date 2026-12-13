@@ -29,7 +29,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Câu hỏi gõ ở `python -m ai.ask --log`: AI viết SQL (đã qua bộ chặn chỉ cho SELECT trên dwh), chạy trên kho rồi trả lời từ kết quả.",
+                    "value": "Câu hỏi gõ trong giao diện chat (chat.cmd): AI viết SQL (đã qua bộ chặn chỉ cho SELECT trên dwh), chạy trên kho rồi trả lời từ kết quả.",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#605E5C"

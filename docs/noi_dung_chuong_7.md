@@ -57,7 +57,7 @@ Project gồm **7 package** (một package điều phối và sáu package con),
 
 **`Ingest_Staging`:** mỗi tệp CSV có một Sequence Container gồm ba bước:
 1. `SQL Validate`: gọi `usp_validate_source` kiểm tệp đọc được, **dòng tiêu đề đúng tên và thứ tự cột**, tính **SHA-256**. Nếu tệp cùng tên và cùng SHA-256 đã nạp ở batch thành công trước đó thì `skip = 1` và Data Flow không chạy.
-2. `DFT`: Flat File Source → Row Count → Derived Column (thêm `source_file`, `source_batch_id`, cờ `in_window`) → OLE DB Destination vào bảng `_load`. Dòng đọc lỗi đi theo Error Output (*Redirect row*) sang `audit.reject_row` cùng nội dung gốc, **không làm dừng cả bảng**.
+2. `DFT`: Flat File Source → Row Count → Derived Column (thêm `source_file`, `source_batch_id`, cờ `in_window`) → OLE DB Destination vào bảng `_load`. Dòng đọc lỗi đi theo Error Output (Redirect row) sang `audit.reject_row` cùng nội dung gốc, **không làm dừng cả bảng**.
 3. `SQL Swap`: `usp_finish_ingest` đối chiếu Row Count với số dòng trong `_load`, chọn dòng cần lấy, chuyển sang bảng `staging` chính trong một transaction và ghi nhật ký.
 
 Dữ liệu qua bảng `_load` trước để lỗi giữa chừng không làm bảng chính dở dang, và chạy lại cùng batch xóa phần cũ rồi chèn nên không sinh dòng trùng.
@@ -81,7 +81,7 @@ Kết quả từng lần chạy ghi vào `audit.extract_stat` (số dòng đọc
 
 ### 7.5 Biến đổi và nạp kho
 
-**Làm sạch (`Transform_Clean`):** 9 Data Flow, mỗi bảng một cái. Nguồn dùng `ROW_NUMBER` theo `batch_seq` để giữ bản mới nhất của mỗi khóa; Derived Column chuẩn hóa chuỗi; Data Conversion đổi chuỗi sang ngày giờ và số với *Ignore failure* (giá trị sai thành NULL, dòng vẫn giữ); cờ `*_parse_error` ghi lại giá trị không đọc được để phục vụ câu hỏi BQ10. Bảng `geolocation` có hơn một triệu dòng nên chuẩn hóa và bỏ trùng ngay trong SQL: 1.000.163 → 720.460 dòng.
+**Làm sạch (`Transform_Clean`):** 9 Data Flow, mỗi bảng một cái. Nguồn dùng `ROW_NUMBER` theo `batch_seq` để giữ bản mới nhất của mỗi khóa; Derived Column chuẩn hóa chuỗi; Data Conversion đổi chuỗi sang ngày giờ và số với Ignore failure (giá trị sai thành NULL, dòng vẫn giữ); cờ `*_parse_error` ghi lại giá trị không đọc được để phục vụ câu hỏi BQ10. Bảng `geolocation` có hơn một triệu dòng nên chuẩn hóa và bỏ trùng ngay trong SQL: 1.000.163 → 720.460 dòng.
 
 **Nghiệp vụ (`Transform_Business`):**
 - `int_order_timeline`: cờ sai thứ tự mốc, đủ điều kiện xét giao, trễ hay đúng hạn, số ngày trễ, số giây từng bước, nhóm kết quả giao (BQ02–BQ05, BQ10).
@@ -92,7 +92,7 @@ Kết quả từng lần chạy ghi vào `audit.extract_stat` (số dòng đọc
 
 **Dimension (`Load_Dimensions`):**
 - Khóa thay thế là cột `IDENTITY`; chỉ **chèn khóa nghiệp vụ mới**, nên khóa đã cấp không bao giờ đổi (kiểm thử T08: 151.323 khóa không đổi).
-- Lookup *No Match Output* tách bản ghi mới; Conditional Split + OLE DB Command thực hiện **SCD loại 1** (chỉ ghi đè khi thuộc tính thật sự đổi).
+- Lookup No Match Output tách bản ghi mới; Conditional Split + OLE DB Command thực hiện **SCD loại 1** (chỉ ghi đè khi thuộc tính thật sự đổi).
 - Dòng Unknown khóa 0; `dim_date` là lịch liên tục với khóa đặc biệt 0 (thiếu), −1 (mốc chưa xảy ra), −2 (ngày lỗi).
 
 **Fact (`Load_Facts`):** chuỗi Lookup đổi khóa nghiệp vụ thành khóa thay thế, Derived Column tính khóa ngày và measure, rồi ghi vào bảng stage. `usp_merge_facts` chạy `MERGE` **trong một transaction**: đơn đã có thì cập nhật khi nội dung đổi, đơn mới thì chèn, dòng hàng không còn thì xóa. Cách stage + MERGE (thay cho TRUNCATE rồi nạp lại) chỉ xử lý phần bị ảnh hưởng, kho không có lúc trống hay dở dang, chạy lại cho cùng kết quả, và đúng với `fact_order_experience` dạng **accumulating snapshot** (một đơn một dòng, cập nhật khi đơn có thêm mốc giao hoặc đánh giá).
@@ -142,5 +142,5 @@ Sau `INC_002`: 112.650 dòng hàng; tiền hàng 13.591.643,70 BRL; điểm đá
 - Trung vị và P90 tính ở Power BI, không có trong kho.
 - Dữ liệu tăng thêm là **mô phỏng** (chia tệp theo thời gian); giả định ghi ở đầu `scripts/make_batches.py`.
 
-### 7.9 Lịch sử phát triển (tùy chọn, giữ ngắn)
-Phiên bản đầu của nhóm dùng Mage, DuckDB và dbt (xem lịch sử git trước commit `ebae330`). Sau đó nhóm chuyển sang SSIS và SQL Server, và giảng viên đã chấp nhận thay đổi này. Số liệu của hai bản được đối chiếu với nhau (99.441 đơn, tỷ lệ trễ 6,77%, điểm 4,09). Bạn chỉnh câu này cho khớp lý do thực tế của nhóm khi đổi công cụ.
+### 7.9 Lịch sử phát triển
+Phiên bản đầu của nhóm dùng Mage, DuckDB và dbt (xem lịch sử git trước commit `ebae330`). Sau đó nhóm chuyển sang SSIS và SQL Server, và giảng viên đã chấp nhận thay đổi này. Số liệu của hai bản được đối chiếu với nhau (99.441 đơn, tỷ lệ trễ 6,77%, điểm 4,09).
