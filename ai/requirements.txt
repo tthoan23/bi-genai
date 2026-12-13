@@ -1,2 +1,4 @@
 google-genai>=3.9
 pyodbc>=5.0
+streamlit>=1.40
+pandas>=2.0

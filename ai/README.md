@@ -7,7 +7,7 @@ Phần này đáp ứng mục 3.5 của đề. Mô hình ngôn ngữ là **Gemin
 | Tóm tắt KPI, trả lời 10 câu hỏi nghiệp vụ BQ01..BQ10, giải thích biến động | `python -m ai.insight` | AI-generated Summary; giải thích vấn đề trên dashboard |
 | Giải thích một vấn đề cụ thể trên dashboard | `python -m ai.insight --focus "..."` | Giải thích xu hướng, biến động được phát hiện |
 | Ghi kết quả vào kho để Power BI hiển thị | `python -m ai.insight --save` | Đưa nội dung AI lên dashboard (trang 7) |
-| Hỏi đáp bằng ngôn ngữ tự nhiên | `python -m ai.ask "câu hỏi"` (`--log` để hiện ở trang 8) | Phần khuyến khích của đề |
+| Hỏi đáp bằng ngôn ngữ tự nhiên | Giao diện chat: `chat.cmd` (Streamlit, tự ghi log); dòng lệnh: `python -m ai.ask "câu hỏi"` (`--log` để hiện ở trang 8) | Phần khuyến khích của đề |
 
 ## Cách AI bám vào số liệu (kiểm chứng được)
 
@@ -64,6 +64,8 @@ dwh.ai_insight (+ lập luận, kiểu prompt, số lần gọi) ──► view 
 | Guardrail (ngoài prompt) | `sql_guard.py`, rollback, tài khoản chỉ đọc | An toàn khi AI sinh SQL |
 
 Xem prompt đầy đủ mà không gọi API: `python -m ai.insight --facts-in docs\ai\kpi_INC_002.json --dry-run`.
+
+**Giao diện chat:** chạy `chat.cmd` ở thư mục gốc (hoặc `.venv\Scripts\python -m streamlit run ai/chat_app.py`), trình duyệt mở ra ô chat. Gõ câu hỏi hoặc bấm câu mẫu ở thanh bên; câu trả lời kèm SQL, bảng kết quả và cảnh báo `⚠`. Mỗi câu được ghi vào `dwh.ai_qa_log` (tắt được ở thanh bên). Cài thêm: `pip install -r ai/requirements.txt`.
 
 **Hỏi đáp (`ai.ask`):** Gemini viết một câu `SELECT` trên schema `dwh` (có 3 ví dụ mẫu). `sql_guard.py` chặn mọi thứ không phải một câu SELECT đọc bảng `dwh.*` (không DML/DDL, không `EXEC`, không chú thích, không nhiều câu lệnh). Câu lệnh chạy trong transaction rồi rollback, tối đa 200 dòng. Nếu SQL Server báo lỗi (sai tên cột...), lỗi được gửi lại để AI sửa một lần. Sau đó Gemini trả lời dựa trên bảng kết quả, và câu trả lời cũng được kiểm chứng số.
 
