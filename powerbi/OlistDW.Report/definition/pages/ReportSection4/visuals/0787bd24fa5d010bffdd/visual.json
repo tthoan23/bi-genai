@@ -1,0 +1,216 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "0787bd24fa5d010bffdd",
+  "position": {
+    "x": 10,
+    "y": 200,
+    "z": 9000,
+    "height": 250,
+    "width": 760
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_product"
+                    }
+                  },
+                  "Property": "category_name_english"
+                }
+              },
+              "queryRef": "dim_product.category_name_english"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_order_experience"
+                    }
+                  },
+                  "Property": "Số đơn (theo SP/NB)"
+                }
+              },
+              "queryRef": "fact_order_experience.Số đơn (theo SP/NB)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_order_experience"
+                    }
+                  },
+                  "Property": "Tỷ lệ giao trễ (theo SP/NB)"
+                }
+              },
+              "queryRef": "fact_order_experience.Tỷ lệ giao trễ (theo SP/NB)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_order_experience"
+                    }
+                  },
+                  "Property": "Số ngày giao TB (theo SP/NB)"
+                }
+              },
+              "queryRef": "fact_order_experience.Số ngày giao TB (theo SP/NB)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_order_experience"
+                    }
+                  },
+                  "Property": "Điểm đánh giá TB (theo SP/NB)"
+                }
+              },
+              "queryRef": "fact_order_experience.Điểm đánh giá TB (theo SP/NB)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_order_item"
+                    }
+                  },
+                  "Property": "Tiền hàng (BRL)"
+                }
+              },
+              "queryRef": "fact_order_item.Tiền hàng (BRL)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_order_item"
+                  }
+                },
+                "Property": "Tiền hàng (BRL)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Theo danh mục: số đơn, tỷ lệ trễ, số ngày chờ, điểm đánh giá'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "FillRule": {
+                      "Input": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "fact_order_experience"
+                            }
+                          },
+                          "Property": "Tỷ lệ giao trễ (theo SP/NB)"
+                        }
+                      },
+                      "FillRule": {
+                        "linearGradient2": {
+                          "min": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'#FFFFFF'"
+                              }
+                            }
+                          },
+                          "max": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'#E8590C'"
+                              }
+                            }
+                          },
+                          "nullColoringStrategy": {
+                            "strategy": {
+                              "Literal": {
+                                "Value": "'asZero'"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "fact_order_experience.Tỷ lệ giao trễ (theo SP/NB)"
+          }
+        }
+      ]
+    }
+  }
+}

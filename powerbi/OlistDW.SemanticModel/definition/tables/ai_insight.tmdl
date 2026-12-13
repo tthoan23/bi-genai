@@ -1,12 +1,38 @@
 table ai_insight
 	lineageTag: 0a46a81d-9449-5247-a400-672dfa019b68
 
+	measure 'AI - batch' = MAX(ai_insight[batch_id])
+		formatString: General
+		lineageTag: e4073e3d-ce3e-4ce5-993e-3a75ed1b1fb7
+
+	measure 'AI - model' = MAX(ai_insight[model])
+		formatString: General
+		lineageTag: 17e2bb07-5f61-4df7-bf47-4d34a1867997
+
+	measure 'AI - kiểu prompt' = MAX(ai_insight[prompt_style])
+		formatString: General
+		lineageTag: e321357f-a9bb-414e-b2a7-286539050983
+
+	measure 'AI - thời điểm tạo' = MAX(ai_insight[created_at])
+		formatString: dd/mm/yyyy hh:nn
+		lineageTag: 35df55ab-8d1d-478f-9d3b-8618cf1faf90
+
+	measure 'AI - số lần gọi' = MAX(ai_insight[attempt])
+		formatString: 0
+		lineageTag: 580733f7-16bb-43c0-9f95-917d49643f67
+
+	measure 'Số ý chưa kiểm chứng' = COUNTROWS(FILTER(ai_insight, LEN(ai_insight[unverified_numbers]) > 0)) + COUNTROWS(FILTER(ai_cau_hoi, LEN(ai_cau_hoi[unverified_numbers]) > 0)) + COUNTROWS(FILTER(ai_giai_thich, LEN(ai_giai_thich[unverified_numbers]) > 0)) + 0
+		formatString: 0
+		lineageTag: 26fdc639-19f7-4f12-b760-5da29be7af85
+
 	column insight_id
 		dataType: int64
 		formatString: 0
 		lineageTag: 96f9fd96-c39e-5fdf-8874-40147c92c05d
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: insight_id
+
+		annotation SummarizationSetBy = Automatic
 
 	column created_at
 		dataType: dateTime
@@ -15,19 +41,24 @@ table ai_insight
 		summarizeBy: none
 		sourceColumn: created_at
 
+		variation Variation
+			isDefault
+			relationship: 36325b95-3f2f-4c64-a525-681c9a51e351
+			defaultHierarchy: LocalDateTable_4388f7fc-c00b-400a-a67d-8b05f9aea9fc.'Date Hierarchy'
+
 	column batch_id
 		dataType: string
 		lineageTag: 7b18c7cb-5a17-5f9b-8963-f173d0bc03eb
 		summarizeBy: none
 		sourceColumn: batch_id
 
-	column 'model'
+	column model
 		dataType: string
 		lineageTag: c88878b0-674e-52d8-8428-d0841f20f82b
 		summarizeBy: none
 		sourceColumn: model
 
-	column 'section'
+	column section
 		dataType: string
 		lineageTag: bc6fc1c6-d165-5548-94f4-ed2c4bb00931
 		summarizeBy: none
@@ -37,8 +68,10 @@ table ai_insight
 		dataType: int64
 		formatString: 0
 		lineageTag: c6386603-60c3-571f-9254-eb3847eacae1
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
 
 	column title
 		dataType: string
@@ -46,7 +79,7 @@ table ai_insight
 		summarizeBy: none
 		sourceColumn: title
 
-	column 'content'
+	column content
 		dataType: string
 		lineageTag: 580f45fa-f233-55fa-b0d1-943135b53c0b
 		summarizeBy: none
@@ -76,12 +109,36 @@ table ai_insight
 		summarizeBy: none
 		sourceColumn: unverified_numbers
 
+	column reasoning
+		dataType: string
+		lineageTag: c24139a3-5108-4444-827d-dfdecef3d952
+		summarizeBy: none
+		sourceColumn: reasoning
+
+	column prompt_style
+		dataType: string
+		lineageTag: 14fd0257-77b5-4e13-aaaa-48680df7ac10
+		summarizeBy: none
+		sourceColumn: prompt_style
+
+	column attempt
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d3ca68f-1b9a-4bea-b915-8a0e514f178b
+		summarizeBy: sum
+		sourceColumn: attempt
+
+		annotation SummarizationSetBy = Automatic
+
 	partition ai_insight = m
 		mode: import
 		source =
-			let
-			    Source = Sql.Database(SqlServer, SqlDatabase),
-			    Data = Source{[Schema="dwh", Item="v_ai_insight_latest"]}[Data],
-			    Selected = Table.SelectColumns(Data, {"insight_id", "created_at", "batch_id", "model", "section", "sort_order", "title", "content", "evidence", "confidence", "source_ids", "unverified_numbers"})
-			in
-			    Selected
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    Data = Source{[Schema="dwh", Item="v_ai_insight_latest"]}[Data],
+				    // cau_hoi và giai_thich nằm ở hai bảng ai_cau_hoi, ai_giai_thich
+				    Rows = Table.SelectRows(Data, each List.Contains({"tom_tat", "han_che"}, [section])),
+				    Selected = Table.SelectColumns(Rows, {"insight_id", "created_at", "batch_id", "model", "section", "sort_order", "title", "content", "evidence", "confidence", "source_ids", "unverified_numbers", "reasoning", "prompt_style", "attempt"})
+				in
+				    Selected
+

@@ -1,0 +1,70 @@
+table ai_qa_log
+	lineageTag: 8f099a29-1327-4051-ae0e-6cb72b25c009
+
+	column qa_id
+		dataType: int64
+		formatString: 0
+		lineageTag: f1819bad-1353-48db-bd96-18614fb1ad16
+		summarizeBy: sum
+		sourceColumn: qa_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column asked_at
+		dataType: dateTime
+		formatString: dd/mm/yyyy hh:nn
+		lineageTag: 77f64246-329c-49a8-90f0-6b3d7c1a7bc6
+		summarizeBy: none
+		sourceColumn: asked_at
+
+		variation Variation
+			isDefault
+			relationship: ff81518b-9aee-4c2a-9a74-4a36f19c875e
+			defaultHierarchy: LocalDateTable_53be7c5a-b0c0-4196-bf4a-d8e64eb331f1.'Date Hierarchy'
+
+	column question
+		dataType: string
+		lineageTag: c6da593a-8eb5-4397-a99a-41946f1f1676
+		summarizeBy: none
+		sourceColumn: question
+
+	column generated_sql
+		dataType: string
+		lineageTag: fe7756ad-135e-4aad-8d6c-fe43ffe91e02
+		summarizeBy: none
+		sourceColumn: generated_sql
+
+	column answer
+		dataType: string
+		lineageTag: 6db8a6f8-4203-4fe8-b769-cee2f7170f8f
+		summarizeBy: none
+		sourceColumn: answer
+
+	column unverified_numbers
+		dataType: string
+		lineageTag: d3d9cacf-0847-4864-9234-feb46f378b99
+		summarizeBy: none
+		sourceColumn: unverified_numbers
+
+	column model
+		dataType: string
+		lineageTag: c00151e0-a1aa-4d72-9834-4fa19adc649c
+		summarizeBy: none
+		sourceColumn: model
+
+	column status
+		dataType: string
+		lineageTag: 4007c377-2ba0-415a-b92e-a2f45abef929
+		summarizeBy: none
+		sourceColumn: status
+
+	partition ai_qa_log = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    Data = Source{[Schema="dwh", Item="ai_qa_log"]}[Data],
+				    Selected = Table.SelectColumns(Data, {"qa_id", "asked_at", "question", "generated_sql", "answer", "unverified_numbers", "model", "status"})
+				in
+				    Selected
+

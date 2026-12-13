@@ -17,9 +17,10 @@ table dim_seller
 	partition dim_seller = m
 		mode: import
 		source =
-			let
-			    Source = Sql.Database(SqlServer, SqlDatabase),
-			    Data = Source{[Schema="dwh", Item="dim_seller"]}[Data],
-			    Selected = Table.SelectColumns(Data, {"seller_key", "seller_id"})
-			in
-			    Selected
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    Data = Source{[Schema="dwh", Item="dim_seller"]}[Data],
+				    Selected = Table.SelectColumns(Data, {"seller_key", "seller_id"})
+				in
+				    Selected
+

@@ -61,9 +61,10 @@ table dim_product
 	partition dim_product = m
 		mode: import
 		source =
-			let
-			    Source = Sql.Database(SqlServer, SqlDatabase),
-			    Data = Source{[Schema="dwh", Item="dim_product"]}[Data],
-			    Selected = Table.SelectColumns(Data, {"product_key", "product_id", "category_name_original", "category_name_english", "product_weight_g", "missing_category_flag", "missing_translation_flag"})
-			in
-			    Selected
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    Data = Source{[Schema="dwh", Item="dim_product"]}[Data],
+				    Selected = Table.SelectColumns(Data, {"product_key", "product_id", "category_name_original", "category_name_english", "product_weight_g", "missing_category_flag", "missing_translation_flag"})
+				in
+				    Selected
+

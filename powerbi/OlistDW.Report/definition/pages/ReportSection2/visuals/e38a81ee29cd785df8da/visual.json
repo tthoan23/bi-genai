@@ -1,0 +1,47 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "e38a81ee29cd785df8da",
+  "position": {
+    "x": 10,
+    "y": 10,
+    "z": 0,
+    "height": 60,
+    "width": 800
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "2. Giao hàng: đúng hạn, thời gian chờ, bước chậm",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "16pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "BQ02 tỷ lệ trễ · BQ03 số ngày chờ TB/trung vị/P90 · BQ04 thời gian từng bước · BQ05 số ngày trễ · BQ08 bang trễ nhiều",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#605E5C"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -90,25 +90,30 @@ table fact_order_item
 		sourceColumn: item_line_count
 
 	column price_amount
-		dataType: decimal
+		dataType: double
 		formatString: #,0.00
 		lineageTag: ca382247-2ba8-5eb5-b63f-03f0c88c7399
 		summarizeBy: sum
 		sourceColumn: price_amount
 
 	column freight_amount
-		dataType: decimal
+		dataType: double
 		formatString: #,0.00
 		lineageTag: c30d82c6-727b-53fb-8031-1fff38ae23a7
 		summarizeBy: sum
 		sourceColumn: freight_amount
 
 	column item_total_amount
-		dataType: decimal
+		dataType: double
 		formatString: #,0.00
 		lineageTag: 93a58e5e-1083-541f-9424-2e93583941a3
 		summarizeBy: sum
 		sourceColumn: item_total_amount
+
+	column 'Tuyến giao' = IF(RELATED(dim_geography[state_code]) = RELATED(dim_geography_seller[seller_state_code]), "Cùng bang", "Khác bang")
+		dataType: string
+		lineageTag: 59f55779-5bd6-4823-83bb-783fcef4941d
+		summarizeBy: none
 
 	column source_batch_id
 		dataType: string
@@ -119,9 +124,10 @@ table fact_order_item
 	partition fact_order_item = m
 		mode: import
 		source =
-			let
-			    Source = Sql.Database(SqlServer, SqlDatabase),
-			    Data = Source{[Schema="dwh", Item="fact_order_item"]}[Data],
-			    Selected = Table.SelectColumns(Data, {"order_id", "order_item_id", "purchase_date_key", "customer_geography_key", "product_key", "seller_key", "seller_geography_key", "item_line_count", "price_amount", "freight_amount", "item_total_amount", "source_batch_id"})
-			in
-			    Selected
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    Data = Source{[Schema="dwh", Item="fact_order_item"]}[Data],
+				    Selected = Table.SelectColumns(Data, {"order_id", "order_item_id", "purchase_date_key", "customer_geography_key", "product_key", "seller_key", "seller_geography_key", "item_line_count", "price_amount", "freight_amount", "item_total_amount", "source_batch_id"})
+				in
+				    Selected
+

@@ -31,9 +31,10 @@ table dim_delivery_outcome
 	partition dim_delivery_outcome = m
 		mode: import
 		source =
-			let
-			    Source = Sql.Database(SqlServer, SqlDatabase),
-			    Data = Source{[Schema="dwh", Item="dim_delivery_outcome"]}[Data],
-			    Selected = Table.SelectColumns(Data, {"outcome_key", "outcome_code", "outcome_label", "sort_order"})
-			in
-			    Selected
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    Data = Source{[Schema="dwh", Item="dim_delivery_outcome"]}[Data],
+				    Selected = Table.SelectColumns(Data, {"outcome_key", "outcome_code", "outcome_label", "sort_order"})
+				in
+				    Selected
+

@@ -12,10 +12,12 @@ table dim_date
 	column full_date
 		dataType: dateTime
 		isKey
-		formatString: dd/mm/yyyy
+		formatString: Long Date
 		lineageTag: 82aad37b-abda-5153-ac30-534520d7a74a
 		summarizeBy: none
 		sourceColumn: full_date
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column day_of_month
 		dataType: int64
@@ -100,10 +102,11 @@ table dim_date
 	partition dim_date = m
 		mode: import
 		source =
-			let
-			    Source = Sql.Database(SqlServer, SqlDatabase),
-			    Data = Source{[Schema="dwh", Item="dim_date"]}[Data],
-			    Filtered = Table.SelectRows(Data, each [member_type] = "Calendar"),
-			    Selected = Table.SelectColumns(Filtered, {"date_key", "full_date", "day_of_month", "day_of_week_number", "day_of_week_name", "month_number", "month_name", "year_month", "quarter_number", "year_quarter", "calendar_year"})
-			in
-			    Selected
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    Data = Source{[Schema="dwh", Item="dim_date"]}[Data],
+				    Filtered = Table.SelectRows(Data, each [member_type] = "Calendar"),
+				    Selected = Table.SelectColumns(Filtered, {"date_key", "full_date", "day_of_month", "day_of_week_number", "day_of_week_name", "month_number", "month_name", "year_month", "quarter_number", "year_quarter", "calendar_year"})
+				in
+				    Selected
+

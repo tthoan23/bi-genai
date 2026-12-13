@@ -63,10 +63,11 @@ table dim_geography_seller
 	partition dim_geography_seller = m
 		mode: import
 		source =
-			let
-			    Source = Sql.Database(SqlServer, SqlDatabase),
-			    Data = Source{[Schema="dwh", Item="dim_geography"]}[Data],
-			    Selected = Table.SelectColumns(Data, {"geography_key", "zip_prefix", "state_code", "city_normalized", "latitude", "longitude"}),
-			    Renamed = Table.RenameColumns(Selected, {{"geography_key", "seller_geography_key"}, {"zip_prefix", "seller_zip_prefix"}, {"state_code", "seller_state_code"}, {"city_normalized", "seller_city_normalized"}, {"latitude", "seller_latitude"}, {"longitude", "seller_longitude"}})
-			in
-			    Renamed
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    Data = Source{[Schema="dwh", Item="dim_geography"]}[Data],
+				    Selected = Table.SelectColumns(Data, {"geography_key", "zip_prefix", "state_code", "city_normalized", "latitude", "longitude"}),
+				    Renamed = Table.RenameColumns(Selected, {{"geography_key", "seller_geography_key"}, {"zip_prefix", "seller_zip_prefix"}, {"state_code", "seller_state_code"}, {"city_normalized", "seller_city_normalized"}, {"latitude", "seller_latitude"}, {"longitude", "seller_longitude"}})
+				in
+				    Renamed
+

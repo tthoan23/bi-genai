@@ -43,3 +43,29 @@ relationship c860c3e3-2954-5b48-9c32-6de3bd4e04f4
 relationship 3b37173f-e2fa-5864-b6a5-d638d5e832dc
 	fromColumn: fact_order_item.seller_geography_key
 	toColumn: dim_geography_seller.seller_geography_key
+
+relationship f61e4292-4d9c-49c2-824a-9c9498288af6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_order_experience.purchase_ts
+	toColumn: LocalDateTable_41fcb8e2-1f22-4bfc-b360-6a34dbf13d12.Date
+
+relationship 4b83b59e-2905-4535-875c-4dad97e2f5eb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_order_experience.delivered_ts
+	toColumn: LocalDateTable_0ad5c5e7-3050-47bd-bec5-0df7b7284df6.Date
+
+relationship b2f5777c-79fa-40ff-aed7-d8f9c8f30c94
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_order_experience.estimated_ts
+	toColumn: LocalDateTable_1eee02b7-39c5-4b0e-839d-e301a94cd50f.Date
+
+relationship 36325b95-3f2f-4c64-a525-681c9a51e351
+	joinOnDateBehavior: datePartOnly
+	fromColumn: ai_insight.created_at
+	toColumn: LocalDateTable_4388f7fc-c00b-400a-a67d-8b05f9aea9fc.Date
+
+relationship ff81518b-9aee-4c2a-9a74-4a36f19c875e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: ai_qa_log.asked_at
+	toColumn: LocalDateTable_53be7c5a-b0c0-4196-bf4a-d8e64eb331f1.Date
+

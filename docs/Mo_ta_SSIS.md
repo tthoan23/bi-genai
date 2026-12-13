@@ -372,14 +372,18 @@ Mọi kết quả đều ghi vào `audit.etl_step_log` (`step = 'test'`).
 | Số ngày chờ: trung bình, median, P90 | `delivery_seconds / 86400` với `AVERAGEX`, `MEDIANX`, `PERCENTILEX.INC` |
 | Phân tích theo người bán hoặc danh mục | Lấy danh sách đơn từ `fact_order_item` rồi áp lên `fact_order_experience` bằng `TREATAS` |
 
-**4. Bốn trang dashboard (`OlistDW.Report`):**
-- **1. Tổng quan:** thẻ KPI; số đơn theo tháng mua; theo trạng thái; theo bang; lọc năm.
-- **2. Giao hàng & Đánh giá:** tỷ lệ trễ theo tháng và theo bang; số ngày chờ trung vị, P90; thời gian từng bước (duyệt, chuẩn bị, vận chuyển); điểm đánh giá giữa nhóm đúng hạn và trễ (`dim_delivery_outcome`).
-- **3. Danh mục & Người bán:** tiền hàng theo danh mục; tỷ lệ trễ và điểm theo danh mục (qua `TREATAS`).
-- **4. AI tóm tắt:** bảng nhận định từ `dwh.v_ai_insight_latest`.
+**4. Tám trang dashboard (`OlistDW.Report`, sinh bằng `powerbi/tools/build_report.py`), mỗi trang trả lời một nhóm câu hỏi nghiệp vụ:**
+- **1. Tổng quan (BQ01, BQ02, BQ06):** thẻ KPI; số đơn (cột) và tỷ lệ trễ (đường) theo năm → quý → tháng; theo trạng thái; theo bang; lọc năm, bang, nhóm trạng thái, kết quả giao.
+- **2. Giao hàng (BQ02-BQ05, BQ08):** tỷ lệ trễ và tháng trước; số ngày chờ TB, trung vị, P90; thời gian từng bước theo tháng; bảng bang có tỷ trọng đơn trễ; số ngày trễ theo mức trễ.
+- **3. Đánh giá khách hàng (BQ06, BQ07):** số đơn có đánh giá; phân bố 1-5 sao theo kết quả giao; điểm TB và tỷ lệ 1-2 sao của đơn đúng hạn và đơn trễ.
+- **4. Danh mục & Người bán (BQ09):** bảng danh mục và người bán (qua `TREATAS`); tiền hàng; cùng bang và khác bang (cột tính `Tuyến giao`).
+- **5. Chất lượng dữ liệu (BQ10):** đơn đủ điều kiện, độ phủ, số đơn theo loại lỗi thứ tự thời gian và theo trạng thái.
+- **6. Chi tiết đơn hàng:** danh sách từng đơn, dùng làm trang drill-through.
+- **7. AI tóm tắt & giải thích:** AI trả lời BQ01..BQ10, tóm tắt, giải thích biến động (bảng `ai_cau_hoi`, `ai_insight`, `ai_giai_thich` từ `dwh.v_ai_insight_latest`).
+- **8. AI hỏi đáp:** nhật ký câu hỏi bằng ngôn ngữ tự nhiên (`dwh.ai_qa_log`).
 
-**5. AI tóm tắt:**
-- Lấy các KPI đã tính (từ semantic model hoặc truy vấn `dwh`) làm đầu vào cho mô hình ngôn ngữ.
-- Yêu cầu mô hình chỉ diễn giải trên các con số đó, để kết quả kiểm chứng được.
+**5. AI (Gemini, `ai/`):**
+- Code chạy sẵn 15 truy vấn KPI (Q01..Q15) trên `dwh`, mỗi bảng gắn câu hỏi nghiệp vụ mà nó trả lời; đó là đầu vào duy nhất của mô hình.
+- Mô hình chỉ diễn giải trên các con số đó và ghi mã bảng nguồn; mọi con số được đối chiếu tự động, sai thì AI tự sửa một lần, vẫn sai thì đánh dấu. Chi tiết: [ai/README.md](../ai/README.md).
 
 **6. Làm mới dữ liệu:** sau mỗi batch chạy SUCCESS, refresh Power BI. Kho chỉ đổi ở các đơn bị ảnh hưởng.

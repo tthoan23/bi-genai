@@ -1,14 +1,14 @@
-"""Kiểm thử không cần SQL Server và không gọi API (Claude và cơ sở dữ liệu được giả lập).
+"""Kiểm thử không cần SQL Server và không gọi API (Gemini và cơ sở dữ liệu được giả lập).
 Chạy từ thư mục gốc repo:  python -m unittest discover -s ai/tests -t .
 Số liệu trong FACTS chỉ để kiểm thử, không phải kết quả thật của kho."""
 import io
 import json
 import tempfile
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from unittest import mock
 
-from ai import ask, grounding, insight, sql_guard
+from ai import ask, db, facts, grounding, insight, llm, sql_guard
 
 FACTS = {
     "batch_id": "TEST_001",
@@ -90,36 +90,95 @@ class Schemas(unittest.TestCase):
             self._strict(schema)
 
 
+ANSWERS = [{"ma": code, "tra_loi": "Có 99.441 đơn." if code == "BQ01" else "Tỷ lệ trễ 6,77%.", "nguon": ["Q01"]}
+           for code in facts.BUSINESS_QUESTIONS]
+
 FAKE_RESULT = {
     "tom_tat": [{"noi_dung": "Kho có 99.441 đơn, tỷ lệ trễ 6,77%.", "nguon": ["Q01"]}],
+    "tra_loi_cau_hoi": ANSWERS,
     "giai_thich": [{"van_de": "Đơn trễ bị đánh giá thấp", "bang_chung": "4,29 điểm so với 1,71 điểm",
                     "giai_thich": "Giả thuyết: trễ lâu làm khách không hài lòng; chênh 2,58 điểm.",
+                    "lap_luan": ["So điểm ON_TIME với LATE_GT7 trong Q05"],
                     "muc_do_chac_chan": "trung_binh", "nguon": ["Q05"]}],
     "han_che": ["Không có dữ liệu về lý do trễ."],
 }
 
+CLEAN_RESULT = json.loads(json.dumps(FAKE_RESULT))
+CLEAN_RESULT["giai_thich"][0]["giai_thich"] = "Giả thuyết: trễ lâu làm khách không hài lòng."
+
+
+def _facts_file():
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
+        json.dump(FACTS, f, ensure_ascii=False)
+    return f.name
+
 
 class InsightFlow(unittest.TestCase):
     def test_end_to_end_with_mocked_llm(self):
-        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
-            json.dump(FACTS, f, ensure_ascii=False)
-        with mock.patch("ai.llm.call_json", return_value=json.loads(json.dumps(FAKE_RESULT))) as call, \
-                redirect_stdout(io.StringIO()) as out:
-            self.assertEqual(insight.main(["--facts-in", f.name]), 0)
-        system, prompt, schema = call.call_args[0][:3]
+        with mock.patch("ai.llm.call_json", side_effect=lambda *a, **k: json.loads(json.dumps(FAKE_RESULT))) as call, \
+                redirect_stdout(io.StringIO()) as out, redirect_stderr(io.StringIO()):
+            self.assertEqual(insight.main(["--facts-in", _facts_file()]), 0)
+        system, prompt, schema = call.call_args_list[0][0][:3]
         self.assertIn("Q05", prompt)
+        self.assertIn("BQ10", prompt)                              # 10 câu hỏi nghiệp vụ có trong prompt
+        self.assertIn("<vi_du>", system)                            # mặc định: one-shot + CoT
         self.assertIs(schema, insight.SCHEMA)
+        self.assertEqual(call.call_count, 2)                        # có số sai -> tự sửa đúng 1 lần
+        self.assertIn("<phan_hoi_kiem_chung>", call.call_args_list[1][0][1])
+        self.assertIn("2,58", call.call_args_list[1][0][1])
         md = out.getvalue()
         self.assertIn("99.441 đơn", md)
-        self.assertIn("⚠ số không có trong dữ liệu: 2,58", md)   # số AI tự tính bị đánh dấu
-        self.assertNotIn("⚠", md.split("## Giải thích")[0])       # phần tóm tắt khớp hết
+        self.assertIn("| BQ10 |", md)
+        self.assertIn("⚠ số không có trong dữ liệu: 2,58", md)   # AI không sửa được thì vẫn bị đánh dấu
+        self.assertNotIn("⚠", md.split("## Giải thích")[0])       # tóm tắt và 10 câu trả lời khớp hết
+
+    def test_clean_result_needs_one_call(self):
+        with mock.patch("ai.llm.call_json", return_value=json.loads(json.dumps(CLEAN_RESULT))) as call, \
+                redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(insight.main(["--facts-in", _facts_file()]), 0)
+        self.assertEqual(call.call_count, 1)
+        self.assertNotIn("⚠", out.getvalue())
+
+    def test_repair_fixes_numbers(self):
+        with mock.patch("ai.llm.call_json", side_effect=[json.loads(json.dumps(FAKE_RESULT)),
+                                                         json.loads(json.dumps(CLEAN_RESULT))]), \
+                redirect_stdout(io.StringIO()) as out, redirect_stderr(io.StringIO()):
+            self.assertEqual(insight.main(["--facts-in", _facts_file()]), 0)
+        self.assertNotIn("⚠", out.getvalue())
+        self.assertIn("số lần gọi: 2", out.getvalue())
+
+    def test_zero_shot_and_focus(self):
+        with mock.patch("ai.llm.call_json", return_value=json.loads(json.dumps(CLEAN_RESULT))) as call, \
+                redirect_stdout(io.StringIO()):
+            insight.main(["--facts-in", _facts_file(), "--prompt-style", "zero_shot", "--focus", "Trễ tháng 03/2018"])
+        system, prompt = call.call_args[0][:2]
+        self.assertNotIn("<vi_du>", system)
+        self.assertNotIn("<quy_trinh_phan_tich>", system)
+        self.assertIn("Trễ tháng 03/2018", prompt)
+
+    def test_db_rows_include_business_questions(self):
+        result = insight.verify(json.loads(json.dumps(CLEAN_RESULT)), FACTS)
+        rows = insight.rows_for_db(result)
+        cau_hoi = [r for r in rows if r[0] == "cau_hoi"]
+        self.assertEqual([r[1] for r in cau_hoi], list(range(1, 11)))
+        self.assertTrue(cau_hoi[0][2].startswith("BQ01. "))
+        reasoning = [r[8] for r in rows if r[0] == "giai_thich"]
+        self.assertEqual(reasoning, ["So điểm ON_TIME với LATE_GT7 trong Q05"])
 
     def test_dry_run_does_not_call_api(self):
-        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
-            json.dump(FACTS, f, ensure_ascii=False)
         with mock.patch("ai.llm.call_json") as call, redirect_stdout(io.StringIO()):
-            self.assertEqual(insight.main(["--facts-in", f.name, "--dry-run"]), 0)
+            self.assertEqual(insight.main(["--facts-in", _facts_file(), "--dry-run"]), 0)
         call.assert_not_called()
+
+
+class FactsCatalog(unittest.TestCase):
+    def test_every_business_question_has_a_table(self):
+        covered = {code for q in facts.QUERIES for code in q["bq"]}
+        self.assertEqual(covered, set(facts.BUSINESS_QUESTIONS))
+
+    def test_query_ids_unique(self):
+        ids = [q["id"] for q in facts.QUERIES]
+        self.assertEqual(len(ids), len(set(ids)))
 
 
 class AskFlow(unittest.TestCase):
@@ -141,12 +200,56 @@ class AskFlow(unittest.TestCase):
                 ask.answer("xoá hết", conn=object())
         q.assert_not_called()
 
+    def test_sql_error_is_repaired_once(self):
+        bad = {"co_the_tra_loi": True, "ly_do": "", "sql": "SELECT sai_cot FROM dwh.dim_date"}
+        good = {"co_the_tra_loi": True, "ly_do": "", "sql": "SELECT TOP (1) calendar_year AS nam FROM dwh.dim_date"}
+        reply = {"tra_loi": "Năm 2016.", "luu_y": ""}
+        result = {"columns": ["nam"], "rows": [[2016]], "truncated": False}
+        with mock.patch("ai.llm.call_json", side_effect=[bad, good, reply]) as call, \
+                mock.patch("ai.db.query", side_effect=[db.SqlError("Invalid column name 'sai_cot'"), result]):
+            res = ask.answer("Năm đầu tiên?", conn=object())
+        self.assertEqual(res["sql"], good["sql"])
+        self.assertIn("Invalid column name", call.call_args_list[1][0][1])   # lỗi được gửi lại cho AI
+
     def test_unanswerable_question(self):
         plan = {"co_the_tra_loi": False, "ly_do": "Kho không có dữ liệu thời tiết.", "sql": ""}
         with mock.patch("ai.llm.call_json", return_value=plan), mock.patch("ai.db.query") as q:
             res = ask.answer("Trời mưa có làm giao trễ không?", conn=object())
         self.assertEqual(res["tra_loi"], plan["ly_do"])
         q.assert_not_called()
+
+
+class GeminiWrapper(unittest.TestCase):
+    """llm.call_json với client Gemini giả: không cần mạng, không cần API key thật."""
+
+    def _response(self, text, reason="STOP"):
+        cand = mock.Mock(finish_reason=f"FinishReason.{reason}")
+        usage = mock.Mock(prompt_token_count=10, candidates_token_count=5, thoughts_token_count=3)
+        return mock.Mock(candidates=[cand], text=text, prompt_feedback=None, usage_metadata=usage)
+
+    def _call(self, response):
+        client = mock.Mock()
+        client.models.generate_content.return_value = response
+        with mock.patch("ai.llm._client", return_value=client), mock.patch("ai.llm._config", return_value="cfg"):
+            return llm.call_json("sys", "user", {"type": "object"}), client
+
+    def test_parses_json_and_records_usage(self):
+        out, client = self._call(self._response('{"a": 1}'))
+        self.assertEqual(out, {"a": 1})
+        self.assertEqual(llm.last_usage, {"input": 10, "output": 5, "thinking": 3})
+        self.assertEqual(client.models.generate_content.call_args.kwargs["contents"], "user")
+
+    def test_max_tokens_and_safety_raise(self):
+        with self.assertRaises(llm.AIError):
+            self._call(self._response('{"a"', reason="MAX_TOKENS"))
+        with self.assertRaises(llm.AIError):
+            self._call(self._response("", reason="SAFETY"))
+
+    def test_missing_key_message(self):
+        with mock.patch.dict("os.environ", {}, clear=True):
+            with self.assertRaises(llm.AIError) as ctx:
+                llm._client()
+        self.assertIn("GEMINI_API_KEY", str(ctx.exception))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,123 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "30c721a319f482b84ab6",
+  "position": {
+    "x": 10,
+    "y": 200,
+    "z": 8000,
+    "height": 250,
+    "width": 620
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_order_experience"
+                    }
+                  },
+                  "Property": "Lỗi: giao vận chuyển trước khi duyệt"
+                }
+              },
+              "queryRef": "fact_order_experience.Lỗi: giao vận chuyển trước khi duyệt"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_order_experience"
+                    }
+                  },
+                  "Property": "Lỗi: nhận hàng trước khi giao vận chuyển"
+                }
+              },
+              "queryRef": "fact_order_experience.Lỗi: nhận hàng trước khi giao vận chuyển"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_order_experience"
+                    }
+                  },
+                  "Property": "Lỗi: duyệt trước khi mua"
+                }
+              },
+              "queryRef": "fact_order_experience.Lỗi: duyệt trước khi mua"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_order_experience"
+                    }
+                  },
+                  "Property": "Lỗi: nhận hàng trước khi mua"
+                }
+              },
+              "queryRef": "fact_order_experience.Lỗi: nhận hàng trước khi mua"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_order_experience"
+                    }
+                  },
+                  "Property": "Lỗi: ngày dự kiến không hợp lệ"
+                }
+              },
+              "queryRef": "fact_order_experience.Lỗi: ngày dự kiến không hợp lệ"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Số đơn theo loại lỗi thứ tự thời gian'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

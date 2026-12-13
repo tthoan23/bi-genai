@@ -1,0 +1,63 @@
+table ai_giai_thich
+	lineageTag: 6b62416d-47ce-4c85-bd1c-3883e95082fd
+
+	column sort_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 523e0063-7436-48ff-8a94-bbfcd45e7c51
+		summarizeBy: none
+		sourceColumn: sort_order
+
+	column title
+		dataType: string
+		lineageTag: fe16368b-40e9-4c7a-8ea9-9e3fc654a47a
+		summarizeBy: none
+		sourceColumn: title
+
+	column evidence
+		dataType: string
+		lineageTag: 21c8e0c0-bc25-4401-b707-2465645b17db
+		summarizeBy: none
+		sourceColumn: evidence
+
+	column content
+		dataType: string
+		lineageTag: b010306c-deb7-4cc1-b000-5657d9fc874a
+		summarizeBy: none
+		sourceColumn: content
+
+	column reasoning
+		dataType: string
+		lineageTag: 9435055b-9cd9-4d3c-8d7f-72c01cae9b34
+		summarizeBy: none
+		sourceColumn: reasoning
+
+	column confidence
+		dataType: string
+		lineageTag: 1d0956b8-7697-40b4-86c2-8088eeb28afe
+		summarizeBy: none
+		sourceColumn: confidence
+
+	column source_ids
+		dataType: string
+		lineageTag: 53fc3831-9c7c-45bc-95cd-aa4e2a3330c9
+		summarizeBy: none
+		sourceColumn: source_ids
+
+	column unverified_numbers
+		dataType: string
+		lineageTag: 5eb9f20c-eae6-4658-98b8-f19326f9b5d5
+		summarizeBy: none
+		sourceColumn: unverified_numbers
+
+	partition ai_giai_thich = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    Data = Source{[Schema="dwh", Item="v_ai_insight_latest"]}[Data],
+				    Rows = Table.SelectRows(Data, each [section] = "giai_thich"),
+				    Selected = Table.SelectColumns(Rows, {"sort_order", "title", "evidence", "content", "reasoning", "confidence", "source_ids", "unverified_numbers"})
+				in
+				    Selected
+

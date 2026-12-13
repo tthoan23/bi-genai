@@ -29,9 +29,10 @@ table dim_order_status
 	partition dim_order_status = m
 		mode: import
 		source =
-			let
-			    Source = Sql.Database(SqlServer, SqlDatabase),
-			    Data = Source{[Schema="dwh", Item="dim_order_status"]}[Data],
-			    Selected = Table.SelectColumns(Data, {"status_key", "order_status", "status_label", "status_group"})
-			in
-			    Selected
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    Data = Source{[Schema="dwh", Item="dim_order_status"]}[Data],
+				    Selected = Table.SelectColumns(Data, {"status_key", "order_status", "status_label", "status_group"})
+				in
+				    Selected
+

@@ -14,7 +14,7 @@
 | SSMS | Tạo database, chạy truy vấn kiểm tra |
 | Power BI Desktop | Dashboard |
 | Python 3.10+ | Tạo dữ liệu batch mô phỏng; chạy phần AI |
-| Claude (Anthropic API) | Tóm tắt KPI, giải thích biến động, hỏi đáp bằng ngôn ngữ tự nhiên (`ai/`) |
+| Gemini (Google AI Studio API) | Tóm tắt KPI, trả lời 10 câu hỏi nghiệp vụ, giải thích biến động, hỏi đáp bằng ngôn ngữ tự nhiên (`ai/`) |
 
 Mọi thứ chạy trên **Windows x64**. Hướng dẫn chi tiết từng bước: [docs/huong_dan_SSIS.md](docs/huong_dan_SSIS.md). Thiết kế các package: [docs/Mo_ta_SSIS.md](docs/Mo_ta_SSIS.md).
 
@@ -70,7 +70,7 @@ bi-genai/
 │   ├── OlistETL/queries/               câu SQL nguồn của các OLE DB Source
 │   └── tools/                          sinh package bằng C# (build.ps1), đăng ký package vào project
 ├── ai/                                 Generative AI: tóm tắt, giải thích KPI, hỏi đáp (xem ai/README.md)
-├── powerbi/                            dashboard dạng PBIP: OlistDW.pbip, .Report (4 trang), .SemanticModel (TMDL)
+├── powerbi/                            dashboard dạng PBIP: OlistDW.pbip, .Report (8 trang), .SemanticModel (TMDL), tools/build_report.py
 └── docs/                               hướng dẫn chạy, mô tả thiết kế, cài đặt Windows, chia việc
 ```
 
@@ -162,7 +162,7 @@ FROM dwh.fact_order_experience;
 ## 7. Dashboard Power BI
 
 1. Chạy ETL đến ít nhất `INC_002` (mục 5).
-2. Chạy `sql_server/09_ai_insight.sql` (bảng `ai_insight` của trang AI; chưa chạy AI thì trang này trống).
+2. Chạy `sql_server/09_ai_insight.sql` (bảng `ai_insight`, `ai_qa_log` của trang AI; chưa chạy AI thì trang 7, 8 trống).
 3. Mở `powerbi/OlistDW.pbip` bằng Power BI Desktop (bản từ 2024 trở lên; nếu hỏi thì bật **File → Options → Preview features → Power BI Project (.pbip)**).
 4. Tên máy chủ khác `localhost\SQLEXPRESS`: **Transform data → Edit parameters**, sửa `SqlServer` (và `SqlDatabase` nếu cần).
 5. Bấm **Refresh**. Sau mỗi batch chạy SUCCESS, refresh lại để cập nhật.
@@ -171,22 +171,23 @@ Lưu bằng **File → Save** (giữ dạng .pbip) để git thấy thay đổi 
 
 | Phần | Nội dung |
 |---|---|
-| `OlistDW.SemanticModel/definition/tables/` | 2 fact, `dim_date` (chỉ ngày thật), `dim_geography` (khách), `dim_geography_seller` (người bán), `dim_order_status`, `dim_delivery_outcome`, `dim_product`, `dim_seller`, `ai_insight` |
+| `OlistDW.SemanticModel/definition/tables/` | 2 fact, `dim_date` (chỉ ngày thật), `dim_geography` (khách), `dim_geography_seller` (người bán), `dim_order_status`, `dim_delivery_outcome`, `dim_product`, `dim_seller`; bảng AI `ai_insight`, `ai_cau_hoi`, `ai_giai_thich`, `ai_qa_log` |
 | `relationships.tmdl` | Quan hệ theo khoá thay thế; `dim_date` nối theo ngày mua, ngày giao và ngày dự kiến để không hoạt động (dùng `USERELATIONSHIP`) |
-| Measure | Trong `fact_order_experience.tmdl` (đơn, trễ, đánh giá, số ngày chờ TB/trung vị/P90) và `fact_order_item.tmdl` (tiền hàng, phí vận chuyển) |
-| `OlistDW.Report/report.json` | 4 trang: Tổng quan; Giao hàng & Đánh giá; Danh mục & Người bán; AI tóm tắt |
+| Measure | Trong `fact_order_experience.tmdl` (đơn, trễ, đúng hạn, độ phủ, tỷ trọng đơn trễ, tỷ lệ trễ tháng trước, số ngày chờ TB/trung vị/P90, số ngày trễ, đánh giá, lỗi dữ liệu, các measure `(theo SP/NB)`) và `fact_order_item.tmdl` (tiền hàng, phí vận chuyển; cột tính `Tuyến giao` cùng bang/khác bang) |
+| `OlistDW.Report/report.json` | 8 trang, mỗi trang trả lời một nhóm câu hỏi BQ01..BQ10: Tổng quan; Giao hàng; Đánh giá khách hàng; Danh mục & Người bán; Chất lượng dữ liệu; Chi tiết đơn hàng; AI tóm tắt & giải thích; AI hỏi đáp. Sinh bằng `powerbi/tools/build_report.py` |
 
-Chi tiết semantic model và measure: [docs/Mo_ta_SSIS.md](docs/Mo_ta_SSIS.md) mục 3.2.
+Bảng câu hỏi nghiệp vụ → trang, số đối chiếu và các bước chỉnh tay (drill-through, định dạng có điều kiện, lưu .pbix): [powerbi/README.md](powerbi/README.md). Chi tiết semantic model: [docs/Mo_ta_SSIS.md](docs/Mo_ta_SSIS.md) mục 3.2.
 
 ## 8. AI tóm tắt, giải thích và hỏi đáp
 
-Thư mục `ai/` dùng Claude để tóm tắt KPI, giải thích xu hướng và biến động, và trả lời câu hỏi bằng tiếng Việt trên kho `dwh`. AI chỉ được dùng số trong 8 bảng KPI tính sẵn từ kho và phải ghi mã bảng nguồn. Mọi con số AI viết ra được tự động đối chiếu với bảng nguồn; số không khớp bị đánh dấu `⚠`.
+Thư mục `ai/` dùng Gemini (Google AI Studio) để tóm tắt KPI, trả lời 10 câu hỏi nghiệp vụ BQ01..BQ10, giải thích xu hướng và biến động, và trả lời câu hỏi bằng tiếng Việt trên kho `dwh`. AI chỉ được dùng số trong 15 bảng KPI tính sẵn từ kho và phải ghi mã bảng nguồn. Mọi con số AI viết ra được tự động đối chiếu với bảng nguồn; có số sai thì AI được gọi lại một lần để tự sửa, vẫn sai thì bị đánh dấu `⚠`. Prompt áp dụng role prompting, one-shot, few-shot, chain-of-thought có cấu trúc, structured output, prompt chaining và self-correction.
 
 ```powershell
+py -3.12 -m venv .venv; .venv\Scripts\activate          # Python 3.10-3.13
 pip install -r ai\requirements.txt
-$env:ANTHROPIC_API_KEY = "..."                  # hoặc ant auth login nếu đã cài ant
+$env:GEMINI_API_KEY = "..."                     # tạo ở https://aistudio.google.com/apikey
 python -m ai.insight --save --out bao_cao_ai.md
-python -m ai.ask --show-sql "Bang nào có tỷ lệ giao trễ cao nhất?"
+python -m ai.ask --show-sql --log "Bang nào có tỷ lệ giao trễ cao nhất?"
 ```
 
 `--save` ghi kết quả vào `dwh.ai_insight`; Power BI đọc view `dwh.v_ai_insight_latest` để hiện trên dashboard. Cài đặt, cơ chế kiểm chứng và cách đưa lên Power BI: [ai/README.md](ai/README.md).
@@ -199,9 +200,9 @@ python -m ai.ask --show-sql "Bang nào có tỷ lệ giao trễ cao nhất?"
 - [x] SSIS: Transform (`Transform_Clean`, `Transform_Business`)
 - [x] SSIS: Load Dimensions, Load Facts, kiểm thử (`Test_DW`), điều phối (`Master`)
 - [x] Full Load lần đầu, Incremental Load các lần sau; chạy lại không trùng; xử lý dòng lỗi
-- [x] Dashboard Power BI dạng PBIP: semantic model, measure, 4 trang (`powerbi/`)
-- [ ] Mở trên Windows, refresh với kho thật và chỉnh bố cục
-- [x] Khung AI: tóm tắt, giải thích, hỏi đáp, kiểm chứng số liệu (`ai/`)
+- [x] Dashboard Power BI dạng PBIP: semantic model, measure, 8 trang phủ BQ01..BQ10 (`powerbi/`)
+- [ ] Mở trên Windows, refresh với kho thật, chỉnh tay theo `powerbi/README.md`, lưu `.pbix`
+- [x] AI (Gemini): tóm tắt, trả lời BQ01..BQ10, giải thích, hỏi đáp, kiểm chứng và tự sửa số liệu (`ai/`)
 - [ ] Chạy AI trên kho thật và đưa kết quả lên dashboard
 
 ## 10. Xử lý sự cố
@@ -220,7 +221,9 @@ python -m ai.ask --show-sql "Bang nào có tỷ lệ giao trễ cao nhất?"
 | Power BI không kết nối được | Sửa tham số `SqlServer` (mục 7); kiểm tra đã chạy ETL |
 | Refresh báo thiếu `v_ai_insight_latest` | Chạy `sql_server/09_ai_insight.sql` |
 | `python -m ai...` báo lỗi ODBC driver | Cài **ODBC Driver 18 for SQL Server** ([ai/README.md](ai/README.md)) |
-| AI báo chưa đăng nhập Anthropic | Chạy `ant auth login` hoặc đặt `ANTHROPIC_API_KEY` |
+| AI báo chưa có API key | Đặt `GEMINI_API_KEY` ([ai/README.md](ai/README.md)) |
+| `pip install` lỗi khi cài `pyodbc` | Dùng Python 3.10-3.13 cho `.venv` (`py -3.12 -m venv .venv`) |
+| `check.cmd`, refresh hoặc `ai.insight` đứng rất lâu; trong SSMS thấy truy vấn chờ `RESOURCE_SEMAPHORE` | SQL Server thiếu bộ nhớ (máy 8 GB đang mở Power BI, trình duyệt). Đóng bớt ứng dụng; nên đặt `EXEC sp_configure 'min server memory (MB)', 1024; RECONFIGURE;` (cần `show advanced options` = 1) |
 
 Các file `.dtsx` được sinh bằng chương trình từ `ssis\tools\BuildOlistEtl.cs`; **sửa tay trong Visual Studio sẽ bị mất** ở lần build sau. Cách build lại: [docs/huong_dan_SSIS.md](docs/huong_dan_SSIS.md) mục 8.
 

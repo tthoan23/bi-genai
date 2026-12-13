@@ -13,6 +13,10 @@ import decimal
 import os
 
 
+class SqlError(RuntimeError):
+    """SQL Server từ chối câu lệnh (sai cú pháp, sai tên cột...). ask.py dùng để cho AI tự sửa SQL."""
+
+
 def connect(autocommit: bool = False):
     import pyodbc  # nạp muộn để phần kiểm thử offline không cần pyodbc
 
@@ -43,7 +47,13 @@ def query(conn, sql: str, max_rows: int | None = None) -> dict:
     Luôn rollback sau khi đọc để không giữ khoá và không để lại thay đổi nào."""
     cur = conn.cursor()
     try:
-        cur.execute(sql)
+        try:
+            cur.execute(sql)
+        except Exception as e:
+            # pyodbc.ProgrammingError (42xxx: sai cú pháp, sai tên cột) là lỗi của câu lệnh, không phải lỗi kết nối.
+            if type(e).__name__ == "ProgrammingError":
+                raise SqlError(str(e)) from e
+            raise
         columns = [c[0] for c in cur.description]
         if max_rows is None:
             raw = cur.fetchall()

@@ -2,6 +2,15 @@ model Model
 	culture: en-US
 	defaultPowerBIDataSourceVersion: powerBI_V3
 	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["fact_order_experience","fact_order_item","dim_date","dim_geography","dim_geography_seller","dim_order_status","dim_delivery_outcome","dim_product","dim_seller","ai_insight","ai_cau_hoi","ai_giai_thich","ai_qa_log","SqlServer","SqlDatabase"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
 
 ref table fact_order_experience
 ref table fact_order_item
@@ -13,6 +22,13 @@ ref table dim_delivery_outcome
 ref table dim_product
 ref table dim_seller
 ref table ai_insight
+ref table ai_cau_hoi
+ref table ai_giai_thich
+ref table ai_qa_log
+ref table DateTableTemplate_f3efa4d2-c6bf-4987-b28c-aabee0d940ed
+ref table LocalDateTable_41fcb8e2-1f22-4bfc-b360-6a34dbf13d12
+ref table LocalDateTable_0ad5c5e7-3050-47bd-bec5-0df7b7284df6
+ref table LocalDateTable_1eee02b7-39c5-4b0e-839d-e301a94cd50f
+ref table LocalDateTable_4388f7fc-c00b-400a-a67d-8b05f9aea9fc
+ref table LocalDateTable_53be7c5a-b0c0-4196-bf4a-d8e64eb331f1
 
-ref expression SqlServer
-ref expression SqlDatabase

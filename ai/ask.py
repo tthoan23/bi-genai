@@ -1,11 +1,13 @@
 """Hỏi đáp bằng ngôn ngữ tự nhiên trên kho OlistDW.
 
-Luồng: câu hỏi -> Claude viết một câu SELECT trên schema dwh -> kiểm tra an toàn (sql_guard)
--> chạy trên SQL Server (rollback sau khi đọc) -> Claude trả lời dựa trên kết quả -> kiểm chứng con số.
+Luồng (prompt chaining): câu hỏi -> Gemini viết một câu SELECT trên schema dwh (few-shot) -> kiểm tra an toàn
+(sql_guard) -> chạy trên SQL Server (rollback sau khi đọc; nếu SQL lỗi thì gửi lỗi cho AI sửa một lần)
+-> Gemini trả lời dựa trên kết quả -> kiểm chứng con số.
 
 Cách dùng (từ thư mục gốc repo):
     python -m ai.ask "Bang nào có tỷ lệ giao trễ cao nhất?"
     python -m ai.ask --show-sql "Điểm đánh giá trung bình của đơn trễ trên 7 ngày là bao nhiêu?"
+    python -m ai.ask --log "..."         ghi câu hỏi, SQL và câu trả lời vào dwh.ai_qa_log (Power BI đọc được)
     python -m ai.ask                     không có câu hỏi: vào chế độ hỏi liên tục, gõ trống để thoát
 """
 from __future__ import annotations
@@ -42,6 +44,7 @@ dwh.dim_delivery_outcome: outcome_key, outcome_code ('ON_TIME', 'LATE_1_3', 'LAT
   outcome_label, sort_order.
 dwh.dim_product: product_key, product_id, category_name_original, category_name_english, product_weight_g, ...
 dwh.dim_customer: customer_key, customer_unique_id.   dwh.dim_seller: seller_key, seller_id.
+Cột chất lượng trong fact_order_experience: invalid_estimated_date (0/1), quality_issue_count (số lỗi của đơn).
 Mỗi dimension có dòng Unknown khoá 0.
 
 Quy tắc tính:
@@ -51,14 +54,42 @@ Quy tắc tính:
 - Số ngày chờ = delivery_seconds / 86400.0, chỉ trên đơn có delivery_eligible_count = 1.
 - Phân tích theo danh mục, người bán: lấy đơn từ fact_order_item rồi nối sang fact_order_experience theo order_id,
   dùng DISTINCT để không đếm trùng đơn.
+- Cùng bang / khác bang: so dim_geography.state_code của customer_geography_key và seller_geography_key
+  trong fact_order_item.
 - Làm tròn kết quả bằng CAST(... AS decimal(18,2))."""
+
+# Few-shot: 3 cặp câu hỏi -> SQL mẫu (đã chạy thử trên OlistDW), phủ 3 dạng dễ sai:
+# tỷ lệ tử/mẫu theo thời gian, đếm đơn không trùng theo danh mục, so sánh nhóm kết quả giao.
+FEW_SHOT = """<vi_du>
+Câu hỏi: Tỷ lệ giao trễ theo từng quý năm 2018?
+SQL: SELECT d.year_quarter AS quy, SUM(f.late_count) AS so_don_tre, SUM(f.delivery_eligible_count) AS du_dieu_kien,
+CAST(100.0 * SUM(f.late_count) / NULLIF(SUM(f.delivery_eligible_count), 0) AS decimal(18,2)) AS ty_le_tre_pct
+FROM dwh.fact_order_experience f JOIN dwh.dim_date d ON d.date_key = f.purchase_date_key
+WHERE d.calendar_year = 2018 GROUP BY d.year_quarter ORDER BY d.year_quarter
+
+Câu hỏi: 5 danh mục có tỷ lệ trễ cao nhất trong các danh mục có trên 1.000 đơn?
+SQL: WITH dm AS (SELECT DISTINCT p.category_name_english AS danh_muc, i.order_id FROM dwh.fact_order_item i
+JOIN dwh.dim_product p ON p.product_key = i.product_key)
+SELECT TOP (5) dm.danh_muc, COUNT(*) AS so_don,
+CAST(100.0 * SUM(f.late_count) / NULLIF(SUM(f.delivery_eligible_count), 0) AS decimal(18,2)) AS ty_le_tre_pct
+FROM dm JOIN dwh.fact_order_experience f ON f.order_id = dm.order_id
+GROUP BY dm.danh_muc HAVING COUNT(*) > 1000 ORDER BY ty_le_tre_pct DESC
+
+Câu hỏi: Điểm đánh giá trung bình của đơn trễ trên 7 ngày so với đơn đúng hạn?
+SQL: SELECT o.outcome_label AS ket_qua_giao, SUM(f.reviewed_order_count) AS so_don_co_danh_gia,
+CAST(AVG(1.0 * f.representative_review_score) AS decimal(18,2)) AS diem_tb
+FROM dwh.fact_order_experience f JOIN dwh.dim_delivery_outcome o ON o.outcome_key = f.outcome_key
+WHERE o.outcome_code IN ('ON_TIME', 'LATE_GT7') GROUP BY o.outcome_label, o.sort_order ORDER BY o.sort_order
+</vi_du>"""
 
 SQL_SYSTEM = f"""Bạn chuyển câu hỏi tiếng Việt của người dùng thành MỘT câu T-SQL SELECT trên kho dữ liệu dưới đây.
 Chỉ đọc các bảng dwh.*, không dùng chú thích, không dùng dấu chấm phẩy. Đặt tên cột kết quả rõ nghĩa
 bằng tiếng Việt không dấu. Nếu kết quả có thể nhiều dòng, dùng TOP (50) và ORDER BY phù hợp.
 Nếu câu hỏi không trả lời được bằng dữ liệu này, đặt co_the_tra_loi = false và giải thích trong ly_do.
 
-{SCHEMA_DOC}"""
+{SCHEMA_DOC}
+
+{FEW_SHOT}"""
 
 SQL_SCHEMA = {
     "type": "object",
@@ -89,17 +120,36 @@ ANSWER_SCHEMA = {
 }
 
 
+def _plan_sql(question: str, show_sql: bool, previous: str | None = None, error: str | None = None) -> dict:
+    """Bước 1 của chuỗi: sinh SQL. Nếu có previous/error thì đây là lần tự sửa sau khi SQL Server báo lỗi."""
+    user = question
+    if previous:
+        user = (f"{question}\n\nCâu SQL trước đó bị SQL Server báo lỗi:\n{previous}\nLỗi: {error}\n"
+                "Hãy viết lại một câu SELECT đúng.")
+    plan = llm.call_json(SQL_SYSTEM, user, SQL_SCHEMA, effort="medium")
+    if plan["co_the_tra_loi"]:
+        plan["sql"] = sql_guard.check(plan["sql"])
+        if show_sql:
+            print(f"SQL{' (đã sửa)' if previous else ''}:\n{plan['sql']}\n", file=sys.stderr)
+    return plan
+
+
 def answer(question: str, conn, show_sql: bool = False) -> dict:
     """Trả về {"sql", "result", "tra_loi", "luu_y", "kiem_chung"}; ném llm.AIError hoặc sql_guard.UnsafeSQL."""
     from . import db
 
-    plan = llm.call_json(SQL_SYSTEM, question, SQL_SCHEMA, effort="medium")
+    plan = _plan_sql(question, show_sql)
     if not plan["co_the_tra_loi"]:
         return {"sql": None, "result": None, "tra_loi": plan["ly_do"], "luu_y": "", "kiem_chung": None}
-    sql = sql_guard.check(plan["sql"])
-    if show_sql:
-        print(f"SQL:\n{sql}\n", file=sys.stderr)
-    result = db.query(conn, sql, max_rows=MAX_ROWS)
+    sql = plan["sql"]
+    try:
+        result = db.query(conn, sql, max_rows=MAX_ROWS)
+    except db.SqlError as e:  # sai tên cột, sai cú pháp: cho AI sửa một lần
+        plan = _plan_sql(question, show_sql, previous=sql, error=str(e)[:500])
+        if not plan["co_the_tra_loi"]:
+            return {"sql": sql, "result": None, "tra_loi": plan["ly_do"], "luu_y": "", "kiem_chung": None}
+        sql = plan["sql"]
+        result = db.query(conn, sql, max_rows=MAX_ROWS)
 
     table = {"id": "KQ", "columns": result["columns"], "rows": result["rows"]}
     payload = (f"Câu hỏi: {question}\n\nCâu SQL đã chạy:\n{sql}\n\nKết quả"
@@ -123,30 +173,51 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Hỏi đáp bằng ngôn ngữ tự nhiên trên kho OlistDW")
     ap.add_argument("question", nargs="*", help="câu hỏi; bỏ trống để hỏi liên tục")
     ap.add_argument("--show-sql", action="store_true", help="in câu SQL do AI sinh ra")
+    ap.add_argument("--log", action="store_true", help="ghi câu hỏi và câu trả lời vào dwh.ai_qa_log")
     args = ap.parse_args(argv)
 
     from . import db
     conn = db.connect()
     if args.question:
-        return _ask_once(" ".join(args.question), conn, args.show_sql)
+        return _ask_once(" ".join(args.question), conn, args.show_sql, args.log)
     while True:
         q = input("\nCâu hỏi (Enter để thoát): ").strip()
         if not q:
             return 0
-        _ask_once(q, conn, args.show_sql)
+        _ask_once(q, conn, args.show_sql, args.log)
 
 
-def _ask_once(question: str, conn, show_sql: bool) -> int:
+def _ask_once(question: str, conn, show_sql: bool, log: bool = False) -> int:
+    res, status = None, "ERROR"
     try:
-        _print(answer(question, conn, show_sql=show_sql))
+        res = answer(question, conn, show_sql=show_sql)
+        _print(res)
+        status = "OK" if res["sql"] else "NO_ANSWER"
         return 0
     except sql_guard.UnsafeSQL as e:
+        status = "BLOCKED"
         print(f"Câu SQL do AI sinh ra bị chặn: {e}", file=sys.stderr)
     except llm.AIError as e:
         print(f"Lỗi: {e}", file=sys.stderr)
-    except Exception as e:  # lỗi cú pháp SQL, mất kết nối...
+    except Exception as e:  # lỗi cú pháp SQL sau khi đã sửa, mất kết nối...
         print(f"Lỗi khi chạy truy vấn: {e}", file=sys.stderr)
+    finally:
+        if log:
+            _log(conn, question, res, status)
     return 1
+
+
+def _log(conn, question: str, res: dict | None, status: str) -> None:
+    check = (res or {}).get("kiem_chung") or {}
+    try:
+        cur = conn.cursor()
+        cur.execute("INSERT INTO dwh.ai_qa_log (question, generated_sql, answer, unverified_numbers, model, status) "
+                    "VALUES (?, ?, ?, ?, ?, ?)",
+                    (question, (res or {}).get("sql"), (res or {}).get("tra_loi"),
+                     ", ".join(check.get("unverified", [])) or None, llm.model_name(), status))
+        conn.commit()
+    except Exception as e:  # thiếu bảng hoặc thiếu quyền ghi: không làm hỏng câu trả lời
+        print(f"Không ghi được dwh.ai_qa_log: {e}", file=sys.stderr)
 
 
 if __name__ == "__main__":

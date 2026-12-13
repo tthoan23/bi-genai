@@ -83,9 +83,10 @@ table dim_geography
 	partition dim_geography = m
 		mode: import
 		source =
-			let
-			    Source = Sql.Database(SqlServer, SqlDatabase),
-			    Data = Source{[Schema="dwh", Item="dim_geography"]}[Data],
-			    Selected = Table.SelectColumns(Data, {"geography_key", "zip_prefix", "country_code", "state_code", "city_normalized", "city_state_label", "latitude", "longitude", "coordinate_quality_code"})
-			in
-			    Selected
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    Data = Source{[Schema="dwh", Item="dim_geography"]}[Data],
+				    Selected = Table.SelectColumns(Data, {"geography_key", "zip_prefix", "country_code", "state_code", "city_normalized", "city_state_label", "latitude", "longitude", "coordinate_quality_code"})
+				in
+				    Selected
+
